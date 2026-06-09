@@ -1,0 +1,36 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+
+// next/font/google self-hosts Inter at build time — zero runtime request to Google.
+// cyrillic subset is required for Russian copy; display: swap prevents FOIT (Pitfall 4).
+const inter = Inter({
+  subsets: ['latin', 'cyrillic'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: 'Аренда строительной техники — краны, буровые установки',
+  description: 'Аренда тяжёлой техники в Западной Сибири, Казахстане и Якутии.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  // lang="ru" for Yandex indexing + screen readers (Pitfall 5).
+  // inter.variable on <html> exposes --font-inter; @theme inline maps it to font-sans.
+  return (
+    <html lang="ru" className={inter.variable}>
+      <body className="font-sans antialiased bg-[#F4F6F9] text-[#1C2B3A]">
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
