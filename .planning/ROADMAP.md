@@ -6,7 +6,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation** - Next.js проект, дизайн-система жёлто-чёрная, адаптивный layout-shell
+- [ ] **Phase 1: Foundation** - Next.js проект, дизайн-система navy + orange, адаптивный layout-shell
 - [ ] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости
 - [ ] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / MAX / Sheets)
 - [ ] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты
@@ -20,9 +20,13 @@
 **Requirements**: TECH-03
 **Success Criteria** (what must be TRUE):
   1. Сайт открывается в браузере и отображает корректный layout на мобильном (375 px) и десктопе (1280 px)
-  2. Жёлто-чёрная цветовая гамма применена через CSS-переменные / hardcoded hex (Tailwind v4)
+  2. Тёмно-синяя (#0F2A47) + оранжевая (#F26522) гамма из UI-SPEC применена через токены Tailwind v4 (@theme inline + :root) / hardcoded hex
   3. Header с логотипом и nav и footer присутствуют на каждой странице
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold Next.js 15 + Tailwind v4, design tokens, layout shell, ButtonPrimary, placeholder home (wave 1)
+- [ ] 01-02-PLAN.md — Sticky Header: logo, desktop nav, accessible mobile hamburger, CTA, scroll shadow (wave 2)
+- [ ] 01-03-PLAN.md — Footer: 3-col desktop / stacked mobile + darker copyright bar (wave 2)
 **UI hint**: yes
 
 ### Phase 2: Catalog & Calculator
