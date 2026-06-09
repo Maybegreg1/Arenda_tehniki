@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Tailwind v4 dual-token strategy (RESEARCH Pattern 1).
+   @theme inline exposes tokens as utilities (bg-primary, text-accent, font-sans).
+   :root mirrors them as real CSS custom properties so var(--color-*) resolves
+   inside client components and arbitrary values (Pitfall 2). */
+@theme inline {
+  --font-sans: var(--font-inter);
+
+  /* Project palette — UI-SPEC Color table */
+  --color-primary: #0F2A47;
+  --color-secondary: #1A3A5C;
+  --color-surface: #F4F6F9;
+  --color-accent: #F26522;
+  --color-text: #1C2B3A;
+  --color-muted: #8899AA;
+  --color-white: #FFFFFF;
+  --color-footer-bar: #0A1F38;
+}
+
+/* Same tokens as real CSS custom properties so var(--color-*) and the Inter
+   font variable resolve everywhere, including client components. */
+:root {
+  --color-primary: #0F2A47;
+  --color-secondary: #1A3A5C;
+  --color-surface: #F4F6F9;
+  --color-accent: #F26522;
+  --color-text: #1C2B3A;
+  --color-muted: #8899AA;
+  --color-white: #FFFFFF;
+  --color-footer-bar: #0A1F38;
+
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+/* Minimal base reset — global background/text are applied in layout.tsx via
+   hardcoded hex utilities (bg-[#F4F6F9] text-[#1C2B3A]) per the Tailwind v4 caveat. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
