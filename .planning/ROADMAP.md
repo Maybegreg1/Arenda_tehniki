@@ -15,63 +15,84 @@
 ## Phase Details
 
 ### Phase 1: Foundation
+
 **Goal**: Работающий каркас сайта с дизайн-системой, который открывается на любом устройстве
 **Depends on**: Nothing (first phase)
 **Requirements**: TECH-03
 **Success Criteria** (what must be TRUE):
+
   1. Сайт открывается в браузере и отображает корректный layout на мобильном (375 px) и десктопе (1280 px)
   2. Тёмно-синяя (#0F2A47) + оранжевая (#F26522) гамма из UI-SPEC применена через токены Tailwind v4 (@theme inline + :root) / hardcoded hex
   3. Header с логотипом и nav и footer присутствуют на каждой странице
+
 **Plans**: 3 plans
 Plans:
+**Wave 1**
+
 - [ ] 01-01-PLAN.md — Scaffold Next.js 15 + Tailwind v4, design tokens, layout shell, ButtonPrimary, placeholder home (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 01-02-PLAN.md — Sticky Header: logo, desktop nav, accessible mobile hamburger, CTA, scroll shadow (wave 2)
 - [ ] 01-03-PLAN.md — Footer: 3-col desktop / stacked mobile + darker copyright bar (wave 2)
+
 **UI hint**: yes
 
 ### Phase 2: Catalog & Calculator
+
 **Goal**: Посетитель может изучить технику и получить ориентировочную стоимость аренды
 **Depends on**: Phase 1
 **Requirements**: CAT-01, CAT-02, CAT-03, CALC-01, CALC-02
 **Success Criteria** (what must be TRUE):
+
   1. Посетитель видит каталог, сгруппированный по типу (Краны / Буровые / Спецтехника)
   2. Карточка техники показывает фото, характеристики и ориентировочную цену
   3. Калькулятор рассчитывает стоимость по выбранным параметрам (тип × срок × оператор)
   4. Из калькулятора и карточки можно перейти к форме заявки
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 3: Lead Capture Engine
+
 **Goal**: Каждый лид надёжно фиксируется во всех четырёх каналах одновременно
 **Depends on**: Phase 2
 **Requirements**: LEAD-01, LEAD-02, LEAD-03, LEAD-04
 **Success Criteria** (what must be TRUE):
+
   1. Посетитель может оставить заявку (имя + телефон + комментарий) — данные уходят в Google Sheets, email, Telegram и MAX одновременно через `Promise.allSettled`
   2. Кнопка «Заказать звонок» присутствует на каждой странице и принимает имя + телефон
   3. Сбой одного канала (например MAX) не теряет лид в остальных трёх
   4. Honeypot-поле и Zod-валидация блокируют спам-заявки до записи в каналы
+
 **Plans**: TBD
 
 ### Phase 4: Trust & Content
+
 **Goal**: Посетитель понимает, кому доверяет, на каких условиях и как связаться
 **Depends on**: Phase 3
 **Requirements**: TRUST-01, INFO-01, INFO-02, INFO-03
 **Success Criteria** (what must be TRUE):
+
   1. Блок преимуществ отображает ключевые аргументы: 30+ лет, техника в собственности, замена при поломке, оператор включён
   2. Страница условий аренды показывает форматы, минимальный срок (месяц), что входит в стоимость и что оплачивается отдельно
   3. Посетитель видит географию присутствия (Западная Сибирь, Казахстан, Якутия) и адреса баз
   4. Телефон кликабелен (tel: ссылка) на всех страницах
+
 **Plans**: TBD
 **UI hint**: yes
 
 ### Phase 5: SEO & Deployment
+
 **Goal**: Сайт доступен по боевому домену с HTTPS и индексируется Яндексом
 **Depends on**: Phase 4
 **Requirements**: TECH-01, TECH-02
 **Success Criteria** (what must be TRUE):
+
   1. Каждая страница каталога имеет уникальный `<title>` и `<meta name="description">` с региональными ключами
   2. Сайт открывается по боевому домену (punycode кириллики) через HTTPS без предупреждений
   3. Docker-контейнер запускается на VPS командой `docker compose up -d` без ошибок
+
 **Plans**: TBD
 
 ## Progress
