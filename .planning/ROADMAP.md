@@ -1,0 +1,81 @@
+# Roadmap: Аренда Техники
+
+## Overview
+
+От пустой визитки к B2B лид-машине: пять фаз последовательно собирают фундамент (Next.js + дизайн-система), затем каталог с калькулятором, затем весь движок захвата заявок, затем контент доверия и информацию, и завершают SEO-оптимизацией и деплоем на VPS.
+
+## Phases
+
+- [ ] **Phase 1: Foundation** - Next.js проект, дизайн-система жёлто-чёрная, адаптивный layout-shell
+- [ ] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости
+- [ ] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / MAX / Sheets)
+- [ ] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты
+- [ ] **Phase 5: SEO & Deployment** - Meta-теги, Docker + Caddy на VPS, домен и HTTPS
+
+## Phase Details
+
+### Phase 1: Foundation
+**Goal**: Работающий каркас сайта с дизайн-системой, который открывается на любом устройстве
+**Depends on**: Nothing (first phase)
+**Requirements**: TECH-03
+**Success Criteria** (what must be TRUE):
+  1. Сайт открывается в браузере и отображает корректный layout на мобильном (375 px) и десктопе (1280 px)
+  2. Жёлто-чёрная цветовая гамма применена через CSS-переменные / hardcoded hex (Tailwind v4)
+  3. Header с логотипом и nav и footer присутствуют на каждой странице
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 2: Catalog & Calculator
+**Goal**: Посетитель может изучить технику и получить ориентировочную стоимость аренды
+**Depends on**: Phase 1
+**Requirements**: CAT-01, CAT-02, CAT-03, CALC-01, CALC-02
+**Success Criteria** (what must be TRUE):
+  1. Посетитель видит каталог, сгруппированный по типу (Краны / Буровые / Спецтехника)
+  2. Карточка техники показывает фото, характеристики и ориентировочную цену
+  3. Калькулятор рассчитывает стоимость по выбранным параметрам (тип × срок × оператор)
+  4. Из калькулятора и карточки можно перейти к форме заявки
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 3: Lead Capture Engine
+**Goal**: Каждый лид надёжно фиксируется во всех четырёх каналах одновременно
+**Depends on**: Phase 2
+**Requirements**: LEAD-01, LEAD-02, LEAD-03, LEAD-04
+**Success Criteria** (what must be TRUE):
+  1. Посетитель может оставить заявку (имя + телефон + комментарий) — данные уходят в Google Sheets, email, Telegram и MAX одновременно через `Promise.allSettled`
+  2. Кнопка «Заказать звонок» присутствует на каждой странице и принимает имя + телефон
+  3. Сбой одного канала (например MAX) не теряет лид в остальных трёх
+  4. Honeypot-поле и Zod-валидация блокируют спам-заявки до записи в каналы
+**Plans**: TBD
+
+### Phase 4: Trust & Content
+**Goal**: Посетитель понимает, кому доверяет, на каких условиях и как связаться
+**Depends on**: Phase 3
+**Requirements**: TRUST-01, INFO-01, INFO-02, INFO-03
+**Success Criteria** (what must be TRUE):
+  1. Блок преимуществ отображает ключевые аргументы: 30+ лет, техника в собственности, замена при поломке, оператор включён
+  2. Страница условий аренды показывает форматы, минимальный срок (месяц), что входит в стоимость и что оплачивается отдельно
+  3. Посетитель видит географию присутствия (Западная Сибирь, Казахстан, Якутия) и адреса баз
+  4. Телефон кликабелен (tel: ссылка) на всех страницах
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 5: SEO & Deployment
+**Goal**: Сайт доступен по боевому домену с HTTPS и индексируется Яндексом
+**Depends on**: Phase 4
+**Requirements**: TECH-01, TECH-02
+**Success Criteria** (what must be TRUE):
+  1. Каждая страница каталога имеет уникальный `<title>` и `<meta name="description">` с региональными ключами
+  2. Сайт открывается по боевому домену (punycode кириллики) через HTTPS без предупреждений
+  3. Docker-контейнер запускается на VPS командой `docker compose up -d` без ошибок
+**Plans**: TBD
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation | 0/TBD | Not started | - |
+| 2. Catalog & Calculator | 0/TBD | Not started | - |
+| 3. Lead Capture Engine | 0/TBD | Not started | - |
+| 4. Trust & Content | 0/TBD | Not started | - |
+| 5. SEO & Deployment | 0/TBD | Not started | - |
