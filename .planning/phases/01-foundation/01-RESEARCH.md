@@ -664,17 +664,17 @@ official docs and AGARU production code.
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Company name for logo/copyright copy**
    - What we know: UI-SPEC uses `[Название компании]` placeholder
    - What's unclear: Whether the executor should use a placeholder or request the real name
-   - Recommendation: Use placeholder `[Название]` in Phase 1; real name entered in Phase 4 content pass
+   - RESOLVED: Use placeholder `[Название]` in Phase 1; real name entered in Phase 4 content pass. The plans implement the placeholder directly.
 
 2. **create-next-app Tailwind version behaviour on this machine**
    - What we know: npm reports `latest` tag = 16.3.0-preview.0; stable 15.x is 15.3.9
    - What's unclear: Whether `npx create-next-app@"next-15-3"` scaffolds Tailwind v3 or v4
-   - Recommendation: Always scaffold with `--no-tailwind` and install manually — eliminates uncertainty
+   - RESOLVED: Always scaffold with `--no-tailwind` and install Tailwind v4 manually — eliminates the uncertainty entirely. Plan 01-01 Task 1 hardcodes this `--no-tailwind` scaffold path.
 
 ---
 
