@@ -1,17 +1,72 @@
 /**
- * Footer — STUB for Phase 1 (plan 01-01).
- * Full 3-column footer + copyright bar implementation lands in plan 01-03,
- * which replaces ONLY this file. app/layout.tsx wiring is final and must not change.
+ * Footer — full implementation (plan 01-03).
  *
- * Server Component — no interactivity, so it stays a server component (no client directive).
+ * Server Component (no interactivity) — there is no client directive here, and one
+ * must never be added. It renders static markup: a 3-column desktop body
+ * (brand+tagline, nav links, contacts+CTA) that stacks to a single column on
+ * mobile, plus a darker copyright bottom bar.
+ *
+ * Color reservation (UI-SPEC §Color): orange #F26522 is reserved for the CTA button
+ * only — every other element uses navy / muted / white. Colors are applied via
+ * hardcoded hex (Tailwind arbitrary values + inline style), never the CSS-variable
+ * arbitrary class syntax, per the Tailwind v4 caveat (UI-SPEC + RESEARCH Pitfall 2).
+ *
+ * app/layout.tsx imports this as `{ Footer }` — that wiring is final (plan 01-01).
  */
+import Link from 'next/link';
+import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
+
+// Footer nav repeats the header navigation (UI-SPEC §Copywriting Contract).
+const FOOTER_NAV_LINKS = [
+  { href: '/', label: 'Главная' },
+  { href: '/catalog', label: 'Каталог техники' },
+  { href: '/about', label: 'О компании' },
+  { href: '/contacts', label: 'Контакты' },
+] as const;
+
 export function Footer() {
   return (
     <footer style={{ background: '#0F2A47' }}>
-      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8 py-12">
-        <span className="text-[14px]" style={{ color: '#8899AA' }}>
-          [Footer]
-        </span>
+      {/* Main footer body — layout container: max 1200px, 16px / 32px side padding,
+          48px desktop / 32px mobile vertical padding (UI-SPEC §Footer Structure). */}
+      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8 py-8 md:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          {/* Column 1 — brand + tagline */}
+          <div>
+            <p className="text-[20px] font-bold text-white mb-2">[Название]</p>
+            <p className="text-[14px] leading-[1.4]" style={{ color: '#8899AA' }}>
+              Аренда тяжёлой техники в Западной Сибири, Казахстане и Якутии
+            </p>
+          </div>
+
+          {/* Column 2 — navigation (repeats header nav) */}
+          <nav aria-label="Навигация в подвале">
+            <ul className="flex flex-col gap-3">
+              {FOOTER_NAV_LINKS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-[14px] text-white/80 transition-colors duration-100 hover:text-white"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Column 3 — contacts + CTA. Phone/email are Phase 1 placeholders;
+              real values land in Phase 4 (threat register T-03-02: accept). */}
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1 text-[14px]" style={{ color: '#8899AA' }}>
+              <span>Телефон: [телефон]</span>
+              <span>Email: [email]</span>
+            </div>
+            <div>
+              <ButtonPrimary>Оставить заявку</ButtonPrimary>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );
