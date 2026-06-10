@@ -6,7 +6,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation** - Next.js проект, дизайн-система navy + orange, адаптивный layout-shell
+- [x] **Phase 1: Foundation** - Next.js проект, дизайн-система navy + orange, адаптивный layout-shell
 - [ ] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости
 - [ ] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / MAX / Sheets)
 - [ ] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты
@@ -99,7 +99,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 3/3 | Verifying | - |
+| 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 0/TBD | Not started | - |
 | 3. Lead Capture Engine | 0/TBD | Not started | - |
 | 4. Trust & Content | 0/TBD | Not started | - |

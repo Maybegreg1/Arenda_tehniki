@@ -37,7 +37,7 @@
 
 - [ ] **TECH-01**: Каждая страница каталога имеет уникальный title и meta description для SEO (Яндекс)
 - [ ] **TECH-02**: Сайт деплоится на VPS через Docker + Caddy с автоматическим HTTPS
-- [ ] **TECH-03**: Сайт адаптирован для мобильных устройств
+- [x] **TECH-03**: Сайт адаптирован для мобильных устройств
 
 ## v2 Requirements
 
@@ -81,7 +81,7 @@
 | INFO-03 | Phase 4 | Pending |
 | TECH-01 | Phase 5 | Pending |
 | TECH-02 | Phase 5 | Pending |
-| TECH-03 | Phase 1 | Pending |
+| TECH-03 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 16 total
