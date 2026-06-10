@@ -55,7 +55,7 @@ Plans:
 
 **Wave 1**
 
-- [ ] 02-01-PLAN.md — Источник данных equipment.ts + UI-примитивы (ButtonPrimary href, ButtonSecondary, globals.css) (wave 1)
+- [x] 02-01-PLAN.md — Источник данных equipment.ts + UI-примитивы (ButtonPrimary href, ButtonSecondary, globals.css) (wave 1)
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -115,7 +115,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
-| 2. Catalog & Calculator | 0/TBD | Not started | - |
+| 2. Catalog & Calculator | 1/4 | In Progress|  |
 | 3. Lead Capture Engine | 0/TBD | Not started | - |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |
