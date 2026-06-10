@@ -68,6 +68,23 @@ export function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Copyright bottom bar — full-width strip, slightly darker than the footer body
+          (#0A1F38 = --color-footer-bar token), 40px tall, with a faint top hairline
+          (UI-SPEC §Footer Structure / Copywriting Contract). */}
+      <div
+        className="h-10 flex items-center"
+        style={{
+          background: '#0A1F38',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+        }}
+      >
+        <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8">
+          <p className="text-[14px]" style={{ color: '#8899AA' }}>
+            © 2026 [Название]. Все права защищены.
+          </p>
+        </div>
+      </div>
     </footer>
   );
 }
