@@ -33,8 +33,8 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02-PLAN.md — Sticky Header: logo, desktop nav, accessible mobile hamburger, CTA, scroll shadow (wave 2)
-- [ ] 01-03-PLAN.md — Footer: 3-col desktop / stacked mobile + darker copyright bar (wave 2)
+- [x] 01-02-PLAN.md — Sticky Header: logo, desktop nav, accessible mobile hamburger, CTA, scroll shadow (wave 2)
+- [x] 01-03-PLAN.md — Footer: 3-col desktop / stacked mobile + darker copyright bar (wave 2)
 
 **UI hint**: yes
 
@@ -99,7 +99,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/3 | In progress | - |
+| 1. Foundation | 3/3 | Verifying | - |
 | 2. Catalog & Calculator | 0/TBD | Not started | - |
 | 3. Lead Capture Engine | 0/TBD | Not started | - |
 | 4. Trust & Content | 0/TBD | Not started | - |

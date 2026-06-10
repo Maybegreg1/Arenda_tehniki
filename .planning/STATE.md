@@ -5,13 +5,13 @@ milestone_name: milestone
 status: executing
 stopped_at: Roadmap и STATE.md созданы, трассировка требований обновлена
 last_updated: "2026-06-09T20:11:38.165Z"
-last_activity: 2026-06-09 -- Phase 01 wave 1 complete (01-01 scaffold)
+last_activity: 2026-06-10 -- Phase 01 all 3 plans complete; verifying
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
-  percent: 33
+  completed_plans: 3
+  percent: 100
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-06-09)
 ## Current Position
 
 Phase: 1 of 5 (Foundation)
-Plan: 1 of 3 complete (01-01 scaffold); executing Wave 2 (Header + Footer)
-Status: Executing
-Last activity: 2026-06-09 -- Phase 01 wave 1 complete (01-01 scaffold)
+Plan: 3 of 3 complete (scaffold + Header + Footer); build green, verifying phase
+Status: Verifying
+Last activity: 2026-06-10 -- Phase 01 all 3 plans complete; verifying
 
-Progress: [███░░░░░░░] 33%
+Progress: [██████████] 100% (phase 1 plans)
 
 ## Performance Metrics
 
