@@ -50,7 +50,22 @@ Plans:
   3. Калькулятор рассчитывает стоимость по выбранным параметрам (единица техники × срок; оператор включён в цену)
   4. Из калькулятора и карточки можно перейти к форме заявки
 
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+
+**Wave 1**
+
+- [ ] 02-01-PLAN.md — Источник данных equipment.ts + UI-примитивы (ButtonPrimary href, ButtonSecondary, globals.css) (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 02-02-PLAN.md — EquipmentCard (фото/характеристики/цена/CTA) + CatalogEmptyState (wave 2)
+- [ ] 02-03-PLAN.md — Detail-страницы /catalog/[slug]: SSG + уникальные метаданные + 404 (wave 2)
+
+**Wave 3** *(blocked on Wave 1 + Wave 2)*
+
+- [ ] 02-04-PLAN.md — Калькулятор стоимости + страница каталога /catalog (группы + калькулятор) (wave 3)
+
 **UI hint**: yes
 
 ### Phase 3: Lead Capture Engine
