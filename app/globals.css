@@ -7,7 +7,7 @@
 @theme inline {
   --font-sans: var(--font-inter);
 
-  /* Project palette — UI-SPEC Color table */
+  /* Project palette — UI-SPEC Color table (Phase 1) */
   --color-primary: #0F2A47;
   --color-secondary: #1A3A5C;
   --color-surface: #F4F6F9;
@@ -16,6 +16,13 @@
   --color-muted: #8899AA;
   --color-white: #FFFFFF;
   --color-footer-bar: #0A1F38;
+
+  /* Phase 2 additions — UI-SPEC §Color Phase 2 roles */
+  --color-secondary-text: #5A6B7B;
+  --color-card-border: #E2E8F0;
+  --color-card-border-hover: #B0BEC5;
+  --color-stripe: #EEF1F5;
+  --color-accent-hover: #D4541A;
 }
 
 /* Same tokens as real CSS custom properties so var(--color-*) and the Inter
@@ -29,6 +36,13 @@
   --color-muted: #8899AA;
   --color-white: #FFFFFF;
   --color-footer-bar: #0A1F38;
+
+  /* Phase 2 additions — mirror of @theme inline above */
+  --color-secondary-text: #5A6B7B;
+  --color-card-border: #E2E8F0;
+  --color-card-border-hover: #B0BEC5;
+  --color-stripe: #EEF1F5;
+  --color-accent-hover: #D4541A;
 
   --font-inter: 'Inter', system-ui, sans-serif;
 }
@@ -52,4 +66,52 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* ============================================================
+   Phase 2 Additions
+   ============================================================ */
+
+/* Reduced motion — UI-SPEC §Accessibility Contract
+   Disables all transitions and animations for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Range slider thumb styling.
+   Cannot be expressed via Tailwind utilities (pseudo-element vendor prefixes).
+   UI-SPEC §Calculator slider thumb specs. */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0F2A47;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0F2A47;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+/* Focus ring on range slider thumb — UI-SPEC §Accessibility Contract */
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #F26522;
+  outline-offset: 2px;
+}
+
+input[type='range']:focus-visible::-moz-range-thumb {
+  outline: 2px solid #F26522;
+  outline-offset: 2px;
 }
