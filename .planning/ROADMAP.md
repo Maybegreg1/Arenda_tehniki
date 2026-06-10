@@ -60,7 +60,7 @@ Plans:
 **Wave 2** *(blocked on Wave 1 completion)*
 
 - [x] 02-02-PLAN.md — EquipmentCard (фото/характеристики/цена/CTA) + CatalogEmptyState (wave 2)
-- [ ] 02-03-PLAN.md — Detail-страницы /catalog/[slug]: SSG + уникальные метаданные + 404 (wave 2)
+- [x] 02-03-PLAN.md — Detail-страницы /catalog/[slug]: SSG + уникальные метаданные + 404 (wave 2)
 
 **Wave 3** *(blocked on Wave 1 + Wave 2)*
 
@@ -115,7 +115,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
-| 2. Catalog & Calculator | 2/4 | In Progress|  |
+| 2. Catalog & Calculator | 3/4 | In Progress|  |
 | 3. Lead Capture Engine | 0/TBD | Not started | - |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |

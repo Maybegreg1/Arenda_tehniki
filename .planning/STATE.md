@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 02 Plan 02 complete — EquipmentCard and CatalogEmptyState built
-last_updated: "2026-06-10T20:45:00.000Z"
+stopped_at: Phase 02 Plan 03 complete — /catalog/[slug] SSG detail page built
+last_updated: "2026-06-10T21:00:00.000Z"
 last_activity: 2026-06-10
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 7
-  completed_plans: 4
-  percent: 20
+  completed_plans: 5
+  percent: 25
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-06-09)
 ## Current Position
 
 Phase: 02 (catalog-calculator) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 Status: Ready to execute
 Last activity: 2026-06-10
 
-Progress: [██░░░░░░░░] 20% (1 of 5 phases)
+Progress: [██░░░░░░░░] 25% (1 of 5 phases, 5/7 plans done)
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Progress: [██░░░░░░░░] 20% (1 of 5 phases)
 *Updated after each plan completion*
 | Phase 02-catalog-calculator P01 | 12m | 3 tasks | 5 files |
 | Phase 02-catalog-calculator P02 | 8m | 2 tasks | 2 files |
+| Phase 02-catalog-calculator P03 | 2m | 1 task | 1 file |
 
 ## Accumulated Context
 
@@ -69,6 +70,8 @@ Recent decisions affecting current work:
 - [Phase ?]: ButtonPrimary and ButtonSecondary use conditional href prop rendering <a> vs <button> — single component approach over separate link variants
 - [02-02]: EquipmentCard hover via Tailwind group/group-hover (CSS-only) — server component cannot use onMouseEnter
 - [02-02]: next/image fill + aspect-video wrapper for responsive 16:9 in adaptive grid
+- [02-03]: Next 15 async params — type Props = { params: Promise<{ slug: string }> }, await params in both generateMetadata and page default export
+- [02-03]: T-02-06 mitigation — item.slug (trusted EQUIPMENT dataset) used in CTA href, not raw URL params.slug
 
 ### Pending Todos
 
@@ -86,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-10T20:45:00.000Z
-Stopped at: Phase 02 Plan 02 complete — EquipmentCard and CatalogEmptyState built
-Resume file: .planning/phases/02-catalog-calculator/02-03-PLAN.md
+Last session: 2026-06-10T21:00:00.000Z
+Stopped at: Phase 02 Plan 03 complete — /catalog/[slug] SSG detail page built
+Resume file: .planning/phases/02-catalog-calculator/02-04-PLAN.md
