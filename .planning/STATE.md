@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 1 (Foundation) завершена и верифицирована — каркас сайта готов
+stopped_at: Phase 2 (Catalog & Calculator) context gathered — ready for planning
 last_updated: "2026-06-10T00:00:00.000Z"
-last_activity: 2026-06-10 -- Phase 01 complete (verified PASS-WITH-NOTES)
+last_activity: 2026-06-10 -- Phase 02 context gathered (02-CONTEXT.md) + анкета №2 создана
 progress:
   total_phases: 5
   completed_phases: 1
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-09)
 
 **Core value:** Посетитель должен оставить заявку или заказать звонок — всё остальное вторично.
-**Current focus:** Phase 1 ✓ complete — next: Phase 2 (Catalog & Calculator)
+**Current focus:** Phase 2 (Catalog & Calculator) — context собран, next: `gsd-plan-phase 2`
 
 ## Current Position
 
-Phase: 1 of 5 (Foundation) ✓ COMPLETE
-Plan: 3 of 3 complete (scaffold + Header + Footer); verified PASS-WITH-NOTES
-Status: Phase 1 complete — ready for Phase 2 (Catalog & Calculator)
-Last activity: 2026-06-10 -- Phase 01 complete (verified)
+Phase: 2 of 5 (Catalog & Calculator) — CONTEXT gathered
+Plan: not yet planned (0 plans) — ready for `gsd-plan-phase 2`
+Status: Phase 2 context собран (02-CONTEXT.md); анкета №2 создана для сбора данных каталога/цен
+Last activity: 2026-06-10 -- Phase 02 context gathered
 
 Progress: [██░░░░░░░░] 20% (1 of 5 phases)
 
@@ -80,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-09
-Stopped at: Roadmap и STATE.md созданы, трассировка требований обновлена
-Resume file: None
+Last session: 2026-06-10
+Stopped at: Phase 2 context собран; анкета №2 (каталог/цены) создана в brief/
+Resume file: .planning/phases/02-catalog-calculator/02-CONTEXT.md
