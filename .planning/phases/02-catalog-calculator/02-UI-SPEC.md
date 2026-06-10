@@ -1,10 +1,12 @@
 ---
 phase: 2
 slug: catalog-calculator
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-06-10
+revised: 2026-06-10
+reviewed_at: 2026-06-10
 ---
 
 # Phase 2 — UI Design Contract: Catalog & Calculator
@@ -78,25 +80,39 @@ Exceptions:
 
 ---
 
-## Typography (Inherited)
+## Typography
 
 Font family: `Inter, system-ui, -apple-system, sans-serif`
 
+**Active Phase 2 type scale — exactly 4 roles:**
+
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
-| Body | 16px | 400 | 1.6 | Main paragraph, descriptions, spec values |
-| Label | 14px | 400 | 1.4 | Nav items, captions, spec keys, badges, price disclaimer |
-| Heading | 24px | 700 | 1.25 | Section headings (h2), group headings, card titles (h3) |
-| Display | 40px / 56px | 700 | 1.15 | Hero only — not used in Phase 2 catalog pages |
+| Label | 14px | 400 | 1.4 | Nav items, captions, spec-table key labels, price disclaimer, trust micro-line, calculation note, breadcrumb, fine print of all kinds |
+| Body | 16px | 400/700 | 1.6 | Main paragraph, descriptions, spec values, null-price "Цена по запросу" (400); card title h3 and card price figure "от X ₽/мес" use 700 at this size |
+| Heading | 24px | 700 | 1.25 | Section h2 headings, group headings, card titles are 16px/700 — this role is for section/page-section anchors and the detail-page price figure ("от X ₽/мес") |
+| Hero number | 32px | 700 | 1.1 | Calculator result value AND detail-page h1 — the single "hero number" size |
 
-Phase 2 additions:
-- **Price figure:** 20px / 700 / 1.2 — used for "от X ₽/мес" on cards and detail page (fits between Label and Heading; no new weight introduced — 700 already in use)
-- **Calc result:** 32px / 700 / 1.1 — the live estimated total in the calculator. Hardcoded in `.tsx` as `text-[32px] font-bold`
-- Only weights 400 and 700 — no third weight introduced
+**Clarification — Body 16px dual-weight pattern:**
+- `16px / 400` — body copy, descriptions, spec values, null-price placeholder
+- `16px / 700` — card title (h3), card price figure "от X ₽/мес"
+
+**Clarification — Heading 24px for detail price:**
+The detail-page price "от X ₽/мес" renders at 24px/700 (Heading role) to serve as a visual anchor in the specs column without introducing an extra size.
+
+**Inherited but NOT active on Phase 2 catalog pages:**
+- Display 40px / 56px — hero only (Phase 1 hero section). Mark as inherited-not-active. Do NOT count toward the 4-size limit.
+
+**Only weights 400 and 700 — no third weight introduced.**
+
+Sizes eliminated vs. previous draft:
+- 12px → absorbed into Label (14px). Minimum label size is 14px.
+- 20px → absorbed into Body (16px/700). Card price figure is 16px/700.
+- 28px → absorbed into Heading (24px). Detail-page price is 24px/700.
 
 ---
 
-## Color (Inherited)
+## Color
 
 | Role | Hex | Usage |
 |------|-----|-------|
@@ -106,18 +122,21 @@ Phase 2 additions:
 | Accent / CTA (10%) | `#F26522` | See reservation list above — nothing else |
 | Accent hover | `#D4541A` | CTA button hover only |
 | Main text | `#1C2B3A` | All body text on light surfaces |
-| Secondary text | `#8899AA` | Captions, spec keys, price disclaimer, placeholder text |
+| Functional secondary text | `#5A6B7B` | Functional small text that conveys information: spec-table key labels, price disclaimer, trust micro-line, calculation note, breadcrumb links, null-price "Цена по запросу" on cards. Contrast ≈ 5.0:1 on #FFFFFF — passes WCAG AA at 14px/400. |
+| Decorative muted | `#8899AA` | **Decoration and non-essential text ONLY** — e.g. placeholder text inside form controls, the disabled-state result "— ₽", catalog page subtitle (purely descriptive, not functional). NOT used for any text that conveys actionable information. Contrast ≈ 3.5:1 on #FFFFFF — fails AA for small text; reserved for decorative use only on Phase 2 pages. |
 | White | `#FFFFFF` | Text on dark backgrounds |
 | Destructive | `#DC2626` | Error states — not used in Phase 2 |
 | Card border | `#E2E8F0` | Default card border on light surface |
 | Card border hover | `#B0BEC5` | Card hover border — subtle lift signal |
 | Spec table stripe | `#EEF1F5` | Alternating row tint on detail spec table |
 
-**WCAG AA contrast checks:**
-- `#8899AA` on `#FFFFFF`: contrast ratio ≈ 3.5:1 — passes AA for large text (18px bold or 14px label); passes for decorative/supplementary text. The price disclaimer at 14px/400 is supplementary per WCAG guidance.
+**WCAG AA contrast checks (accurate ratios):**
+- `#5A6B7B` on `#FFFFFF`: contrast ratio ≈ 5.0:1 — passes AA (4.5:1 required for small text). Used for all functional secondary text at 14px/400.
+- `#8899AA` on `#FFFFFF`: contrast ratio ≈ 3.5:1 — fails AA for small functional text. Restricted to purely decorative/non-essential use.
 - `#1C2B3A` on `#F4F6F9`: contrast ratio ≈ 13.1:1 — passes AAA.
 - `#FFFFFF` on `#0F2A47`: contrast ratio ≈ 12.6:1 — passes AAA.
-- Price figure `#1C2B3A` on `#FFFFFF` card: 13.1:1 — passes AAA.
+- Card price figure `#1C2B3A` on `#FFFFFF` card: 13.1:1 — passes AAA.
+- Null price `#5A6B7B` on `#FFFFFF`: ≈ 5.0:1 — passes AA.
 
 ---
 
@@ -168,7 +187,7 @@ Usage in Phase 2: "Оставить заявку" (cards, detail page, calculato
 
 ### New Component: ButtonSecondary (Outlined) — Build in Phase 2
 
-The Secondary CTA contract was defined in Phase 1 but the component was not built. Phase 2 needs it for "Подробнее" on catalog cards. **Executor must build `components/ui/ButtonSecondary.tsx`.**
+The Secondary CTA contract was defined in Phase 1 but the component was not built. Phase 2 needs it for "Подробнее о технике" on catalog cards. **Executor must build `components/ui/ButtonSecondary.tsx`.**
 
 ```
 Background:       transparent
@@ -185,7 +204,7 @@ Focus ring:       outline 2px solid #F26522, outline-offset 2px
 On dark backgrounds (header context): border #FFFFFF, text #FFFFFF, hover bg rgba(255,255,255,0.08)
 ```
 
-Usage in Phase 2: "Подробнее" link from catalog card to `/catalog/[slug]`
+Usage in Phase 2: "Подробнее о технике" link from catalog card to `/catalog/[slug]`
 
 ---
 
@@ -252,28 +271,28 @@ Title (h3):
 
 Specs list (2–3 key specs):
   Layout:          vertical list, gap 4px (xs)
-  Each spec:       label 14px/400 #8899AA + space + value 14px/400 #1C2B3A, on one line
+  Each spec:       label 14px/400 #5A6B7B + space + value 14px/400 #1C2B3A, on one line
   Example:         "Грузоподъёмность: 500 т"
   Margin bottom:   12px (3× xs) after list
 
 Price line:
   "от X ₽/мес"
-  Size:            20px / weight 700 / line-height 1.2
+  Size:            16px / weight 700 / line-height 1.4
   Color:           #1C2B3A
   Format:          "от " + number formatted ru-RU (thousands separator: non-breaking space U+00A0) + " ₽/мес"
-  Placeholder:     "Цена по запросу" (14px/400/#8899AA) if monthlyRateRub is null
+  Placeholder:     "Цена по запросу" (14px/400/#5A6B7B) if monthlyRateRub is null
   Margin bottom:   4px (xs)
 
 Price disclaimer:
   "Ориентировочная цена · оператор включён · мин. 1 мес"
-  Size:            12px / weight 400 / line-height 1.4
-  Color:           #8899AA
+  Size:            14px / weight 400 / line-height 1.4
+  Color:           #5A6B7B
   Margin bottom:   16px (md)
 
 CTA row (below price):
   Layout:          flex row, gap 8px (sm), align items center
   Left:            ButtonPrimary "Оставить заявку" — href="/#request?equipment={slug}&months=1"
-  Right:           ButtonSecondary "Подробнее" — href="/catalog/{slug}"
+  Right:           ButtonSecondary "Подробнее о технике" — href="/catalog/{slug}"
   Note:            On narrow cards (< 280px computed width), stack vertically
 ```
 
@@ -302,13 +321,14 @@ Image column (desktop: 55% width, mobile: full width):
 Specs column (desktop: 45% width, padded left 32px; mobile: full width, padding top 24px):
 
   Price block:
-    Label:         "Стоимость аренды" — 14px/400/#8899AA
-    Price:         "от X ₽/мес" — 28px/700/#1C2B3A (one size up from card for visual anchor)
+    Label:         "Стоимость аренды" — 14px/400/#5A6B7B
+    Price:         "от X ₽/мес" — 24px/700/#1C2B3A (Heading role — visual anchor in specs column)
                    Format: ru-RU non-breaking-space thousands separator
-    Placeholder:   "Цена по запросу" (16px/400/#8899AA) if null
-    Disclaimer:    "Ориентировочная цена, для детального расчёта свяжитесь с нами" — 12px/400/#8899AA
+    Placeholder:   "Цена по запросу" (16px/400/#5A6B7B) if null
+    Disclaimer:    "Ориентировочная цена, для детального расчёта свяжитесь с нами"
+                   — 14px/400/#5A6B7B
     Trust line:    "Оператор включён · минимальный срок 1 месяц · доставка рассчитывается отдельно"
-                   — 12px/400/#8899AA
+                   — 14px/400/#5A6B7B
     Margin below:  24px (lg) before CTA
 
   CTA:
@@ -322,7 +342,7 @@ Specs column (desktop: 45% width, padded left 32px; mobile: full width, padding 
     Row height:    48px (touch-target safe)
     Row bg even:   #FFFFFF
     Row bg odd:    #EEF1F5 (Spec table stripe)
-    Key cell:      14px/400/#8899AA, padding 12px 16px
+    Key cell:      14px/400/#5A6B7B, padding 12px 16px
     Value cell:    14px/400/#1C2B3A, padding 12px 16px
     Border:        none (rely on alternating bg)
     Table radius:  6px (overflow hidden on table wrapper)
@@ -340,7 +360,7 @@ Specs column (desktop: 45% width, padded left 32px; mobile: full width, padding 
 Breadcrumb (top of page, above h1):
   "Каталог техники → [Equipment name]"
   Size:            14px/400/1.4
-  Color:           links #8899AA, separator #8899AA, current item #1C2B3A
+  Color:           links #5A6B7B, separator #5A6B7B, current item #1C2B3A
   Margin bottom:   16px (md)
   "Каталог техники" links to /catalog
 ```
@@ -362,6 +382,7 @@ Page title (h1):
 Page subtitle:
   "Гусеничные краны, буровые установки и спецтехника — аренда с оператором по Западной Сибири, Казахстану и Якутии"
   Size:            16px / weight 400 / line-height 1.6 / color #8899AA
+  (Decorative/descriptive — not actionable. #8899AA acceptable here.)
   Margin bottom:   48px (2xl)
 
 Groups order: Краны → Буровые установки → Спецтехника (matches CONTEXT spec)
@@ -459,14 +480,14 @@ Slider element (<input type="range">):
 Stepper fallback (below slider):
   Layout: flex row, align center, gap 8px, justify flex-end
   Minus button:
-    Size:     36px × 36px
+    Size:     40px × 40px  (on 4px grid; padding extends hit area to ≥44px)
     Border:   1px solid #B0BEC5
     Radius:   6px
     Label:    "−"  (aria-label: "Уменьшить срок")
     Disabled at min=1: background #F4F6F9, cursor not-allowed
   Input:
     Width:    56px
-    Height:   36px
+    Height:   40px
     Text align: center
     Font:     Inter 16px/400/#1C2B3A
     Border:   1px solid #B0BEC5
@@ -490,7 +511,7 @@ Result container:
   Margin bottom: 24px (lg)
 
 Result label: "Ориентировочная стоимость"
-  Size: 14px / weight 400 / color #8899AA
+  Size: 14px / weight 400 / color #5A6B7B
   Margin bottom: 4px
 
 Result value: formatted total
@@ -504,17 +525,17 @@ Result value: formatted total
 
 Calculation note:
   "За {N} мес. × {unit_rate} ₽/мес"
-  Size: 12px / weight 400 / color #8899AA
+  Size: 14px / weight 400 / color #5A6B7B
   Shown below result value
 
 Disclaimer line:
   "Ориентировочная цена, для детального расчёта свяжитесь с нами"
-  Size: 12px / weight 400 / color #8899AA
+  Size: 14px / weight 400 / color #5A6B7B
   Margin top: 4px
 
 Trust micro-line:
   "оператор включён · мин. 1 мес"
-  Size: 12px / weight 400 / color #8899AA
+  Size: 14px / weight 400 / color #5A6B7B
   Separator · is the middle dot U+00B7
 
 --- Calculator CTA ---
@@ -535,10 +556,10 @@ ButtonPrimary "Получить расчёт"
 Equipment selector: shows default disabled option "— Выберите единицу техники —"
 Months slider: visible, defaulted to 1, functional (user can pre-set before selecting equipment)
 Result container: shown but grayed out
-  Result value: "— ₽" — 32px/700/#8899AA (muted, not navy)
+  Result value: "— ₽" — 32px/700/#8899AA (muted, decorative placeholder — not actionable)
   Calculation note: hidden
   Disclaimer line: "Выберите технику, чтобы увидеть расчёт"
-                   14px/400/#8899AA
+                   14px/400/#5A6B7B  (functional instruction — uses accessible color)
 CTA button: disabled state (gray background, no href)
 ```
 
@@ -550,10 +571,10 @@ Shown if the equipment data array for a group is empty (defensive — should not
 
 ```
 Container: centered, padding 48px (2xl) vertical
-Icon:      lucide-react <Construction> or <HardHat>, 48px × 48px, color #8899AA
-Heading:   "Техника скоро появится" — 20px/700/#1C2B3A
-Body:      "Раздел обновляется. Позвоните нам — поможем подобрать нужное оборудование." — 16px/400/#8899AA
-CTA:       ButtonPrimary "Позвонить" href="tel:+79932901611"
+Icon:      lucide-react <Construction> or <HardHat>, 48px × 48px, color #5A6B7B
+Heading:   "Техника скоро появится" — 24px/700/#1C2B3A
+Body:      "Раздел обновляется. Позвоните нам — поможем подобрать нужное оборудование." — 16px/400/#5A6B7B
+CTA:       ButtonPrimary "Позвонить нам" href="tel:+79932901611"
 ```
 
 Catalog-level empty state (all groups empty — extremely defensive):
@@ -577,15 +598,17 @@ Result:      digits + non-breaking space U+00A0 as thousands separator
 
 Card format: "от " + formatted_number + " ₽/мес"
              e.g. "от 350 000 ₽/мес"
+             Size: 16px/700 (Body bold role)
 
 Detail page: "от " + formatted_number + " ₽/мес"
-             Same format, larger type (28px)
+             Same format, 24px/700 (Heading role — visual anchor)
 
 Calculator:  formatted_number + " ₽"
              e.g. "700 000 ₽"
              No "от" — this is a derived calculation, not a range floor
+             Size: 32px/700 (Hero number role)
 
-Null price:  "Цена по запросу" (14px/400/#8899AA on cards; 16px/400/#8899AA on detail)
+Null price:  "Цена по запросу" (14px/400/#5A6B7B on cards; 16px/400/#5A6B7B on detail)
 ```
 
 ---
@@ -603,7 +626,7 @@ Button label:  "Оставить заявку" — on catalog cards and detail p
                "Получить расчёт" — in calculator (consistent with Phase 1 hero CTA)
 
 Placement:
-  Card:        Bottom of card text area, primary CTA left, secondary "Подробнее" right
+  Card:        Bottom of card text area, primary CTA left, secondary "Подробнее о технике" right
   Detail page: In specs column, below price block, above spec table
   Calculator:  Below result display, full-width on mobile
 
@@ -619,7 +642,7 @@ Phase 3 behavior (out of scope here — noted for continuity):
 The ButtonSecondary component must be built in Phase 2 (it was specced in Phase 1 but not implemented).
 
 Usage in Phase 2:
-- "Подробнее" on catalog card → `/catalog/{slug}` (opens detail page)
+- "Подробнее о технике" on catalog card → `/catalog/{slug}` (opens detail page)
 
 NOT used for:
 - Any orange context — it has an orange border so must not be placed on orange backgrounds
@@ -644,7 +667,7 @@ Phase 2 additions:
 | Group heading: drilling | Буровые установки |
 | Group heading: special | Спецтехника |
 | Card CTA | Оставить заявку |
-| Card secondary CTA | Подробнее |
+| Card secondary CTA | Подробнее о технике |
 | Detail page CTA | Оставить заявку |
 | Detail price label | Стоимость аренды |
 | Detail breadcrumb root | Каталог техники |
@@ -662,6 +685,7 @@ Phase 2 additions:
 | Null price (card) | Цена по запросу |
 | Group empty state heading | Техника скоро появится |
 | Group empty state body | Раздел обновляется. Позвоните нам — поможем подобрать нужное оборудование. |
+| Group empty state CTA | Позвонить нам |
 | Catalog empty state heading | Каталог обновляется |
 | Catalog empty state body | Список техники временно недоступен. Свяжитесь с нами напрямую. |
 | Catalog empty state CTA | Оставить заявку |
@@ -684,15 +708,15 @@ All interactive elements in Phase 2 must meet these requirements:
 
 | Requirement | Implementation |
 |-------------|----------------|
-| Touch targets ≥ 44px | All buttons 48–52px height; stepper buttons 36px with padding to 44px hit area |
+| Touch targets ≥ 44px | All buttons 48–52px height; stepper buttons 40px with padding to ≥44px hit area |
 | Focus ring visible | `outline: 2px solid #F26522; outline-offset: 2px` on all focusable elements |
 | Keyboard navigation | Slider: native arrow key support. Stepper: Tab between buttons and input |
 | Screen reader labels | aria-label on all icon buttons, select, range input |
 | Live regions | `aria-live="polite"` on calculator result container |
 | Heading hierarchy | h1 per page, h2 for sections (groups + calculator), h3 for card titles |
 | Image alt text | Every equipment image has descriptive alt text |
-| Link discernibility | CTA links must have visible text ("Оставить заявку", "Подробнее") — no "click here" |
-| Color contrast | All verified above in Color section |
+| Link discernibility | CTA links must have visible text ("Оставить заявку", "Подробнее о технике") — no "click here" |
+| Color contrast | All functional text at ≥ 4.5:1. See Color section for accurate ratios. |
 | Reduced motion | Wrap result transition and card hover transition in `@media (prefers-reduced-motion: reduce) { transition: none }` in globals.css |
 
 ---
@@ -724,11 +748,11 @@ No external component registries used in Phase 2. All components are hand-rolled
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS (stepper raised 36px → 40px to clear the off-grid FLAG)
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-06-10 (revision 1 — Dimension 4 typography BLOCK resolved; contrast + copy FLAGs also fixed)
