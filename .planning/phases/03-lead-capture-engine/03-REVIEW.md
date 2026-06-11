@@ -29,6 +29,7 @@ files_reviewed_list:
   - __tests__/leads/orchestrator.test.ts
   - __tests__/leads/schema-format.test.ts
   - __tests__/leads/schema.test.ts
+  - __tests__/leads/adapters-skip.test.ts  # added by CR-fix commit ae136f9 (CR-01/CR-02 coverage); not in original review scope
 findings:
   critical: 2
   warning: 7
