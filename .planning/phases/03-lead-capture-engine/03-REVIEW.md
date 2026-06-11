@@ -34,7 +34,11 @@ findings:
   warning: 7
   info: 6
   total: 15
-status: issues_found
+status: blockers_resolved
+resolution:
+  fixed_commit: ae136f9
+  fixed: [CR-01, CR-02, WR-04, WR-05, WR-07, IN-01]
+  deferred: [WR-01, WR-02, WR-03, WR-06, IN-02, IN-03, IN-04, IN-05, IN-06]
 ---
 
 # Phase 3: Code Review Report
@@ -57,6 +61,27 @@ However, two correctness defects undermine the phase's single business goal — 
 2. **CR-02 (BLOCKER):** The graceful-skip dev-sink logs the **entire payload** — name + phone (PII) — via `console.log` in all three adapters. This directly contradicts the phase's stated privacy contract (T-03-05: "PII НЕ логируется") and, combined with CR-01, is the *only* place a skipped-channel lead is recorded — so PII lands in logs precisely when the engine is misconfigured in production.
 
 Plus seven warnings (dead `message` field rendered nowhere, `normalizePhone` false-positives that fabricate `+7` numbers from non-phone input, an unused-export / dead-variable cluster, a phone-number format inconsistency between the orchestrator and the UI, a privacy-policy claim contradicted by the architecture, and a stale-`onSuccess`-closure risk in the modal) and six info items.
+
+---
+
+## Resolution (2026-06-12, commit `ae136f9`)
+
+**Both blockers fixed + four warnings + one info, with tests. Re-verified: vitest 43/43, build green.**
+
+### Fixed
+
+- **CR-01 (BLOCKER) — silent lead loss:** channel contract changed from `Promise<void>` to `Promise<ChannelResult>` (`{ channel, delivered }`) in `lib/leads/types.ts`; all three adapters now return `delivered:false` on graceful-skip and `delivered:true` after a real send. `orchestrateLead` counts success only on `delivered === true`. In production an all-skip returns the fallback-phone error instead of a fake success. Dev (`NODE_ENV !== 'production'`) keeps the local dev-sink affordance but logs an explicit `console.warn` — never silent. New tests cover all-skip→error (prod), all-skip→success (dev), and mixed skip+delivered→success.
+- **CR-02 (BLOCKER) — PII in logs:** all three adapter skip branches log a non-PII marker (`'[dev-sink:email] skipped (no SMTP credentials)'`) instead of the payload. New `adapters-skip.test.ts` asserts the logged text contains neither the name nor the phone.
+- **WR-04 — fallback phone:** centralized in `lib/leads/constants.ts` (`FALLBACK_PHONE_DISPLAY` / `FALLBACK_PHONE_E164`); orchestrator message and `FormError` now share one source; the malformed `+7 993 290 1611` grouping is gone.
+- **WR-05 — /privacy cross-border:** §6/§7 now disclose third-party notification/storage processors (messaging + cloud spreadsheet) and cross-border transfer under 152-FZ Art. 12, replacing the false "no transfer" claim, with a bracketed legal-review marker.
+- **WR-07 — modal stale success:** `CallbackForm` is keyed on `isOpen`, so reopening after a successful submit starts a fresh form. This also resolves the WR-06 sub-issue (focus lost on reopen-after-success, since the name input now exists again).
+- **IN-01** — merged duplicate type imports in the orchestrator.
+
+### Deferred (non-blocking, tracked for a follow-up hardening pass)
+
+- **WR-02 — `normalizePhone` accepts implausible numbers** (e.g. `0000000000`). NOT fixed as the reviewer suggested: the proposed `/^\+79\d{9}$/` would **reject Kazakhstan mobiles**, which start `+77…`, and this business serves Kazakhstan. A correct fix needs an RU+KZ-aware rule; deferred rather than risk dropping valid KZ leads. Impact is garbage-in on a free-text field, not lead loss.
+- **WR-01 — `FormState.message` unrendered:** the real risk (phone drift) is resolved by WR-04's shared constant. The field is kept as the canonical string for logs/tests; `FormError` remains the presentational source of truth (rendering `message` too would double the text).
+- **WR-03 (dead-code dup), WR-06 (50ms focus `setTimeout` — works today; the approved modal behavior was left intact to avoid regressing it), IN-02..IN-06** (cast smells, `equipment` server-side `z.enum`, `secure` env toggle, `escapeHtml` single-quote) — minor quality items for a later pass; none affect Phase 3 goal achievement.
 
 ---
 
