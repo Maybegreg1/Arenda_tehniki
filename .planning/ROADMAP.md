@@ -80,7 +80,23 @@ Plans:
   3. Сбой одного канала (например Telegram) не теряет лид в остальных активных каналах
   4. Honeypot-поле и Zod-валидация блокируют спам-заявки до записи в каналы
 
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+
+**Wave 1**
+
+- [ ] 03-01-lead-contracts-PLAN.md — Контракты движка: типы, Zod-схема + нормализация телефона, форматтер, env-шаблон, тест-раннер (wave 1)
+- [ ] 03-05-privacy-page-PLAN.md — Страница /privacy (152-ФЗ, 12 разделов, плейсхолдеры реквизитов) (wave 1)
+
+**Wave 2** *(blocked on Wave 1)*
+
+- [ ] 03-02-channel-fanout-PLAN.md — Адаптеры email/Telegram/Sheets + оркестратор Promise.allSettled + Server Action + юнит-тесты (wave 2)
+
+**Wave 3** *(blocked on Wave 2)*
+
+- [ ] 03-03-lead-form-PLAN.md — Полная форма заявки #request + баннер калькулятора + состояния успеха/сбоя (wave 3)
+- [ ] 03-04-callback-modal-PLAN.md — Модалка «Заказать звонок» + плавающая кнопка на каждой странице (wave 3)
 
 ### Phase 4: Trust & Content
 
@@ -116,6 +132,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
-| 3. Lead Capture Engine | 0/TBD | Not started | - |
+| 3. Lead Capture Engine | 0/5 | Planned | - |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |
