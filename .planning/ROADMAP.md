@@ -148,7 +148,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
-| 3. Lead Capture Engine | 5/5 | Complete   | 2026-06-11 |
+| 3. Lead Capture Engine | 5/5 | Complete    | 2026-06-11 |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. Design Polish | 0/TBD | Not started | - |
 | 6. SEO & Deployment | 0/TBD | Not started | - |
