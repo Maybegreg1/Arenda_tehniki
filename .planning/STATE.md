@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 02 Plan 03 complete — /catalog/[slug] SSG detail page built
+status: ready
+stopped_at: Phase 2 complete — Catalog & Calculator (incl. UI redesign + verification)
 last_updated: "2026-06-11T10:30:16.709Z"
 last_activity: 2026-06-11
 progress:
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-09)
 
 **Core value:** Посетитель должен оставить заявку или заказать звонок — всё остальное вторично.
-**Current focus:** Phase 02 — catalog-calculator
+**Current focus:** Phase 3 — lead-capture-engine (not started)
 
 ## Current Position
 
-Phase: 3
+Phase: 3 of 5 (Lead Capture Engine) — not started
 Plan: Not started
-Status: Awaiting checkpoint:human-verify (Task 3)
-Last activity: 2026-06-11
+Status: Phase 2 complete; ready for Phase 3 (discuss → plan → execute)
+Last activity: 2026-06-11 — Phase 2 (Catalog & Calculator) complete + UI redesign
 
-Progress: [██░░░░░░░░] 25% (1 of 5 phases, 5/7 plans done)
+Progress: [████░░░░░░] 40% (2 of 5 phases, 7/7 plans done)
 
 ## Performance Metrics
 
@@ -89,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-10T21:00:00.000Z
-Stopped at: Phase 02 Plan 03 complete — /catalog/[slug] SSG detail page built
-Resume file: .planning/phases/02-catalog-calculator/02-04-PLAN.md
+Last session: 2026-06-11T10:30:00.000Z
+Stopped at: Phase 2 complete — Catalog & Calculator (UI redesign + verification passed)
+Resume: run /gsd:discuss-phase 3 (Lead Capture Engine — no CONTEXT.md yet)
