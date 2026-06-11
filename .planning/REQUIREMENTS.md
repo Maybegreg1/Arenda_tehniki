@@ -39,6 +39,10 @@
 - [ ] **TECH-02**: Сайт деплоится на VPS через Docker + Caddy с автоматическим HTTPS
 - [x] **TECH-03**: Сайт адаптирован для мобильных устройств
 
+### Дизайн
+
+- [ ] **DESIGN-01**: Сайт имеет отполированный, оригинальный визуальный дизайн выше функционального baseline — выраженная иерархия, hero-визуал, реальные фото, согласованные микровзаимодействия и единая типографика по всем страницам (сквозной полиш после наполнения контентом)
+
 ## v2 Requirements
 
 ### Доверие и репутация
@@ -79,14 +83,15 @@
 | INFO-01 | Phase 4 | Pending |
 | INFO-02 | Phase 4 | Pending |
 | INFO-03 | Phase 4 | Pending |
-| TECH-01 | Phase 5 | Pending |
-| TECH-02 | Phase 5 | Pending |
+| DESIGN-01 | Phase 5 | Pending |
+| TECH-01 | Phase 6 | Pending |
+| TECH-02 | Phase 6 | Pending |
 | TECH-03 | Phase 1 | Complete |
 
 **Coverage:**
 
-- v1 requirements: 16 total
-- Mapped to phases: 16/16 ✓
+- v1 requirements: 17 total
+- Mapped to phases: 17/17 ✓
 - Unmapped: 0
 
 ---

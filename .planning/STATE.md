@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-02-channel-fanout-PLAN.md
-last_updated: "2026-06-11T20:49:59.619Z"
-last_activity: 2026-06-11
+stopped_at: Completed 03-04-callback-modal-PLAN.md (Phase 3 all 5 plans done — phase gates pending)
+last_updated: "2026-06-12T00:00:00.000Z"
+last_activity: 2026-06-12
 progress:
-  total_phases: 5
+  total_phases: 6
   completed_phases: 2
   total_plans: 12
-  completed_plans: 11
+  completed_plans: 12
   percent: 40
 ---
 
@@ -59,6 +59,7 @@ Progress: [████░░░░░░] 40% (2 of 5 phases, 7/7 plans done)
 | Phase 03-lead-capture-engine P05 | 5min | 1 tasks | 1 files |
 | Phase 03-lead-capture-engine P02 | 9min | 3 tasks | 8 files |
 | Phase 03-lead-capture-engine P03 | 30min | 4 tasks | 5 files |
+| Phase 03-lead-capture-engine P04 | 20min | 4 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,7 @@ Recent decisions affecting current work:
 - [Phase ?]: nodemailer (SMTP) over resend: customer has SMTP access (D-14) — No external service needed; nodemailer is 15y old Node.js standard
 - [Phase ?]: FormState defined in lib/leads/types.ts, not in Server Action — Single source of truth; Server Action re-exports in Wave 2
 - [03-03]: Homepage section order for Phase 3 stays as-is (LEAD-01 correct): inserting assortment/trust content ABOVE #request form deferred to Phase 4 (Trust & Content owns homepage IA)
+- [03-04]: Дизайн-полиш выделен в отдельную фазу — новая Phase 5: Design Polish (DESIGN-01), перед деплоем; SEO & Deployment renumbered Phase 5 → Phase 6. Текущий вид Phase 3 — функциональный baseline по UI-SPEC, не финальный визуал
 
 ### Pending Todos
 
@@ -96,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-11T20:50:00.000Z
-Stopped at: Completed 03-03-lead-form-PLAN.md
-Resume: Execute 03-04-callback-modal-PLAN.md (next plan in wave 3)
+Last session: 2026-06-12T00:00:00.000Z
+Stopped at: Completed 03-04-callback-modal-PLAN.md — all 5 Phase 3 plans done (checkpoint approved)
+Resume: Phase 3 gates — final build (dev stopped first), code review (gsd-code-review 03), gsd-verifier → VERIFICATION.md, then phase complete 03
