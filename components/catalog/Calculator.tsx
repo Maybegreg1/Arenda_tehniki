@@ -17,7 +17,7 @@
  */
 
 import { useState } from 'react';
-import { EQUIPMENT, formatPrice } from '@/data/equipment';
+import { EQUIPMENT, formatPrice, buildRequestHref } from '@/data/equipment';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
 
 // Именованные const для границ срока — нет магических чисел в JSX (coding-style).
@@ -58,7 +58,7 @@ export function Calculator() {
   const handleDecrement = () => setMonths((m) => Math.max(MIN_MONTHS, m - 1));
   const handleIncrement = () => setMonths((m) => Math.min(MAX_MONTHS, m + 1));
 
-  const ctaHref = selectedSlug !== '' ? `/#request?equipment=${selectedSlug}&months=${months}` : undefined;
+  const ctaHref = selectedSlug !== '' ? buildRequestHref(selectedSlug, months) : undefined;
 
   return (
     <section
@@ -203,21 +203,27 @@ export function Calculator() {
                 Получить точную смету
               </ButtonPrimary>
             ) : (
-              <button
-                type="button"
-                aria-disabled="true"
-                tabIndex={-1}
-                className="w-full h-12 md:h-[52px] px-8 rounded-[6px] text-[16px] font-bold inline-flex items-center justify-center"
-                style={{
-                  background: '#1B3A5C',
-                  color: 'rgba(255,255,255,0.45)',
-                  cursor: 'not-allowed',
-                  pointerEvents: 'none',
-                  border: '1px solid #24486B',
-                }}
-              >
-                Получить точную смету
-              </button>
+              <>
+                <button
+                  type="button"
+                  aria-disabled="true"
+                  aria-describedby="calc-cta-hint"
+                  onClick={(e) => e.preventDefault()}
+                  className="w-full h-12 md:h-[52px] px-8 rounded-[6px] text-[16px] font-bold inline-flex items-center justify-center"
+                  style={{
+                    background: '#1B3A5C',
+                    // WCAG 1.4.3: 0.72 white on #1B3A5C clears 4.5:1; stays focusable (no tabIndex=-1).
+                    color: 'rgba(255,255,255,0.72)',
+                    cursor: 'not-allowed',
+                    border: '1px solid #24486B',
+                  }}
+                >
+                  Получить точную смету
+                </button>
+                <span id="calc-cta-hint" className="sr-only">
+                  Выберите единицу техники, чтобы рассчитать стоимость
+                </span>
+              </>
             )}
 
             <p className="text-[12px] leading-[1.5] mt-3" style={{ color: 'rgba(255,255,255,0.5)' }}>

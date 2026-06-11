@@ -13,7 +13,7 @@
  */
 import Image from 'next/image';
 import type { Equipment, EquipmentType } from '@/data/equipment';
-import { formatPrice } from '@/data/equipment';
+import { formatPrice, buildRequestHref } from '@/data/equipment';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
 import { ButtonSecondary } from '@/components/ui/ButtonSecondary';
 
@@ -115,7 +115,7 @@ export function EquipmentCard({ item }: EquipmentCardProps) {
 
         {/* CTA */}
         <div className="flex flex-col gap-2">
-          <ButtonPrimary href={`/#request?equipment=${item.slug}&months=1`} className="w-full">
+          <ButtonPrimary href={buildRequestHref(item.slug, 1)} className="w-full">
             Оставить заявку
           </ButtonPrimary>
           <ButtonSecondary href={`/catalog/${item.slug}`} className="w-full">

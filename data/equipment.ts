@@ -156,5 +156,20 @@ const _fmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
  * @example formatPrice(350000) → "350 000"
  */
 export function formatPrice(rub: number): string {
+  // Guard against NaN/Infinity/negative so a future edit can't render "NaN ₽" to users.
+  if (!Number.isFinite(rub) || rub < 0) return _fmt.format(0);
   return _fmt.format(rub);
+}
+
+/**
+ * Ссылка на форму заявки (Фаза 3) с предзаполненными параметрами.
+ *
+ * ВАЖНО (CR-01): query-строка идёт ДО фрагмента (`/?…#request`). Если параметры
+ * поставить после `#` (`/#request?…`), они попадают во фрагмент и НЕ читаются
+ * через `URLSearchParams(location.search)` — предзаполнение формы молча ломается.
+ * URLSearchParams также корректно кодирует значения.
+ */
+export function buildRequestHref(slug: string, months: number): string {
+  const params = new URLSearchParams({ equipment: slug, months: String(months) });
+  return `/?${params.toString()}#request`;
 }

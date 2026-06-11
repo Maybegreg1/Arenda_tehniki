@@ -16,7 +16,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ChevronRight } from 'lucide-react';
 
-import { EQUIPMENT, formatPrice, type EquipmentType } from '@/data/equipment';
+import { EQUIPMENT, formatPrice, buildRequestHref, type EquipmentType } from '@/data/equipment';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -123,7 +123,7 @@ export default async function EquipmentDetailPage({ params }: Props) {
               </p>
 
               <div className="flex flex-col gap-2.5">
-                <ButtonPrimary href={`/#request?equipment=${item.slug}&months=1`} className="w-full">
+                <ButtonPrimary href={buildRequestHref(item.slug, 1)} className="w-full">
                   Оставить заявку
                 </ButtonPrimary>
                 <Link
