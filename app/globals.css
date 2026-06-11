@@ -6,6 +6,8 @@
    inside client components and arbitrary values (Pitfall 2). */
 @theme inline {
   --font-sans: var(--font-inter);
+  /* Display family — Oswald (condensed industrial), headings + numeric readouts. */
+  --font-display: var(--font-oswald);
 
   /* Project palette — UI-SPEC Color table (Phase 1) */
   --color-primary: #0F2A47;
@@ -23,6 +25,11 @@
   --color-card-border-hover: #B0BEC5;
   --color-stripe: #EEF1F5;
   --color-accent-hover: #D4541A;
+
+  /* Redesign roles — navy "control panel" surfaces (Phase 2 redesign) */
+  --color-ink: #0A1F38;          /* deepest navy — panel base */
+  --color-panel: #11304E;        /* raised navy surface inside panels */
+  --color-panel-line: #24486B;   /* hairline on navy */
 }
 
 /* Same tokens as real CSS custom properties so var(--color-*) and the Inter
@@ -114,4 +121,60 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
 input[type='range']:focus-visible::-moz-range-thumb {
   outline: 2px solid #F26522;
   outline-offset: 2px;
+}
+
+/* ============================================================
+   Phase 2 Redesign — industrial control-panel system
+   ============================================================ */
+
+/* Orange slider thumb for the dark calculator panel (overrides the navy default).
+   accent-color paints the filled track orange across browsers. */
+.slider-orange {
+  accent-color: #F26522;
+}
+.slider-orange::-webkit-slider-thumb {
+  background: #F26522;
+  border-color: #0A1F38;
+}
+.slider-orange::-moz-range-thumb {
+  background: #F26522;
+  border-color: #0A1F38;
+}
+
+/* Blueprint grid texture — thin technical lines over navy surfaces.
+   Used as a subtle background on hero/panel sections (industrial dossier feel). */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Anchor scroll offset so sticky-header navigation lands below the header. */
+[id].scroll-anchor {
+  scroll-margin-top: 96px;
+}
+
+/* Tabular figures for numeric readouts (prices, calculator total). */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Hero entrance — runs once on load; the reduced-motion block above neutralises it. */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: riseIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-in-delay {
+  animation: riseIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
