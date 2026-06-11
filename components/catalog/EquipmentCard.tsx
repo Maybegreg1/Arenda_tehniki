@@ -7,7 +7,7 @@
  * Цвета — hardcoded hex / Tailwind arbitrary values. Оранжевый #F26522 только в CTA
  * и hover-индикаторе (UI-SPEC §Accent Color Reservation).
  *
- * CTA «Оставить заявку» — ButtonPrimary href="/#request?equipment={slug}&months=1"
+ * CTA «Оставить заявку» — ButtonPrimary href=buildRequestHref(slug, 1) → /?equipment=…&months=1#request
  * CTA «Подробнее» — ButtonSecondary href="/catalog/{slug}"
  * Slug берётся ИСКЛЮЧИТЕЛЬНО из типизированного item: Equipment (T-02-03 mitigate).
  */

@@ -7,7 +7,7 @@
  * Слева: выбор техники + срок (слайдер + степпер). Справа: крупное табло результата + CTA.
  *
  * Логика (D-03/D-06): ставка_единицы × месяцы, линейно. URL CTA (CALC-02/D-02):
- * /#request?equipment={slug}&months={N}.
+ * /?equipment={slug}&months={N}#request — buildRequestHref, query до фрагмента (CR-01).
  *
  * Безопасность (T-02-08/T-02-09):
  *   - selectedSlug всегда из <select>-опций (замкнутое множество slugs из EQUIPMENT)
