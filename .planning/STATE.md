@@ -96,6 +96,9 @@ None yet.
 | Category | Item | Status | Deferred At |
 |----------|------|--------|-------------|
 | Homepage IA | Порядок секций главной: ассортимент/доверие ВЫШЕ формы #request (cold visitor) | Deferred → Phase 4 | 2026-06-11 |
+| Form UX | Поля формы очищаются после ошибки отправки (React 19 form-action auto-reset) — на редком пути полного сбоя пользователь теряет ввод; fallback-телефон смягчает. Сохранять значения при ошибке (controlled inputs / defaultValue из prevState) | Deferred → Phase 5 (UX polish) | 2026-06-12 |
+| Nav stubs | Хедер-ссылки /about и /contacts → 404 (prefetch-ошибки в консоли prod). Маршруты появятся в Phase 4; до тех пор опц. prefetch={false} | Resolves in Phase 4 | 2026-06-12 |
+| Test infra | Playwright MCP пишет артефакты в .playwright-mcp/ внутри проекта → файл-вотчер next dev уходит в бесконечный HMR-рецикл и стопорит Server Action. Тестировать UI на prod-сборке (next start) или вынести output-dir / watchOptions.ignored | Note | 2026-06-12 |
 
 ## Session Continuity
 
