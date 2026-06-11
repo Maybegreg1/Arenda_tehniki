@@ -27,7 +27,7 @@ const payload: LeadPayload = {
 function loggedText(spy: ReturnType<typeof vi.spyOn>): string {
   return spy.mock.calls
     .flat()
-    .map((arg) => (typeof arg === 'string' ? arg : JSON.stringify(arg)))
+    .map((arg: unknown) => (typeof arg === 'string' ? arg : JSON.stringify(arg)))
     .join(' ');
 }
 
