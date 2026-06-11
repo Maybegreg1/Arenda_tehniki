@@ -1,19 +1,18 @@
 /**
- * EquipmentCard — серверный компонент карточки единицы техники.
+ * EquipmentCard — серверный компонент карточки единицы техники (Phase 2 redesign).
  *
  * Server Component (нет 'use client'). Hover через Tailwind group/group-hover —
- * CSS-only, безопасно для серверного рендеринга (без onMouseEnter).
+ * CSS-only, безопасно для серверного рендеринга.
  *
- * Цвета — hardcoded hex (Tailwind v4 caveat: CSS-переменные не разрешаются внутри
- * некоторых контекстов). Оранжевый #F26522 только в CTA-кнопках (per UI-SPEC §Accent
- * Color Reservation).
+ * Цвета — hardcoded hex / Tailwind arbitrary values. Оранжевый #F26522 только в CTA
+ * и hover-индикаторе (UI-SPEC §Accent Color Reservation).
  *
  * CTA «Оставить заявку» — ButtonPrimary href="/#request?equipment={slug}&months=1"
- * CTA «Подробнее о технике» — ButtonSecondary href="/catalog/{slug}"
+ * CTA «Подробнее» — ButtonSecondary href="/catalog/{slug}"
  * Slug берётся ИСКЛЮЧИТЕЛЬНО из типизированного item: Equipment (T-02-03 mitigate).
  */
 import Image from 'next/image';
-import type { Equipment } from '@/data/equipment';
+import type { Equipment, EquipmentType } from '@/data/equipment';
 import { formatPrice } from '@/data/equipment';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
 import { ButtonSecondary } from '@/components/ui/ButtonSecondary';
@@ -22,86 +21,105 @@ type EquipmentCardProps = {
   item: Equipment;
 };
 
-/**
- * Возвращает первые N пар из specs (Record<string, string>).
- * На карточке показываем 2–3 характеристики (UI-SPEC §Equipment Card).
- */
+const TYPE_LABEL: Record<EquipmentType, string> = {
+  crane: 'Кран',
+  drilling: 'Буровая установка',
+  special: 'Спецтехника',
+};
+
+/** Первые N пар из specs для компактного списка на карточке. */
 function takeSpecs(specs: Record<string, string>, count: number): [string, string][] {
   return Object.entries(specs).slice(0, count);
 }
 
 export function EquipmentCard({ item }: EquipmentCardProps) {
   const specEntries = takeSpecs(item.specs, 3);
+  const hasPrice = item.monthlyRateRub !== null;
 
   return (
     <article
       className={[
-        'group',
-        'bg-[#FFFFFF]',
+        'group relative flex flex-col',
+        'bg-white rounded-[10px] overflow-hidden',
         'border border-[#E2E8F0]',
-        'rounded-[6px]',
-        'overflow-hidden',
-        'transition-[box-shadow,border-color] duration-150',
-        'hover:shadow-[0_4px_16px_rgba(15,42,71,0.10)]',
-        'hover:border-[#B0BEC5]',
-        'focus-within:shadow-[0_4px_16px_rgba(15,42,71,0.10)]',
+        'transition-[box-shadow,border-color,transform] duration-200 ease-out',
+        'hover:shadow-[0_18px_40px_-12px_rgba(15,42,71,0.28)]',
+        'hover:border-[#B0BEC5] hover:-translate-y-1',
+        'focus-within:shadow-[0_18px_40px_-12px_rgba(15,42,71,0.28)]',
         'focus-within:border-[#B0BEC5]',
       ].join(' ')}
     >
-      {/* Фото 16:9, верхние углы скруглены, нижние — нет (overflow-hidden на article) */}
-      <div className="relative w-full aspect-video bg-[#F4F6F9]">
+      {/* Фото 4:3 с zoom-on-hover + бейдж типа */}
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0F2A47]">
         <Image
           src={item.imageSrc}
           alt={item.imageAlt}
           fill
-          className="object-cover"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
+        {/* Лёгкий нижний градиент для легибельности бейджа на светлых фото */}
+        <span
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'linear-gradient(180deg, rgba(10,31,56,0.32) 0%, rgba(10,31,56,0) 38%)' }}
+          aria-hidden="true"
+        />
+        <span
+          className="absolute top-3 left-3 font-display text-[11px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[4px]"
+          style={{
+            background: 'rgba(10,31,56,0.82)',
+            color: '#FFFFFF',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
+          {TYPE_LABEL[item.type]}
+        </span>
       </div>
 
-      {/* Текстовая область — padding 16px (md token) */}
-      <div className="p-4 flex flex-col gap-0">
-        {/* Заголовок h3: 16px/700, max 2 строки */}
-        <h3
-          className="text-[16px] font-bold leading-[1.3] text-[#1C2B3A] line-clamp-2 mb-2"
-        >
+      {/* Контент */}
+      <div className="flex flex-col flex-1 p-5">
+        <h3 className="font-display text-[19px] font-semibold leading-[1.15] text-[#0F2A47] line-clamp-2 mb-3">
           {item.name}
         </h3>
 
-        {/* Список 2–3 характеристик */}
-        <ul className="flex flex-col gap-1 mb-3" aria-label="Характеристики">
+        {/* Характеристики */}
+        <dl className="flex flex-col gap-1.5 mb-5">
           {specEntries.map(([label, value]) => (
-            <li key={label} className="text-[14px] leading-[1.4]">
-              <span className="text-[#5A6B7B]">{label}:</span>{' '}
-              <span className="text-[#1C2B3A]">{value}</span>
-            </li>
+            <div key={label} className="flex items-baseline justify-between gap-3 text-[13.5px] leading-[1.4]">
+              <dt className="text-[#5A6B7B] shrink-0">{label}</dt>
+              <span className="flex-1 mx-1 border-b border-dotted border-[#D8E0E8] translate-y-[-3px]" aria-hidden="true" />
+              <dd className="text-[#1C2B3A] font-medium text-right shrink-0">{value}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
 
-        {/* Блок цены */}
-        <div className="mb-4">
-          {item.monthlyRateRub !== null ? (
-            <p className="text-[16px] font-bold leading-[1.4] text-[#1C2B3A] mb-1">
-              от {formatPrice(item.monthlyRateRub)} ₽/мес
+        {/* Цена */}
+        <div className="mt-auto mb-4">
+          {hasPrice ? (
+            <p className="flex items-baseline gap-1.5">
+              <span className="text-[13px] text-[#5A6B7B]">от</span>
+              <span className="font-display text-[26px] font-bold leading-none text-[#0F2A47] tnum">
+                {formatPrice(item.monthlyRateRub as number)}
+              </span>
+              <span className="text-[14px] font-medium text-[#5A6B7B]">₽/мес</span>
             </p>
           ) : (
-            <p className="text-[14px] leading-[1.4] text-[#5A6B7B] mb-1">
+            <p className="font-display text-[20px] font-semibold leading-none text-[#0F2A47]">
               Цена по запросу
             </p>
           )}
-          {/* Дисклеймер (всегда показывается) */}
-          <p className="text-[14px] leading-[1.4] text-[#5A6B7B]">
-            Ориентировочная цена · оператор включён · мин. 1 мес
+          <p className="text-[12.5px] leading-[1.4] text-[#8899AA] mt-1.5">
+            Ориентировочная цена · аренда от 1 месяца
           </p>
         </div>
 
-        {/* CTA-ряд: flex, gap 8px */}
-        <div className="flex flex-wrap gap-2">
-          <ButtonPrimary href={`/#request?equipment=${item.slug}&months=1`}>
+        {/* CTA */}
+        <div className="flex flex-col gap-2">
+          <ButtonPrimary href={`/#request?equipment=${item.slug}&months=1`} className="w-full">
             Оставить заявку
           </ButtonPrimary>
-          <ButtonSecondary href={`/catalog/${item.slug}`}>
-            Подробнее о технике
+          <ButtonSecondary href={`/catalog/${item.slug}`} className="w-full">
+            Подробнее
           </ButtonSecondary>
         </div>
       </div>

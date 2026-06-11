@@ -1,90 +1,126 @@
 import type { Metadata } from 'next';
+import { Boxes, MapPin, CalendarClock, Construction, Drill, Truck } from 'lucide-react';
 import { EQUIPMENT, type EquipmentType } from '@/data/equipment';
 import { EquipmentCard } from '@/components/catalog/EquipmentCard';
 import { CatalogEmptyState } from '@/components/catalog/CatalogEmptyState';
 import { Calculator } from '@/components/catalog/Calculator';
 
 /**
- * Страница каталога /catalog.
+ * Страница каталога /catalog (Phase 2 redesign).
  *
- * Server Component. Группирует технику по типу в порядке CAT-01:
- *   crane → drilling → special
- * Под группами — секция калькулятора (client component Calculator).
+ * Server Component. Navy hero-band со stat-полосой, затем группы техники в порядке
+ * CAT-01 (crane → drilling → special) с якорями (#crane / #drilling / #special для
+ * навигации из хедера), затем тёмная панель калькулятора.
  *
- * Фон страницы #F4F6F9 наследуется из body в layout.tsx.
- * Цвета — hardcoded hex (Tailwind v4 caveat, нет var(--color-*)).
+ * Цвета — hardcoded hex / Tailwind arbitrary values (Tailwind v4 caveat).
  */
 
 export const metadata: Metadata = {
-  title: 'Каталог строительной техники в аренду',
+  title: 'Каталог строительной техники в аренду — краны, буровые, спецтехника',
   description:
-    'Аренда гусеничных кранов, буровых установок и спецтехники с оператором по Западной Сибири, Казахстану и Якутии. Краны до 500 т, буровые BAUER и SANY, экскаваторы и бульдозеры.',
+    'Аренда гусеничных кранов до 500 т, буровых установок BAUER и SANY, экскаваторов и бульдозеров по Западной Сибири, Казахстану и Якутии. Собственный парк, аренда от 1 месяца.',
 };
 
 /** Упорядоченные группы: crane → drilling → special (CAT-01). */
 const GROUPS = [
-  { type: 'crane' as EquipmentType, label: 'Краны' },
-  { type: 'drilling' as EquipmentType, label: 'Буровые установки' },
-  { type: 'special' as EquipmentType, label: 'Спецтехника' },
+  { type: 'crane' as EquipmentType, label: 'Краны', icon: Construction },
+  { type: 'drilling' as EquipmentType, label: 'Буровые установки', icon: Drill },
+  { type: 'special' as EquipmentType, label: 'Спецтехника', icon: Truck },
 ] as const;
+
+const STATS = [
+  { icon: Boxes, text: 'Собственный парк техники' },
+  { icon: MapPin, text: 'Западная Сибирь, Казахстан, Якутия' },
+  { icon: CalendarClock, text: 'Аренда от 1 месяца' },
+] as const;
+
+function unitsWord(n: number): string {
+  if (n === 1) return 'единица';
+  if (n >= 2 && n <= 4) return 'единицы';
+  return 'единиц';
+}
 
 export default function CatalogPage() {
   return (
-    <main className="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-8 md:pt-12 pb-12 md:pb-16">
-      {/* Заголовок страницы: 32px/700/#0F2A47 */}
-      <h1 className="text-[32px] font-bold leading-[1.2] text-[#0F2A47] mb-2">
-        Каталог строительной техники в аренду
-      </h1>
+    <>
+      {/* ---------- Hero band ---------- */}
+      <section className="relative w-full overflow-hidden" style={{ background: '#0A1F38' }}>
+        <span className="blueprint-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <span
+          className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full"
+          style={{ background: 'radial-gradient(circle, rgba(242,101,34,0.16) 0%, rgba(242,101,34,0) 70%)' }}
+          aria-hidden="true"
+        />
+        <div className="relative w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-12 md:pt-20 pb-10 md:pb-14">
+          <span className="rise-in inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#F26522]">
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#F26522' }} aria-hidden="true" />
+            Каталог техники
+          </span>
+          <h1 className="rise-in font-display text-[clamp(34px,6vw,60px)] font-bold leading-[1.02] text-white mt-4 max-w-[18ch] text-balance">
+            Тяжёлая строительная техника в аренду
+          </h1>
+          <p className="rise-in-delay text-[16px] md:text-[18px] leading-[1.6] mt-5 max-w-[60ch]" style={{ color: 'rgba(255,255,255,0.72)' }}>
+            Гусеничные краны, буровые установки и спецтехника для промышленного и
+            инфраструктурного строительства. Подберём единицу под задачу и рассчитаем стоимость.
+          </p>
 
-      {/* Подзаголовок: 16px/400/#8899AA — декоративный (UI-SPEC: допустимо) */}
-      <p
-        className="text-[16px] leading-[1.6] mb-12"
-        style={{ color: '#8899AA' }}
-      >
-        Гусеничные краны, буровые установки и спецтехника — аренда с оператором
-        по Западной Сибири, Казахстану и Якутии
-      </p>
+          {/* Stat strip */}
+          <ul className="rise-in-delay flex flex-wrap items-center gap-x-7 gap-y-3 mt-8">
+            {STATS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2.5 text-[14px]" style={{ color: 'rgba(255,255,255,0.86)' }}>
+                <Icon size={18} style={{ color: '#F26522' }} strokeWidth={2} aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* Группы техники */}
-      {GROUPS.map((group, index) => {
-        const items = EQUIPMENT.filter((e) => e.type === group.type);
+      {/* ---------- Группы + калькулятор ---------- */}
+      <main className="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-12 md:pb-16">
+        {GROUPS.map(({ type, label, icon: Icon }) => {
+          const items = EQUIPMENT.filter((e) => e.type === type);
 
-        return (
-          <section
-            key={group.type}
-            className={index === 0 ? 'mb-12' : 'mt-12 mb-12'}
-            aria-labelledby={`group-heading-${group.type}`}
-          >
-            {/* Заголовок группы с навигационным акцент-баром (UI-SPEC §Catalog Group Heading) */}
-            <h2
-              id={`group-heading-${group.type}`}
-              className="flex items-center gap-3 text-[24px] font-bold leading-[1.25] text-[#0F2A47] mb-6"
-            >
-              {/* Декоративный левый акцент-бар: 4px × 1em, navy, radius 2px */}
-              <span
-                className="w-1 h-6 rounded-sm shrink-0"
-                style={{ background: '#0F2A47' }}
-                aria-hidden="true"
-              />
-              {group.label}
-            </h2>
+          return (
+            <section key={type} id={type} className="scroll-anchor mb-14 md:mb-20 last:mb-0">
+              {/* Заголовок группы */}
+              <header className="flex items-center gap-4 mb-6">
+                <span
+                  className="flex items-center justify-center h-11 w-11 rounded-[10px] shrink-0"
+                  style={{ background: '#0F2A47' }}
+                  aria-hidden="true"
+                >
+                  <Icon size={22} style={{ color: '#F26522' }} strokeWidth={2} />
+                </span>
+                <div className="flex items-baseline gap-3">
+                  <h2 className="font-display text-[clamp(22px,3.4vw,30px)] font-semibold leading-none text-[#0F2A47]">
+                    {label}
+                  </h2>
+                  <span className="text-[13px] font-medium text-[#8899AA] tnum">
+                    {items.length} {unitsWord(items.length)}
+                  </span>
+                </div>
+                <span className="hidden sm:block flex-1 h-px ml-2" style={{ background: '#E2E8F0' }} aria-hidden="true" />
+              </header>
 
-            {/* Карточки или пустое состояние */}
-            {items.length === 0 ? (
-              <CatalogEmptyState />
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                {items.map((item) => (
-                  <EquipmentCard key={item.slug} item={item} />
-                ))}
-              </div>
-            )}
-          </section>
-        );
-      })}
+              {items.length === 0 ? (
+                <CatalogEmptyState />
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+                  {items.map((item) => (
+                    <EquipmentCard key={item.slug} item={item} />
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
 
-      {/* Секция калькулятора — отдельная, ниже групп (UI-SPEC §Calculator placement) */}
-      <Calculator />
-    </main>
+        {/* Калькулятор — тёмная панель ниже групп */}
+        <div className="mt-16 md:mt-20">
+          <Calculator />
+        </div>
+      </main>
+    </>
   );
 }
