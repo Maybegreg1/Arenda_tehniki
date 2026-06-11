@@ -87,7 +87,7 @@ Plans:
 **Wave 1**
 
 - [x] 03-01-lead-contracts-PLAN.md — Контракты движка: типы, Zod-схема + нормализация телефона, форматтер, env-шаблон, тест-раннер (wave 1)
-- [ ] 03-05-privacy-page-PLAN.md — Страница /privacy (152-ФЗ, 12 разделов, плейсхолдеры реквизитов) (wave 1)
+- [x] 03-05-privacy-page-PLAN.md — Страница /privacy (152-ФЗ, 12 разделов, плейсхолдеры реквизитов) (wave 1)
 
 **Wave 2** *(blocked on Wave 1)*
 
@@ -132,6 +132,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
-| 3. Lead Capture Engine | 1/5 | In Progress|  |
+| 3. Lead Capture Engine | 2/5 | In Progress|  |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |
