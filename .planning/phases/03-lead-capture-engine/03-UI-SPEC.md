@@ -78,7 +78,7 @@ success/error containers, and consent text must NOT use orange** except where ex
 Exceptions:
 - Touch targets: minimum 44px height for all interactive elements (WCAG 2.5.5)
 - Floating button: 56px × 56px (desktop), 52px × 52px (mobile) — sits above bottom-nav-safe-area
-- Modal close button: 40px × 40px with 12px padding extension to ≥44px hit area
+- Modal close button: 44px × 44px (meets WCAG 2.5.5 minimum touch target); 20px icon centered
 
 ---
 
@@ -341,7 +341,7 @@ Example:     "Укажите телефон" / "Введите корректн�
 **Consent text (D-11, 152-ФЗ):**
 ```
 Element:     <p>
-Position:    Below submit button, margin-top 12px (3× xs)
+Position:    Below submit button, margin-top 16px (md)
 Size:        14px / weight 400 / line-height 1.4
 Color:       #5A6B7B
 Text:        «Нажимая «Отправить заявку», вы соглашаетесь с обработкой персональных данных
@@ -366,7 +366,7 @@ Container:
   Border:         1px solid #E2E8F0
   Border-left:    3px solid #0F2A47  (accent left border — navy, not orange)
   Border radius:  6px
-  Padding:        12px 16px (12px vertical, 16px horizontal)
+  Padding:        8px 16px (sm vertical, md horizontal)
   Margin bottom:  24px (lg) — space before first field
   Width:          100%
 
@@ -543,7 +543,7 @@ Modal header:
   Close button:
     Element: <button type="button" aria-label="Закрыть окно">
     Icon:    lucide-react <X>, 20px, color #5A6B7B
-    Size:    40px × 40px (padding to ≥44px hit area via padding: 10px)
+    Size:    44px × 44px (WCAG 2.5.5 min touch target); 20px icon centered
     Border:  none
     Background: transparent
     Hover bg: #F4F6F9 (inline style)
@@ -797,7 +797,7 @@ None in Phase 3. There is no delete or irreversible action in the form flow.
 
 | Requirement | Implementation |
 |-------------|----------------|
-| Touch targets ≥ 44px | All fields 48px height; submit button 48–52px; close button 40px padded to 44px; floating button 52–56px |
+| Touch targets ≥ 44px | All fields 48px height; submit button 48–52px; close button 44px; floating button 52–56px |
 | Focus ring visible | `outline: 2px solid #F26522; outline-offset: 2px` on all focusable elements |
 | Keyboard navigation | Modal: Escape closes; Tab trapped within `<dialog showModal()>`; first focus on name field |
 | Screen reader labels | `aria-label` on close button, floating button; `role="alert"` on error containers; `aria-busy` on pending submit |
