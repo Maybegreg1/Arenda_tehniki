@@ -1,20 +1,19 @@
 'use client';
 
 /**
- * Calculator — клиентский калькулятор ориентировочной стоимости аренды.
+ * Calculator — клиентский калькулятор ориентировочной стоимости аренды (Phase 2 redesign).
  *
- * Client component (требует useState для интерактивности).
- * Используется на /catalog — отдельная секция под группами карточек.
+ * Тёмная «приборная панель» (navy) — визуальный центр страницы каталога.
+ * Слева: выбор техники + срок (слайдер + степпер). Справа: крупное табло результата + CTA.
  *
- * Логика (D-03/D-06): ставка_единицы × месяцы, линейно, БЕЗ тоггла оператора (D-04).
- * URL CTA (CALC-02/D-02): /#request?equipment={slug}&months={N}.
+ * Логика (D-03/D-06): ставка_единицы × месяцы, линейно. URL CTA (CALC-02/D-02):
+ * /#request?equipment={slug}&months={N}.
  *
  * Безопасность (T-02-08/T-02-09):
  *   - selectedSlug всегда из <select>-опций (замкнутое множество slugs из EQUIPMENT)
  *   - months клампится к целому в [MIN_MONTHS, MAX_MONTHS] до построения href
  *
- * Цвета — hardcoded hex (Tailwind v4 caveat).
- * Оранжевый #F26522 только в ButtonPrimary CTA (UI-SPEC §Accent Color Reservation).
+ * Цвета — hardcoded hex (Tailwind v4 caveat). Оранжевый #F26522 только в CTA и акцентах.
  */
 
 import { useState } from 'react';
@@ -25,15 +24,19 @@ import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
 const MIN_MONTHS = 1;
 const MAX_MONTHS = 12;
 
-// Hardcoded hex — Tailwind v4 caveat.
-const BORDER_DEFAULT = '#B0BEC5';
+// Hardcoded hex — Tailwind v4 caveat. Палитра тёмной панели.
+const INPUT_BG = '#11304E';
+const INPUT_BORDER = '#24486B';
 const BORDER_FOCUS = '#F26522';
-const BORDER_HOVER = '#0F2A47';
+const BORDER_HOVER = '#3A5E84';
 
-/**
- * Клампирует значение к целому числу в [MIN_MONTHS, MAX_MONTHS].
- * Нечисловой/дробный ввод приводится к MIN_MONTHS.
- */
+function monthWord(n: number): string {
+  if (n === 1) return 'месяц';
+  if (n >= 2 && n <= 4) return 'месяца';
+  return 'месяцев';
+}
+
+/** Клампирует значение к целому числу в [MIN_MONTHS, MAX_MONTHS]. */
 function clampMonths(value: number | string): number {
   const n = Math.round(Number(value));
   if (!isFinite(n)) return MIN_MONTHS;
@@ -44,225 +47,185 @@ export function Calculator() {
   const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [months, setMonths] = useState<number>(MIN_MONTHS);
 
-  // Производные значения — без useState, вычисляются при каждом рендере.
   const selectedItem = EQUIPMENT.find((e) => e.slug === selectedSlug) ?? null;
   const total =
     selectedItem && selectedItem.monthlyRateRub != null
       ? selectedItem.monthlyRateRub * months
       : null;
 
-  // Handlers — обновляют state после клампинга.
-  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setMonths(clampMonths(e.target.value));
-  };
+  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => setMonths(clampMonths(e.target.value));
+  const handleNumberInput = (e: React.ChangeEvent<HTMLInputElement>) => setMonths(clampMonths(e.target.value));
+  const handleDecrement = () => setMonths((m) => Math.max(MIN_MONTHS, m - 1));
+  const handleIncrement = () => setMonths((m) => Math.min(MAX_MONTHS, m + 1));
 
-  const handleNumberInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setMonths(clampMonths(e.target.value));
-  };
-
-  const handleDecrement = () => {
-    setMonths((m) => Math.max(MIN_MONTHS, m - 1));
-  };
-
-  const handleIncrement = () => {
-    setMonths((m) => Math.min(MAX_MONTHS, m + 1));
-  };
-
-  // CTA href — строится только при выбранной единице.
-  const ctaHref =
-    selectedSlug !== ''
-      ? `/#request?equipment=${selectedSlug}&months=${months}`
-      : undefined;
+  const ctaHref = selectedSlug !== '' ? `/#request?equipment=${selectedSlug}&months=${months}` : undefined;
 
   return (
     <section
-      className="max-w-[800px] mx-auto rounded-[6px]"
-      style={{
-        background: '#FFFFFF',
-        border: '1px solid #E2E8F0',
-        padding: 'clamp(24px, 4vw, 32px)',
-        marginTop: '64px',
-      }}
+      id="calculator"
+      className="scroll-anchor relative overflow-hidden rounded-[16px]"
+      style={{ background: '#0A1F38', border: '1px solid #24486B' }}
       aria-label="Калькулятор стоимости аренды"
     >
-      {/* Заголовок: 24px/700/#0F2A47 */}
-      <h2
-        className="text-[24px] font-bold leading-[1.25] mb-6"
-        style={{ color: '#0F2A47' }}
-      >
-        Рассчитайте ориентировочную стоимость аренды
-      </h2>
+      {/* Технический фон */}
+      <span className="blueprint-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
 
-      {/* ---- Селектор единицы техники ---- */}
-      <div className="mb-6">
-        <label
-          htmlFor="calc-equipment"
-          className="block text-[14px] leading-[1.4] mb-2"
-          style={{ color: '#1C2B3A' }}
-        >
-          Выберите технику
-        </label>
-        <SelectEquipment
-          id="calc-equipment"
-          value={selectedSlug}
-          onChange={(v) => setSelectedSlug(v)}
-        />
-      </div>
-
-      {/* ---- Срок аренды: слайдер + степпер ---- */}
-      <div className="mb-8">
-        {/* Метка-строка: «Срок аренды» (left) + «N мес.» (right) */}
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-[14px] leading-[1.4]" style={{ color: '#1C2B3A' }}>
-            Срок аренды
+      <div className="relative p-6 md:p-10">
+        {/* Шапка */}
+        <div className="mb-8">
+          <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F26522]">
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#F26522' }} aria-hidden="true" />
+            Онлайн-калькулятор
           </span>
-          <span className="text-[14px] font-bold leading-[1.4]" style={{ color: '#1C2B3A' }}>
-            {months} мес.
-          </span>
+          <h2 className="font-display text-[clamp(26px,4vw,38px)] font-bold leading-[1.05] text-white mt-3 text-balance">
+            Рассчитайте ориентировочную стоимость аренды
+          </h2>
         </div>
 
-        {/* Range-слайдер */}
-        <input
-          type="range"
-          id="calc-months-slider"
-          min={MIN_MONTHS}
-          max={MAX_MONTHS}
-          step={1}
-          value={months}
-          onChange={handleSliderChange}
-          className="w-full mb-2"
-          aria-label="Срок аренды в месяцах"
-          aria-valuemin={MIN_MONTHS}
-          aria-valuemax={MAX_MONTHS}
-          aria-valuenow={months}
-          aria-valuetext={`${months} ${months === 1 ? 'месяц' : months < 5 ? 'месяца' : 'месяцев'}`}
-          style={{ accentColor: '#0F2A47' }}
-        />
+        <div className="grid gap-8 lg:grid-cols-[1fr_minmax(300px,380px)] lg:gap-10">
+          {/* ---------- Колонка управления ---------- */}
+          <div>
+            {/* Выбор техники */}
+            <div className="mb-8">
+              <label htmlFor="calc-equipment" className="block text-[13px] font-medium mb-2.5" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                Единица техники
+              </label>
+              <SelectEquipment id="calc-equipment" value={selectedSlug} onChange={setSelectedSlug} />
+            </div>
 
-        {/* Степпер-фолбэк: «−» + number input + «+» */}
-        <div className="flex items-center justify-end gap-2 mt-2">
-          <StepperButton
-            label="−"
-            ariaLabel="Уменьшить срок"
-            disabled={months <= MIN_MONTHS}
-            onClick={handleDecrement}
-          />
-          <input
-            type="number"
-            id="calc-months-number"
-            min={MIN_MONTHS}
-            max={MAX_MONTHS}
-            value={months}
-            onChange={handleNumberInput}
-            className="text-center rounded-[6px] text-[16px]"
-            style={{
-              width: '56px',
-              height: '40px',
-              border: `1px solid ${BORDER_DEFAULT}`,
-              color: '#1C2B3A',
-              outline: 'none',
-            }}
-            aria-label="Срок аренды в месяцах (ввод числом)"
-            onFocus={(e) => {
-              e.currentTarget.style.outline = `2px solid ${BORDER_FOCUS}`;
-              e.currentTarget.style.outlineOffset = '2px';
-            }}
-            onBlur={(e) => {
-              e.currentTarget.style.outline = 'none';
-              // Нормализуем ввод при потере фокуса.
-              setMonths(clampMonths(e.target.value));
-            }}
-          />
-          <StepperButton
-            label="+"
-            ariaLabel="Увеличить срок"
-            disabled={months >= MAX_MONTHS}
-            onClick={handleIncrement}
-          />
+            {/* Срок аренды */}
+            <div>
+              <div className="flex items-end justify-between mb-3">
+                <label htmlFor="calc-months-slider" className="text-[13px] font-medium" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                  Срок аренды
+                </label>
+                <span className="font-display text-[20px] font-semibold leading-none text-white tnum">
+                  {months}&nbsp;<span className="text-[14px] font-normal" style={{ color: 'rgba(255,255,255,0.6)' }}>{monthWord(months)}</span>
+                </span>
+              </div>
+
+              <input
+                type="range"
+                id="calc-months-slider"
+                className="slider-orange w-full"
+                min={MIN_MONTHS}
+                max={MAX_MONTHS}
+                step={1}
+                value={months}
+                onChange={handleSliderChange}
+                aria-label="Срок аренды в месяцах"
+                aria-valuemin={MIN_MONTHS}
+                aria-valuemax={MAX_MONTHS}
+                aria-valuenow={months}
+                aria-valuetext={`${months} ${monthWord(months)}`}
+              />
+
+              <div className="flex items-center justify-between mt-2">
+                <span className="text-[12px]" style={{ color: 'rgba(255,255,255,0.4)' }}>1 мес.</span>
+                <div className="flex items-center gap-2">
+                  <StepperButton label="−" ariaLabel="Уменьшить срок" disabled={months <= MIN_MONTHS} onClick={handleDecrement} />
+                  <input
+                    type="number"
+                    id="calc-months-number"
+                    min={MIN_MONTHS}
+                    max={MAX_MONTHS}
+                    value={months}
+                    onChange={handleNumberInput}
+                    className="text-center rounded-[6px] text-[16px] font-display font-semibold tnum"
+                    style={{
+                      width: '60px',
+                      height: '40px',
+                      background: INPUT_BG,
+                      border: `1px solid ${INPUT_BORDER}`,
+                      color: '#FFFFFF',
+                      outline: 'none',
+                    }}
+                    aria-label="Срок аренды в месяцах (ввод числом)"
+                    onFocus={(e) => {
+                      e.currentTarget.style.outline = `2px solid ${BORDER_FOCUS}`;
+                      e.currentTarget.style.outlineOffset = '2px';
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.outline = 'none';
+                      setMonths(clampMonths(e.target.value));
+                    }}
+                  />
+                  <StepperButton label="+" ariaLabel="Увеличить срок" disabled={months >= MAX_MONTHS} onClick={handleIncrement} />
+                </div>
+                <span className="text-[12px]" style={{ color: 'rgba(255,255,255,0.4)' }}>12 мес.</span>
+              </div>
+            </div>
+          </div>
+
+          {/* ---------- Табло результата ---------- */}
+          <div
+            className="flex flex-col rounded-[12px] p-6"
+            style={{ background: '#11304E', border: '1px solid #24486B' }}
+            aria-live="polite"
+            aria-label={
+              total !== null
+                ? `Расчётная стоимость: ${formatPrice(total)} рублей`
+                : selectedItem && selectedItem.monthlyRateRub === null
+                ? 'Цена по запросу'
+                : 'Выберите технику для расчёта'
+            }
+          >
+            <p className="text-[12px] font-medium uppercase tracking-[0.1em] mb-2" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              Ориентировочная стоимость
+            </p>
+
+            {total !== null ? (
+              <>
+                <p className="font-display font-bold leading-[0.95] text-white tnum text-[clamp(38px,7vw,56px)]">
+                  {formatPrice(total)}<span className="text-[#F26522]">&nbsp;₽</span>
+                </p>
+                <p className="text-[13px] mt-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                  {months} {monthWord(months)} × {formatPrice(selectedItem!.monthlyRateRub!)} ₽/мес
+                </p>
+              </>
+            ) : selectedItem && selectedItem.monthlyRateRub === null ? (
+              <p className="font-display text-[26px] font-semibold leading-tight text-white">Цена по запросу</p>
+            ) : (
+              <>
+                <p className="font-display font-bold leading-[0.95] tnum text-[clamp(38px,7vw,56px)]" style={{ color: 'rgba(255,255,255,0.28)' }}>
+                  —&nbsp;₽
+                </p>
+                <p className="text-[13px] mt-2" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  Выберите технику, чтобы увидеть расчёт
+                </p>
+              </>
+            )}
+
+            <span className="my-5 h-px w-full" style={{ background: '#24486B' }} aria-hidden="true" />
+
+            {ctaHref !== undefined ? (
+              <ButtonPrimary href={ctaHref} className="w-full">
+                Получить точную смету
+              </ButtonPrimary>
+            ) : (
+              <button
+                type="button"
+                aria-disabled="true"
+                tabIndex={-1}
+                className="w-full h-12 md:h-[52px] px-8 rounded-[6px] text-[16px] font-bold inline-flex items-center justify-center"
+                style={{
+                  background: '#1B3A5C',
+                  color: 'rgba(255,255,255,0.45)',
+                  cursor: 'not-allowed',
+                  pointerEvents: 'none',
+                  border: '1px solid #24486B',
+                }}
+              >
+                Получить точную смету
+              </button>
+            )}
+
+            <p className="text-[12px] leading-[1.5] mt-3" style={{ color: 'rgba(255,255,255,0.5)' }}>
+              Ориентировочная цена. Точная смета — после звонка менеджера. Аренда от&nbsp;1&nbsp;месяца.
+            </p>
+          </div>
         </div>
       </div>
-
-      {/* ---- Результат ---- */}
-      <div
-        className="rounded-[6px] mb-6"
-        style={{ background: '#F4F6F9', padding: '24px' }}
-        aria-live="polite"
-        aria-label={
-          total !== null
-            ? `Расчётная стоимость: ${formatPrice(total)} рублей`
-            : selectedItem && selectedItem.monthlyRateRub === null
-            ? 'Цена по запросу'
-            : 'Выберите технику для расчёта'
-        }
-      >
-        {/* Метка результата */}
-        <p className="text-[14px] leading-[1.4] mb-1" style={{ color: '#5A6B7B' }}>
-          Ориентировочная стоимость
-        </p>
-
-        {/* Значение результата */}
-        {total !== null ? (
-          <>
-            <p className="text-[32px] font-bold leading-[1.1] mb-1" style={{ color: '#0F2A47' }}>
-              {formatPrice(total)}&nbsp;₽
-            </p>
-            {/* Calc-note: «За N мес. × rate ₽/мес» */}
-            <p className="text-[14px] leading-[1.4]" style={{ color: '#5A6B7B' }}>
-              За {months} мес. × {formatPrice(selectedItem!.monthlyRateRub!)} ₽/мес
-            </p>
-          </>
-        ) : selectedItem && selectedItem.monthlyRateRub === null ? (
-          /* Единица выбрана, но ставка null */
-          <p className="text-[16px] leading-[1.6]" style={{ color: '#5A6B7B' }}>
-            Цена по запросу
-          </p>
-        ) : (
-          /* Ничего не выбрано — дефолтный плейсхолдер */
-          <>
-            <p className="text-[32px] font-bold leading-[1.1] mb-1" style={{ color: '#8899AA' }}>
-              — ₽
-            </p>
-            <p className="text-[14px] leading-[1.4]" style={{ color: '#5A6B7B' }}>
-              Выберите технику, чтобы увидеть расчёт
-            </p>
-          </>
-        )}
-
-        {/* Дисклеймер и trust-строка — всегда видимы */}
-        <p className="text-[14px] leading-[1.4] mt-3" style={{ color: '#5A6B7B' }}>
-          Ориентировочная цена, для детального расчёта свяжитесь с нами
-        </p>
-        <p className="text-[14px] leading-[1.4] mt-1" style={{ color: '#5A6B7B' }}>
-          оператор включён · мин. 1 мес
-        </p>
-      </div>
-
-      {/* ---- CTA ---- */}
-      {ctaHref !== undefined ? (
-        <ButtonPrimary href={ctaHref} className="w-full md:w-auto md:min-w-[200px]">
-          Получить расчёт
-        </ButtonPrimary>
-      ) : (
-        /* Disabled state — задизейбленная кнопка без href (UI-SPEC §Calculator CTA).
-           Стили совпадают с ButtonPrimary, но фон серый #8899AA (нет оранжевого).
-           aria-disabled="true" т.к. реальный disabled убирает элемент из tab order. */
-        <button
-          type="button"
-          aria-disabled="true"
-          tabIndex={-1}
-          className="w-full md:w-auto h-12 md:h-[52px] md:min-w-[200px] px-8 rounded-[6px] text-[16px] font-bold text-white inline-flex items-center justify-center"
-          style={{
-            backgroundColor: '#8899AA',
-            cursor: 'not-allowed',
-            opacity: 0.6,
-            outline: '2px solid #8899AA',
-            outlineOffset: '2px',
-            pointerEvents: 'none',
-          }}
-        >
-          Получить расчёт
-        </button>
-      )}
     </section>
   );
 }
@@ -271,7 +234,7 @@ export function Calculator() {
 // Вспомогательные sub-компоненты (не экспортируются)
 // ---------------------------------------------------------------------------
 
-/** Нативный <select> для выбора единицы техники. */
+/** Нативный <select> для выбора единицы техники (тёмный вариант). */
 function SelectEquipment({
   id,
   value,
@@ -287,41 +250,34 @@ function SelectEquipment({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       aria-label="Выберите единицу техники для расчёта"
-      className="w-full rounded-[6px] text-[16px]"
+      className="w-full rounded-[8px] text-[15px] cursor-pointer"
       style={{
-        height: '48px',
+        height: '52px',
         padding: '0 16px',
-        border: `1px solid ${BORDER_DEFAULT}`,
-        background: '#FFFFFF',
-        color: '#1C2B3A',
+        background: INPUT_BG,
+        border: `1px solid ${INPUT_BORDER}`,
+        color: '#FFFFFF',
         outline: 'none',
-        transition: 'border-color 100ms ease',
-        cursor: 'pointer',
+        transition: 'border-color 120ms ease',
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.borderColor = BORDER_HOVER;
       }}
       onMouseLeave={(e) => {
-        // Если сейчас в фокусе — оставляем focus-ring.
-        if (document.activeElement !== e.currentTarget) {
-          e.currentTarget.style.borderColor = BORDER_DEFAULT;
-        }
+        if (document.activeElement !== e.currentTarget) e.currentTarget.style.borderColor = INPUT_BORDER;
       }}
       onFocus={(e) => {
         e.currentTarget.style.outline = `2px solid ${BORDER_FOCUS}`;
         e.currentTarget.style.outlineOffset = '2px';
-        e.currentTarget.style.borderColor = BORDER_DEFAULT;
       }}
       onBlur={(e) => {
         e.currentTarget.style.outline = 'none';
-        e.currentTarget.style.borderColor = BORDER_DEFAULT;
+        e.currentTarget.style.borderColor = INPUT_BORDER;
       }}
     >
-      {/* Дефолтная disabled-опция */}
       <option value="" disabled>
         — Выберите единицу техники —
       </option>
-      {/* Опции из датасета */}
       {EQUIPMENT.map((item) => (
         <option key={item.slug} value={item.slug}>
           {item.name} — {item.keySpec}
@@ -331,7 +287,7 @@ function SelectEquipment({
   );
 }
 
-/** Кнопка степпера «−» / «+». */
+/** Кнопка степпера «−» / «+» (тёмный вариант). */
 function StepperButton({
   label,
   ariaLabel,
@@ -349,18 +305,22 @@ function StepperButton({
       aria-label={ariaLabel}
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center justify-center rounded-[6px] text-[16px] font-bold select-none"
+      className="flex items-center justify-center rounded-[6px] text-[20px] font-semibold leading-none select-none"
       style={{
         width: '40px',
         height: '40px',
-        border: `1px solid ${disabled ? '#E2E8F0' : BORDER_DEFAULT}`,
-        background: disabled ? '#F4F6F9' : '#FFFFFF',
-        color: disabled ? '#8899AA' : '#1C2B3A',
+        background: disabled ? '#0E2640' : INPUT_BG,
+        border: `1px solid ${INPUT_BORDER}`,
+        color: disabled ? 'rgba(255,255,255,0.25)' : '#FFFFFF',
         cursor: disabled ? 'not-allowed' : 'pointer',
         outline: 'none',
-        transition: 'background-color 100ms ease',
-        // Увеличиваем hit-area до ≥44px через padding (WCAG 2.5.5).
-        padding: '2px',
+        transition: 'background-color 120ms ease, border-color 120ms ease',
+      }}
+      onMouseEnter={(e) => {
+        if (!disabled) e.currentTarget.style.borderColor = BORDER_HOVER;
+      }}
+      onMouseLeave={(e) => {
+        if (!disabled) e.currentTarget.style.borderColor = INPUT_BORDER;
       }}
       onFocus={(e) => {
         if (!disabled) {
