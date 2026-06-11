@@ -3,6 +3,7 @@ import { Inter, Oswald } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { ModalRoot } from '@/components/modal/ModalRoot';
 
 // next/font/google self-hosts both families at build time — zero runtime request to Google.
 // cyrillic subset is required for Russian copy; display: swap prevents FOIT (Pitfall 4).
@@ -39,6 +40,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <ModalRoot />
       </body>
     </html>
   );
