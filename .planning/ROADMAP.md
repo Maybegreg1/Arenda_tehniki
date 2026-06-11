@@ -95,7 +95,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2)*
 
-- [ ] 03-03-lead-form-PLAN.md — Полная форма заявки #request + баннер калькулятора + состояния успеха/сбоя (wave 3)
+- [x] 03-03-lead-form-PLAN.md — Полная форма заявки #request + баннер калькулятора + состояния успеха/сбоя (wave 3)
 - [ ] 03-04-callback-modal-PLAN.md — Модалка «Заказать звонок» + плавающая кнопка на каждой странице (wave 3)
 
 ### Phase 4: Trust & Content
@@ -132,6 +132,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
-| 3. Lead Capture Engine | 3/5 | In Progress|  |
+| 3. Lead Capture Engine | 4/5 | In Progress|  |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |

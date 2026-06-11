@@ -4,13 +4,13 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Completed 03-02-channel-fanout-PLAN.md
-last_updated: "2026-06-11T19:56:09.010Z"
+last_updated: "2026-06-11T20:49:59.619Z"
 last_activity: 2026-06-11
 progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 12
-  completed_plans: 10
+  completed_plans: 11
   percent: 40
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-06-09)
 ## Current Position
 
 Phase: 03 (lead-capture-engine) — EXECUTING
-Plan: 4 of 5
+Plan: 5 of 5
 Status: Ready to execute
 Last activity: 2026-06-11
 
@@ -58,6 +58,7 @@ Progress: [████░░░░░░] 40% (2 of 5 phases, 7/7 plans done)
 | Phase 03 P01 | 25min | 6 tasks | 9 files |
 | Phase 03-lead-capture-engine P05 | 5min | 1 tasks | 1 files |
 | Phase 03-lead-capture-engine P02 | 9min | 3 tasks | 8 files |
+| Phase 03-lead-capture-engine P03 | 30min | 4 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,7 @@ Recent decisions affecting current work:
 - [02-03]: T-02-06 mitigation — item.slug (trusted EQUIPMENT dataset) used in CTA href, not raw URL params.slug
 - [Phase ?]: nodemailer (SMTP) over resend: customer has SMTP access (D-14) — No external service needed; nodemailer is 15y old Node.js standard
 - [Phase ?]: FormState defined in lib/leads/types.ts, not in Server Action — Single source of truth; Server Action re-exports in Wave 2
+- [03-03]: Homepage section order for Phase 3 stays as-is (LEAD-01 correct): inserting assortment/trust content ABOVE #request form deferred to Phase 4 (Trust & Content owns homepage IA)
 
 ### Pending Todos
 
@@ -90,10 +92,10 @@ None yet.
 
 | Category | Item | Status | Deferred At |
 |----------|------|--------|-------------|
-| *(none)* | | | |
+| Homepage IA | Порядок секций главной: ассортимент/доверие ВЫШЕ формы #request (cold visitor) | Deferred → Phase 4 | 2026-06-11 |
 
 ## Session Continuity
 
-Last session: 2026-06-11T19:56:08.999Z
-Stopped at: Completed 03-02-channel-fanout-PLAN.md
-Resume: run /gsd:discuss-phase 3 (Lead Capture Engine — no CONTEXT.md yet)
+Last session: 2026-06-11T20:50:00.000Z
+Stopped at: Completed 03-03-lead-form-PLAN.md
+Resume: Execute 03-04-callback-modal-PLAN.md (next plan in wave 3)
