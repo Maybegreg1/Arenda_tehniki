@@ -9,25 +9,27 @@ import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
 /**
  * Header — sticky site header (UI-SPEC §Header Structure, §Nav Link States).
  *
- * Client component: needs useState (scroll shadow + menu toggle) and useEffect
- * (scroll listener, route-change close, Escape close).
- * Desktop (md+): text logo + four nav links with hover/active states + orange CTA.
- * Mobile (<md): 44px hamburger toggling a full-width navy dropdown with stacked
- * links + CTA; auto-closes on route change (Pitfall 6) and on Escape.
+ * Client component: useState (scroll shadow, mobile menu) + useEffect (scroll
+ * listener, route-change close, Escape close).
  *
- * Color reservation (UI-SPEC §Color): #F26522 is used ONLY by the CTA button and the
- * active-nav bottom border — no other element uses orange.
+ * Catalog has only three groups, so they live directly in the nav — no dropdown,
+ * no extra click. Desktop (lg+): logo + nav (Главная · Краны · Буровые установки ·
+ * Спецтехника · О компании · Контакты) + orange CTA. Below lg: hamburger → navy panel.
+ *
+ * Color reservation (UI-SPEC §Color): #F26522 only on the CTA and active-nav underline.
  */
 
 const NAV_LINKS = [
   { href: '/', label: 'Главная' },
-  { href: '/catalog', label: 'Каталог техники' },
+  { href: '/catalog#crane', label: 'Краны' },
+  { href: '/catalog#drilling', label: 'Буровые установки' },
+  { href: '/catalog#special', label: 'Спецтехника' },
   { href: '/about', label: 'О компании' },
   { href: '/contacts', label: 'Контакты' },
 ] as const;
 
-// Inter v4 caveat: CSS vars don't resolve in client components — use hardcoded hex.
-const NAV_DEFAULT = 'rgba(255,255,255,0.8)';
+// Tailwind v4 caveat: CSS vars don't resolve in client components — use hardcoded hex.
+const NAV_DEFAULT = 'rgba(255,255,255,0.78)';
 const NAV_ACTIVE = '#FFFFFF';
 const ACCENT = '#F26522';
 
@@ -36,7 +38,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Scroll shadow — passive listener for performance (no scroll jank on mobile).
+  // Scroll shadow — passive listener for performance.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -44,8 +46,7 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the mobile menu on route change — App Router keeps layout components
-  // mounted across soft navigations, so menuOpen would otherwise persist (Pitfall 6).
+  // Close the mobile menu on route change (App Router keeps layout mounted, Pitfall 6).
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
@@ -62,66 +63,46 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 h-[60px] md:h-[72px] transition-shadow duration-300"
+      className="sticky top-0 z-50 h-[60px] lg:h-[72px] transition-shadow duration-300"
       style={{
         background: '#0F2A47',
-        boxShadow: scrolled ? '0 2px 8px rgba(0,0,0,0.3)' : 'none',
+        boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.35)' : 'none',
+        borderBottom: '1px solid rgba(255,255,255,0.06)',
       }}
     >
-      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8 h-full flex items-center justify-between">
-        {/* Logo — text placeholder for Phase 1 (UI-SPEC §Header Structure). */}
+      <div className="w-full max-w-[1200px] mx-auto px-4 lg:px-8 h-full flex items-center justify-between gap-4">
+        {/* Logo — text placeholder for Phase 1. */}
         <Link
           href="/"
-          className="text-[20px] font-bold text-white"
-          aria-label="Логотип компании по аренде техники"
+          className="flex items-baseline gap-2 text-white shrink-0"
+          aria-label="На главную — аренда строительной техники"
         >
-          [Логотип]
+          <span className="font-display text-[20px] lg:text-[22px] font-bold uppercase tracking-[0.02em] leading-none">
+            Спецтехника
+          </span>
+          <span
+            className="hidden sm:inline-block h-2 w-2 rounded-[1px]"
+            style={{ background: ACCENT }}
+            aria-hidden="true"
+          />
         </Link>
 
-        {/* Desktop nav */}
-        <nav
-          className="hidden md:flex items-center gap-6"
-          aria-label="Основная навигация"
-        >
-          {NAV_LINKS.map(({ href, label }) => {
-            const isActive = pathname === href;
-            return (
-              <Link
-                key={href}
-                href={href}
-                className="text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-[#F26522]"
-                style={
-                  isActive
-                    ? {
-                        color: NAV_ACTIVE,
-                        borderBottom: `2px solid ${ACCENT}`,
-                        paddingBottom: '2px',
-                        outlineOffset: '2px',
-                      }
-                    : { color: NAV_DEFAULT, outlineOffset: '2px' }
-                }
-                onMouseEnter={(e) => {
-                  if (!isActive) e.currentTarget.style.color = NAV_ACTIVE;
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) e.currentTarget.style.color = NAV_DEFAULT;
-                }}
-              >
-                {label}
-              </Link>
-            );
-          })}
+        {/* Desktop nav (lg+) */}
+        <nav className="hidden lg:flex items-center gap-x-6 xl:gap-x-7" aria-label="Основная навигация">
+          {NAV_LINKS.map(({ href, label }) => (
+            <DesktopLink key={href} href={href} label={label} active={pathname === href} />
+          ))}
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden md:block">
-          <ButtonPrimary>Оставить заявку</ButtonPrimary>
+        <div className="hidden lg:block shrink-0">
+          <ButtonPrimary href="/#request">Оставить заявку</ButtonPrimary>
         </div>
 
-        {/* Mobile hamburger — 44×44px touch target (WCAG 2.5.5). */}
+        {/* Mobile/tablet hamburger — 44×44px touch target (WCAG 2.5.5). */}
         <button
           type="button"
-          className="md:hidden flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
+          className="lg:hidden flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
           style={{ color: '#FFFFFF' }}
           aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
           aria-expanded={menuOpen}
@@ -132,40 +113,58 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile dropdown — full-width navy panel, stacked links + CTA. */}
+      {/* Mobile/tablet dropdown — full-width navy panel, stacked links + CTA. */}
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden absolute top-full left-0 right-0"
-          style={{ background: '#0F2A47' }}
+          className="lg:hidden absolute top-full left-0 right-0"
+          style={{ background: '#0A1F38', borderTop: '1px solid #24486B' }}
         >
-          <nav
-            className="flex flex-col px-4 py-4 gap-1"
-            aria-label="Мобильная навигация"
-          >
-            {NAV_LINKS.map(({ href, label }) => {
-              const isActive = pathname === href;
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F26522]"
-                  style={{
-                    color: isActive ? NAV_ACTIVE : NAV_DEFAULT,
-                    outlineOffset: '2px',
-                  }}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {label}
-                </Link>
-              );
-            })}
+          <nav className="flex flex-col px-4 py-4 gap-1" aria-label="Мобильная навигация">
+            {NAV_LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F26522]"
+                style={{ color: pathname === href ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
+              >
+                {label}
+              </Link>
+            ))}
             <div className="mt-4">
-              <ButtonPrimary className="w-full">Оставить заявку</ButtonPrimary>
+              <ButtonPrimary href="/#request" className="w-full">
+                Оставить заявку
+              </ButtonPrimary>
             </div>
           </nav>
         </div>
       )}
     </header>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Sub-components
+// ---------------------------------------------------------------------------
+
+function DesktopLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      className="whitespace-nowrap text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
+      style={
+        active
+          ? { color: NAV_ACTIVE, borderBottom: `2px solid ${ACCENT}`, paddingBottom: '2px' }
+          : { color: NAV_DEFAULT, borderBottom: '2px solid transparent', paddingBottom: '2px' }
+      }
+      onMouseEnter={(e) => {
+        if (!active) e.currentTarget.style.color = NAV_ACTIVE;
+      }}
+      onMouseLeave={(e) => {
+        if (!active) e.currentTarget.style.color = NAV_DEFAULT;
+      }}
+    >
+      {label}
+    </Link>
   );
 }
