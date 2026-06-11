@@ -10,19 +10,19 @@
  */
 
 import { google } from 'googleapis';
-import type { LeadPayload } from '@/lib/leads/types';
+import type { ChannelResult, LeadPayload } from '@/lib/leads/types';
 
-export async function appendSheets(payload: LeadPayload): Promise<void> {
+export async function appendSheets(payload: LeadPayload): Promise<ChannelResult> {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   // КРИТИЧНО: replace /\n/ → '\n' — env хранит \n как два символа (RESEARCH Ошибка 1)
   const key = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
   const spreadsheetId = process.env.GOOGLE_SPREADSHEET_ID;
   const sheetName = process.env.GOOGLE_SHEET_NAME ?? 'Лиды';
 
-  // Graceful skip при отсутствии кредов (D-13)
+  // Graceful skip при отсутствии кредов (D-13). НЕ логируем payload — PII (CR-02, T-03-05).
   if (!email || !key || !spreadsheetId) {
-    console.log('[dev-sink:sheets]', payload);
-    return;
+    console.log('[dev-sink:sheets] skipped (no Google credentials)');
+    return { channel: 'sheets', delivered: false };
   }
 
   const auth = new google.auth.GoogleAuth({
@@ -52,4 +52,6 @@ export async function appendSheets(payload: LeadPayload): Promise<void> {
     valueInputOption: 'RAW',
     requestBody: { values: [row] },
   });
+
+  return { channel: 'sheets', delivered: true };
 }

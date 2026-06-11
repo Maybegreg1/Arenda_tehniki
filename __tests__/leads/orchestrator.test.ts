@@ -20,10 +20,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 // vi.hoisted: переменные для фабрики vi.mock (hoisted до начала файла)
 // ---------------------------------------------------------------------------
 
+type ChResult = { channel: string; delivered: boolean };
+const DELIVERED: ChResult = { channel: 'mock', delivered: true };
+const SKIPPED: ChResult = { channel: 'mock', delivered: false };
+
 const { mockChannel0, mockChannel1, mockChannel2 } = vi.hoisted(() => ({
-  mockChannel0: vi.fn<() => Promise<void>>(),
-  mockChannel1: vi.fn<() => Promise<void>>(),
-  mockChannel2: vi.fn<() => Promise<void>>(),
+  mockChannel0: vi.fn<() => Promise<{ channel: string; delivered: boolean }>>(),
+  mockChannel1: vi.fn<() => Promise<{ channel: string; delivered: boolean }>>(),
+  mockChannel2: vi.fn<() => Promise<{ channel: string; delivered: boolean }>>(),
 }));
 
 // Мок ACTIVE_CHANNELS для orchestrateLead-тестов (каналы управляемые)
@@ -51,6 +55,7 @@ describe('orchestrateLead', () => {
 
   afterEach(() => {
     consoleErrorSpy.mockRestore();
+    vi.unstubAllEnvs();
   });
 
   const payload = {
@@ -60,28 +65,28 @@ describe('orchestrateLead', () => {
     sourcePage: '/',
   };
 
-  it('все каналы resolve → status success (D-04)', async () => {
-    mockChannel0.mockResolvedValue(undefined);
-    mockChannel1.mockResolvedValue(undefined);
-    mockChannel2.mockResolvedValue(undefined);
+  it('все каналы доставили (delivered:true) → status success (D-04)', async () => {
+    mockChannel0.mockResolvedValue(DELIVERED);
+    mockChannel1.mockResolvedValue(DELIVERED);
+    mockChannel2.mockResolvedValue(DELIVERED);
 
     const result = await orchestrateLead(payload);
 
     expect(result).toEqual({ status: 'success' });
   });
 
-  it('1 канал reject + 2 resolve (частичный сбой) → status success (D-04, success criterion 3)', async () => {
+  it('1 канал reject + 2 доставили (частичный сбой) → status success (D-04, success criterion 3)', async () => {
     mockChannel0.mockRejectedValue(new Error('email failed'));
-    mockChannel1.mockResolvedValue(undefined);
-    mockChannel2.mockResolvedValue(undefined);
+    mockChannel1.mockResolvedValue(DELIVERED);
+    mockChannel2.mockResolvedValue(DELIVERED);
 
     const result = await orchestrateLead(payload);
 
-    // Лид НЕ потерян — ≥1 канал fulfilled
+    // Лид НЕ потерян — ≥1 канал реально доставил
     expect(result).toEqual({ status: 'success' });
   });
 
-  it('все каналы reject (полный сбой) → status error с +7 993 290 1611 (D-05)', async () => {
+  it('все каналы reject (полный сбой) → status error с fallback-телефоном (D-05)', async () => {
     mockChannel0.mockRejectedValue(new Error('email failed'));
     mockChannel1.mockRejectedValue(new Error('telegram failed'));
     mockChannel2.mockRejectedValue(new Error('sheets failed'));
@@ -90,15 +95,56 @@ describe('orchestrateLead', () => {
 
     expect(result.status).toBe('error');
     if (result.status === 'error') {
-      expect(result.message).toContain('+7 993 290 1611');
+      expect(result.message).toContain('+7 993 290-16-11');
     }
+  });
+
+  it('CR-01: все каналы skip (delivered:false) в PRODUCTION → status error, НЕ success', async () => {
+    // Без кредов каждый адаптер делает graceful skip → delivered:false.
+    // В production это НЕ должно показываться как успех — иначе silent lead loss.
+    vi.stubEnv('NODE_ENV', 'production');
+    mockChannel0.mockResolvedValue(SKIPPED);
+    mockChannel1.mockResolvedValue(SKIPPED);
+    mockChannel2.mockResolvedValue(SKIPPED);
+
+    const result = await orchestrateLead(payload);
+
+    expect(result.status).toBe('error');
+    if (result.status === 'error') {
+      expect(result.message).toContain('+7 993 290-16-11');
+    }
+  });
+
+  it('CR-01: 2 skip + 1 доставил в production → status success (лид доставлен)', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    mockChannel0.mockResolvedValue(SKIPPED);
+    mockChannel1.mockResolvedValue(DELIVERED);
+    mockChannel2.mockResolvedValue(SKIPPED);
+
+    const result = await orchestrateLead(payload);
+
+    expect(result).toEqual({ status: 'success' });
+  });
+
+  it('dev-sink: все каналы skip в dev (NODE_ENV!==production) → success для локального теста', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    mockChannel0.mockResolvedValue(SKIPPED);
+    mockChannel1.mockResolvedValue(SKIPPED);
+    mockChannel2.mockResolvedValue(SKIPPED);
+
+    const result = await orchestrateLead(payload);
+
+    expect(result).toEqual({ status: 'success' });
+    expect(warnSpy).toHaveBeenCalled(); // явный warn, не тихо (CR-01)
+    warnSpy.mockRestore();
   });
 
   it('console.error вызван для rejected каналов — но payload не логируется (T-03-05)', async () => {
     const error0 = new Error('email failed');
     const error2 = new Error('sheets failed');
     mockChannel0.mockRejectedValue(error0);
-    mockChannel1.mockResolvedValue(undefined);
+    mockChannel1.mockResolvedValue(DELIVERED);
     mockChannel2.mockRejectedValue(error2);
 
     await orchestrateLead(payload);
@@ -118,11 +164,11 @@ describe('orchestrateLead', () => {
   it('2 канала reject + 1 resolve → error логируется для каждого rejected, статус success', async () => {
     mockChannel0.mockRejectedValue(new Error('email failed'));
     mockChannel1.mockRejectedValue(new Error('telegram failed'));
-    mockChannel2.mockResolvedValue(undefined);
+    mockChannel2.mockResolvedValue(DELIVERED);
 
     const result = await orchestrateLead(payload);
 
-    expect(result.status).toBe('success'); // ≥1 fulfilled
+    expect(result.status).toBe('success'); // ≥1 реально доставил
     expect(consoleErrorSpy).toHaveBeenCalledTimes(2);
   });
 });

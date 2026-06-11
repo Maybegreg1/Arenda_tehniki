@@ -142,8 +142,10 @@ export function CallbackModal({ isOpen, onClose }: CallbackModalProps) {
           </button>
         </div>
 
-        {/* Компактная форма обратного звонка */}
-        <CallbackForm />
+        {/* Компактная форма обратного звонка.
+            key на isOpen → форма пересоздаётся при каждом открытии, чтобы повторное
+            открытие после успешной отправки не показывало старый success-экран (WR-07). */}
+        <CallbackForm key={isOpen ? 'open' : 'closed'} />
       </div>
     </dialog>
   );

@@ -7,12 +7,12 @@
  * MAX-адаптер НЕ реализован в Фазе 3 (graceful skip через отсутствие в массиве).
  */
 
-import type { LeadPayload } from '@/lib/leads/types';
+import type { ChannelAdapter } from '@/lib/leads/types';
 import { sendEmail } from './email';
 import { sendTelegram } from './telegram';
 import { appendSheets } from './sheets';
 
-export const ACTIVE_CHANNELS: ReadonlyArray<(p: LeadPayload) => Promise<void>> = [
+export const ACTIVE_CHANNELS: ReadonlyArray<ChannelAdapter> = [
   sendEmail,
   sendTelegram,
   appendSheets,

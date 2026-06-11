@@ -6,17 +6,17 @@
  * Секреты читаются только из server-side env — НИКОГДА не из NEXT_PUBLIC_ (T-03-07).
  */
 
-import type { LeadPayload } from '@/lib/leads/types';
+import type { ChannelResult, LeadPayload } from '@/lib/leads/types';
 import { formatLeadMessage } from '@/lib/leads/format';
 
-export async function sendTelegram(payload: LeadPayload): Promise<void> {
+export async function sendTelegram(payload: LeadPayload): Promise<ChannelResult> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
-  // Graceful skip при отсутствии кредов (D-13, D-15)
+  // Graceful skip при отсутствии кредов (D-13, D-15). НЕ логируем payload — PII (CR-02, T-03-05).
   if (!token || !chatId) {
-    console.log('[dev-sink:telegram]', payload);
-    return;
+    console.log('[dev-sink:telegram] skipped (no Telegram credentials)');
+    return { channel: 'telegram', delivered: false };
   }
 
   const text = formatLeadMessage(payload);
@@ -32,4 +32,6 @@ export async function sendTelegram(payload: LeadPayload): Promise<void> {
   if (!res.ok) {
     throw new Error(`Telegram error: ${res.status}`);
   }
+
+  return { channel: 'telegram', delivered: true };
 }

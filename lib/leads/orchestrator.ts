@@ -4,8 +4,10 @@
  *
  * Семантика:
  *  - Promise.allSettled: сбой одного канала НЕ теряет лид в остальных (D-04)
- *  - Успех = ≥1 канал fulfilled (D-04)
- *  - Полный сбой → status:error с телефоном-fallback +7 993 290 1611 (D-05)
+ *  - Успех = ЛИД РЕАЛЬНО ДОСТАВЛЕН (delivered:true) хотя бы в один канал (CR-01)
+ *    — graceful skip (delivered:false, нет кредов) НЕ считается доставкой
+ *  - Полный сбой/неконфигурация в production → status:error с fallback-телефоном (D-05)
+ *  - В dev (NODE_ENV!=='production') all-skip → success, чтобы тестировать форму локально без кредов
  *  - Rejected-каналы логируются через console.error(r.reason) — PII НЕ логируется (T-03-05)
  *
  * D-18 расширяемость: новый канал = импорт адаптера + добавить в ACTIVE_CHANNELS (index.ts).
@@ -13,8 +15,8 @@
  */
 
 import { ACTIVE_CHANNELS } from './adapters';
-import type { LeadPayload } from './types';
-import type { FormState } from './types';
+import { FALLBACK_PHONE_DISPLAY } from './constants';
+import type { LeadPayload, FormState } from './types';
 
 export async function orchestrateLead(payload: LeadPayload): Promise<FormState> {
   const results = await Promise.allSettled(
@@ -28,15 +30,32 @@ export async function orchestrateLead(payload: LeadPayload): Promise<FormState> 
     }
   });
 
-  const anySuccess = results.some((r) => r.status === 'fulfilled');
-
-  if (anySuccess) {
+  // Успех — ТОЛЬКО если лид реально доставлен (delivered:true). fulfilled с
+  // delivered:false = graceful skip (нет кредов) и НЕ является доставкой (CR-01).
+  const delivered = results.some(
+    (r) => r.status === 'fulfilled' && r.value.delivered,
+  );
+  if (delivered) {
     return { status: 'success' };
   }
 
-  // Полный сбой всех каналов — generic-текст + телефон (D-05, T-03-06)
+  // Ничего не доставлено. В dev (next dev) каналы без кредов делают graceful skip —
+  // не падаем, чтобы форму можно было тестировать локально. В production отсутствие
+  // доставки = честная ошибка: НИКОГДА не показываем «успех», если лид никуда не ушёл (CR-01).
+  const skipped = results.some(
+    (r) => r.status === 'fulfilled' && !r.value.delivered,
+  );
+  if (skipped && process.env.NODE_ENV !== 'production') {
+    console.warn(
+      '[leads] dev-sink: ни один канал не настроен — лид НЕ доставлен. ' +
+        'Заполните креды в .env.local для реальной доставки.',
+    );
+    return { status: 'success' };
+  }
+
+  // Полный сбой/неконфигурация в production — generic-текст + телефон (D-05, T-03-06)
   return {
     status: 'error',
-    message: 'Не удалось отправить заявку. Позвоните напрямую: +7 993 290 1611',
+    message: `Не удалось отправить заявку. Позвоните напрямую: ${FALLBACK_PHONE_DISPLAY}`,
   };
 }

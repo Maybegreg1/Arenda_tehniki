@@ -7,20 +7,20 @@
  */
 
 import nodemailer from 'nodemailer';
-import type { LeadPayload } from '@/lib/leads/types';
+import type { ChannelResult, LeadPayload } from '@/lib/leads/types';
 import { formatLeadText, formatLeadHtml } from '@/lib/leads/format';
 
-export async function sendEmail(payload: LeadPayload): Promise<void> {
+export async function sendEmail(payload: LeadPayload): Promise<ChannelResult> {
   const host = process.env.EMAIL_SMTP_HOST;
   const port = Number(process.env.EMAIL_SMTP_PORT ?? 465);
   const user = process.env.EMAIL_SMTP_USER;
   const pass = process.env.EMAIL_SMTP_PASS;
   const to = process.env.EMAIL_TO;
 
-  // Graceful skip при отсутствии кредов (D-13)
+  // Graceful skip при отсутствии кредов (D-13). НЕ логируем payload — PII (CR-02, T-03-05).
   if (!host || !user || !pass || !to) {
-    console.log('[dev-sink:email]', payload);
-    return;
+    console.log('[dev-sink:email] skipped (no SMTP credentials)');
+    return { channel: 'email', delivered: false };
   }
 
   const transporter = nodemailer.createTransport({
@@ -37,4 +37,6 @@ export async function sendEmail(payload: LeadPayload): Promise<void> {
     text: formatLeadText(payload),
     html: formatLeadHtml(payload),
   });
+
+  return { channel: 'email', delivered: true };
 }

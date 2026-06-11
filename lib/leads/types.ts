@@ -54,6 +54,18 @@ export type LeadPayloadCallback = {
 export type LeadPayload = LeadPayloadFull | LeadPayloadCallback;
 
 // ---------------------------------------------------------------------------
+// Контракт канала доставки (D-04, CR-01)
+//  - delivered: true  — лид РЕАЛЬНО доставлен в канал
+//  - delivered: false — канал пропущен (нет кредов, graceful skip D-13)
+//  - throw            — реальный сбой канала (оркестратор ловит через allSettled)
+// Оркестратор считает успехом ТОЛЬКО delivered:true — skip ≠ доставка.
+// ---------------------------------------------------------------------------
+
+export type ChannelResult = { channel: string; delivered: boolean };
+
+export type ChannelAdapter = (payload: LeadPayload) => Promise<ChannelResult>;
+
+// ---------------------------------------------------------------------------
 // Состояние формы (D-04, D-05)
 // Discriminated union по полю status.
 // ---------------------------------------------------------------------------

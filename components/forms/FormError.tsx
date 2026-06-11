@@ -1,9 +1,11 @@
 import { AlertCircle } from 'lucide-react';
+import { FALLBACK_PHONE_DISPLAY, FALLBACK_PHONE_E164 } from '@/lib/leads/constants';
 
 /**
  * Inline-состояние полного сбоя каналов (D-05).
  * НЕ заменяет форму — рендерится внутри формы, форма остаётся доступной для повтора.
- * Показывает телефон-fallback +7 993 290-16-11 (T-03-06: только generic-текст, без внутренних ошибок).
+ * Показывает телефон-fallback (единый источник — lib/leads/constants, T-03-06: только
+ * generic-текст, без внутренних ошибок). Тот же номер использует orchestrator в message.
  */
 export function FormError() {
   return (
@@ -46,7 +48,7 @@ export function FormError() {
         >
           Позвоните нам напрямую:{' '}
           <a
-            href="tel:+79932901611"
+            href={`tel:${FALLBACK_PHONE_E164}`}
             style={{
               color: '#0F2A47',
               fontWeight: 700,
@@ -59,7 +61,7 @@ export function FormError() {
               e.currentTarget.style.textDecoration = 'none';
             }}
           >
-            +7 993 290-16-11
+            {FALLBACK_PHONE_DISPLAY}
           </a>
         </p>
       </div>
