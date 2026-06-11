@@ -91,7 +91,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1)*
 
-- [ ] 03-02-channel-fanout-PLAN.md — Адаптеры email/Telegram/Sheets + оркестратор Promise.allSettled + Server Action + юнит-тесты (wave 2)
+- [x] 03-02-channel-fanout-PLAN.md — Адаптеры email/Telegram/Sheets + оркестратор Promise.allSettled + Server Action + юнит-тесты (wave 2)
 
 **Wave 3** *(blocked on Wave 2)*
 
@@ -132,6 +132,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
-| 3. Lead Capture Engine | 2/5 | In Progress|  |
+| 3. Lead Capture Engine | 3/5 | In Progress|  |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |
