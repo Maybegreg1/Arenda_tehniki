@@ -19,14 +19,15 @@ import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
  * Color reservation (UI-SPEC §Color): #F26522 only on the CTA and active-nav underline.
  */
 
-const NAV_LINKS = [
+const NAV_LINKS: ReadonlyArray<{ href: string; label: string; prefetch?: false }> = [
   { href: '/', label: 'Главная' },
   { href: '/catalog#crane', label: 'Краны' },
   { href: '/catalog#drilling', label: 'Буровые установки' },
   { href: '/catalog#special', label: 'Спецтехника' },
-  { href: '/about', label: 'О компании' },
-  { href: '/contacts', label: 'Контакты' },
-] as const;
+  // prefetch={false} — routes don't exist until Phase 4; suppress 404 prefetch errors
+  { href: '/about', label: 'О компании', prefetch: false },
+  { href: '/contacts', label: 'Контакты', prefetch: false },
+];
 
 // Tailwind v4 caveat: CSS vars don't resolve in client components — use hardcoded hex.
 const NAV_DEFAULT = 'rgba(255,255,255,0.78)';
@@ -89,8 +90,8 @@ export function Header() {
 
         {/* Desktop nav (lg+) */}
         <nav className="hidden lg:flex items-center gap-x-6 xl:gap-x-7" aria-label="Основная навигация">
-          {NAV_LINKS.map(({ href, label }) => (
-            <DesktopLink key={href} href={href} label={label} active={pathname === href} />
+          {NAV_LINKS.map(({ href, label, prefetch }) => (
+            <DesktopLink key={href} href={href} label={label} active={pathname === href} prefetch={prefetch} />
           ))}
         </nav>
 
@@ -121,10 +122,11 @@ export function Header() {
           style={{ background: '#0A1F38', borderTop: '1px solid #24486B' }}
         >
           <nav className="flex flex-col px-4 py-4 gap-1" aria-label="Мобильная навигация">
-            {NAV_LINKS.map(({ href, label }) => (
+            {NAV_LINKS.map(({ href, label, prefetch }) => (
               <Link
                 key={href}
                 href={href}
+                prefetch={prefetch}
                 className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F26522]"
                 style={{ color: pathname === href ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
               >
@@ -147,10 +149,11 @@ export function Header() {
 // Sub-components
 // ---------------------------------------------------------------------------
 
-function DesktopLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+function DesktopLink({ href, label, active, prefetch }: { href: string; label: string; active: boolean; prefetch?: false }) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       className="whitespace-nowrap text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
       style={
         active

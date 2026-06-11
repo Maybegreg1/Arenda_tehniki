@@ -36,6 +36,8 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
   const [hoveredField, setHoveredField] = useState<string | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [submitHovered, setSubmitHovered] = useState(false);
+  const [nameValue, setNameValue] = useState('');
+  const [phoneValue, setPhoneValue] = useState('');
 
   // D-07: sourcePage — страница-источник заявки (client-side pathname)
   useEffect(() => {
@@ -151,6 +153,8 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
           required
           maxLength={100}
           placeholder="Иван Петров"
+          value={nameValue}
+          onChange={(e) => setNameValue(e.target.value)}
           aria-describedby={
             state.status === 'validation' && state.errors['name']
               ? 'callback-error-name'
@@ -178,6 +182,8 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
           inputMode="tel"
           required
           placeholder="+7 (913) 000-00-00"
+          value={phoneValue}
+          onChange={(e) => setPhoneValue(e.target.value)}
           aria-describedby={
             state.status === 'validation' && state.errors['phone']
               ? 'callback-error-phone'

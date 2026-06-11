@@ -33,6 +33,9 @@ export function LeadForm() {
   const [hoveredField, setHoveredField] = useState<string | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [submitHovered, setSubmitHovered] = useState(false);
+  const [nameValue, setNameValue] = useState('');
+  const [phoneValue, setPhoneValue] = useState('');
+  const [commentValue, setCommentValue] = useState('');
 
   // D-07: sourcePage — страница-источник заявки (client-side pathname)
   useEffect(() => {
@@ -167,6 +170,8 @@ export function LeadForm() {
             required
             maxLength={100}
             placeholder="Иван Петров"
+            value={nameValue}
+            onChange={(e) => setNameValue(e.target.value)}
             aria-describedby={
               state.status === 'validation' && state.errors['name'] ? 'error-name' : undefined
             }
@@ -192,6 +197,8 @@ export function LeadForm() {
             inputMode="tel"
             required
             placeholder="+7 (913) 000-00-00"
+            value={phoneValue}
+            onChange={(e) => setPhoneValue(e.target.value)}
             aria-describedby={
               state.status === 'validation' && state.errors['phone'] ? 'error-phone' : undefined
             }
@@ -216,6 +223,8 @@ export function LeadForm() {
           rows={4}
           maxLength={500}
           placeholder="Опишите задачу: тип работ, объём, сроки — чтобы мы могли подготовиться к разговору"
+          value={commentValue}
+          onChange={(e) => setCommentValue(e.target.value)}
           aria-describedby={
             state.status === 'validation' && state.errors['comment'] ? 'error-comment' : undefined
           }

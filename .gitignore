@@ -24,6 +24,11 @@
 .DS_Store
 *.pem
 
+# playwright mcp artifacts (output dir inside project triggers next dev HMR loop)
+.playwright-mcp/
+# phase ui test screenshots (committed to git only when needed for docs)
+phase*.png
+
 # debug
 npm-debug.log*
 yarn-debug.log*
