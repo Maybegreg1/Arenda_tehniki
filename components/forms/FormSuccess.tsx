@@ -1,0 +1,84 @@
+import { CircleCheck } from 'lucide-react';
+
+type FormSuccessProps = {
+  /** Заголовок успеха — дефолт для полной формы (D-03) */
+  heading?: string;
+  /** Тело успеха — дефолт «Свяжемся в течение рабочего дня.» (D-03) */
+  body?: string;
+  /** Опциональный сброс формы в idle — показывает «Отправить ещё одну заявку» */
+  onReset?: () => void;
+};
+
+/**
+ * Состояние успешной отправки формы (D-03).
+ * Заменяет форму при state.status === 'success'.
+ *
+ * Принимает heading/body для переиспользования в модалке (план 04)
+ * с другим heading «Перезвоним в ближайшее время».
+ * Дефолты соответствуют полной форме заявки.
+ */
+export function FormSuccess({
+  heading = 'Заявка принята',
+  body = 'Свяжемся в течение рабочего дня.',
+  onReset,
+}: FormSuccessProps) {
+  return (
+    <div
+      aria-live="polite"
+      style={{
+        backgroundColor: '#F0FDF4',
+        border: '1px solid #BBF7D0',
+        borderRadius: '6px',
+        padding: '32px',
+        width: '100%',
+      }}
+    >
+      <CircleCheck
+        size={32}
+        color="#166534"
+        aria-hidden="true"
+        style={{ display: 'block', marginBottom: '16px' }}
+      />
+      <h3
+        style={{
+          fontSize: '24px',
+          fontWeight: 700,
+          lineHeight: '1.25',
+          color: '#166534',
+          marginBottom: '8px',
+        }}
+      >
+        {heading}
+      </h3>
+      <p
+        style={{
+          fontSize: '16px',
+          fontWeight: 400,
+          lineHeight: '1.6',
+          color: '#1C2B3A',
+        }}
+      >
+        {body}
+      </p>
+      {onReset && (
+        <button
+          type="button"
+          onClick={onReset}
+          style={{
+            marginTop: '16px',
+            fontSize: '14px',
+            fontWeight: 400,
+            color: '#5A6B7B',
+            textDecoration: 'underline',
+            background: 'none',
+            border: 'none',
+            cursor: 'pointer',
+            padding: 0,
+          }}
+        >
+          Отправить ещё одну заявку
+        </button>
+      )}
+    </div>
+  );
+}
