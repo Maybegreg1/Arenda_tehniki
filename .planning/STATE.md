@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 3 UI-SPEC approved (6/6 dimensions, 2 non-blocking FLAGs)
-last_updated: "2026-06-11T18:20:06.195Z"
-last_activity: 2026-06-11 -- Phase 03 planning complete
+stopped_at: Completed 03-01-lead-contracts-PLAN.md
+last_updated: "2026-06-11T19:31:21.405Z"
+last_activity: 2026-06-11
 progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 12
-  completed_plans: 7
+  completed_plans: 8
   percent: 40
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-09)
 
 **Core value:** Посетитель должен оставить заявку или заказать звонок — всё остальное вторично.
-**Current focus:** Phase 3 — lead-capture-engine (not started)
+**Current focus:** Phase 03 — lead-capture-engine
 
 ## Current Position
 
-Phase: 3 of 5 (Lead Capture Engine) — not started
-Plan: Not started
+Phase: 03 (lead-capture-engine) — EXECUTING
+Plan: 2 of 5
 Status: Ready to execute
-Last activity: 2026-06-11 -- Phase 03 planning complete
+Last activity: 2026-06-11
 
 Progress: [████░░░░░░] 40% (2 of 5 phases, 7/7 plans done)
 
@@ -55,6 +55,7 @@ Progress: [████░░░░░░] 40% (2 of 5 phases, 7/7 plans done)
 | Phase 02-catalog-calculator P01 | 12m | 3 tasks | 5 files |
 | Phase 02-catalog-calculator P02 | 8m | 2 tasks | 2 files |
 | Phase 02-catalog-calculator P03 | 2m | 1 task | 1 file |
+| Phase 03 P01 | 25min | 6 tasks | 9 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - [02-02]: next/image fill + aspect-video wrapper for responsive 16:9 in adaptive grid
 - [02-03]: Next 15 async params — type Props = { params: Promise<{ slug: string }> }, await params in both generateMetadata and page default export
 - [02-03]: T-02-06 mitigation — item.slug (trusted EQUIPMENT dataset) used in CTA href, not raw URL params.slug
+- [Phase ?]: nodemailer (SMTP) over resend: customer has SMTP access (D-14) — No external service needed; nodemailer is 15y old Node.js standard
+- [Phase ?]: FormState defined in lib/leads/types.ts, not in Server Action — Single source of truth; Server Action re-exports in Wave 2
 
 ### Pending Todos
 
@@ -89,6 +92,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-11T16:03:16.356Z
-Stopped at: Phase 3 UI-SPEC approved (6/6 dimensions, 2 non-blocking FLAGs)
+Last session: 2026-06-11T19:31:21.400Z
+Stopped at: Completed 03-01-lead-contracts-PLAN.md
 Resume: run /gsd:discuss-phase 3 (Lead Capture Engine — no CONTEXT.md yet)
