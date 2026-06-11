@@ -7,7 +7,7 @@
 ## Phases
 
 - [x] **Phase 1: Foundation** - Next.js проект, дизайн-система navy + orange, адаптивный layout-shell
-- [ ] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости
+- [x] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости (completed 2026-06-11)
 - [ ] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / MAX / Sheets)
 - [ ] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты
 - [ ] **Phase 5: SEO & Deployment** - Meta-теги, Docker + Caddy на VPS, домен и HTTPS
@@ -64,7 +64,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 1 + Wave 2)*
 
-- [ ] 02-04-PLAN.md — Калькулятор стоимости + страница каталога /catalog (группы + калькулятор) (wave 3)
+- [x] 02-04-PLAN.md — Калькулятор стоимости + страница каталога /catalog (группы + калькулятор) (wave 3)
 
 **UI hint**: yes
 
@@ -115,7 +115,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
-| 2. Catalog & Calculator | 3/4 | In Progress|  |
+| 2. Catalog & Calculator | 4/4 | Complete   | 2026-06-11 |
 | 3. Lead Capture Engine | 0/TBD | Not started | - |
 | 4. Trust & Content | 0/TBD | Not started | - |
 | 5. SEO & Deployment | 0/TBD | Not started | - |
