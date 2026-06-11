@@ -8,7 +8,7 @@
 
 - [x] **Phase 1: Foundation** - Next.js проект, дизайн-система navy + orange, адаптивный layout-shell
 - [x] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости (completed 2026-06-11)
-- [ ] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / MAX / Sheets)
+- [ ] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / Sheets; MAX отложен — CONTEXT D-18)
 - [ ] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты
 - [ ] **Phase 5: SEO & Deployment** - Meta-теги, Docker + Caddy на VPS, домен и HTTPS
 
@@ -70,14 +70,14 @@ Plans:
 
 ### Phase 3: Lead Capture Engine
 
-**Goal**: Каждый лид надёжно фиксируется во всех четырёх каналах одновременно
+**Goal**: Каждый лид надёжно фиксируется во всех активных каналах одновременно (v1 — 3 канала; MAX отложен, CONTEXT D-18)
 **Depends on**: Phase 2
 **Requirements**: LEAD-01, LEAD-02, LEAD-03, LEAD-04
 **Success Criteria** (what must be TRUE):
 
-  1. Посетитель может оставить заявку (имя + телефон + комментарий) — данные уходят в Google Sheets, email, Telegram и MAX одновременно через `Promise.allSettled`
+  1. Посетитель может оставить заявку (имя + телефон + комментарий) — данные уходят в Google Sheets, email и Telegram одновременно через `Promise.allSettled` (MAX отложен — CONTEXT D-18; архитектура расширяема)
   2. Кнопка «Заказать звонок» присутствует на каждой странице и принимает имя + телефон
-  3. Сбой одного канала (например MAX) не теряет лид в остальных трёх
+  3. Сбой одного канала (например Telegram) не теряет лид в остальных активных каналах
   4. Honeypot-поле и Zod-валидация блокируют спам-заявки до записи в каналы
 
 **Plans**: TBD
