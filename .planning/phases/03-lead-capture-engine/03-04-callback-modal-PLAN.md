@@ -3,7 +3,7 @@ phase: 03-lead-capture-engine
 plan: 04
 type: execute
 wave: 3
-depends_on: ["03-02-channel-fanout"]
+depends_on: ["03-02-channel-fanout", "03-03-lead-form"]
 files_modified:
   - components/forms/CallbackForm.tsx
   - components/modal/CallbackModal.tsx
@@ -77,17 +77,27 @@ Output: `components/forms/CallbackForm.tsx`, `components/modal/{CallbackModal,Fl
 @.planning/phases/01-foundation/01-UI-SPEC.md
 @.planning/phases/03-lead-capture-engine/03-PATTERNS.md
 @.planning/phases/03-lead-capture-engine/03-02-SUMMARY.md
+@.planning/phases/03-lead-capture-engine/03-03-SUMMARY.md
 @components/layout/Header.tsx
 @components/ui/ButtonPrimary.tsx
+@components/forms/FormSuccess.tsx
+@components/forms/FormError.tsx
 @app/layout.tsx
 
 <interfaces>
-<!-- Контракты из Wave 2 (план 02) и существующего кода. -->
+<!-- Контракты из Wave 2 (план 02), Wave 3 (план 03) и существующего кода. -->
 
 Из app/actions/submitLead.ts (план 02):
   submitLead(prevState: FormState, formData: FormData): Promise<FormState>  // 'use server'
   FormState: см. план 01/02 (idle | success | error{message} | validation{errors})
   formType='звонок' выбирает leadSchemaCallback (только имя+телефон+sourcePage)
+
+Из components/forms/FormSuccess.tsx и FormError.tsx (план 03 — выполняется ДО этого плана):
+  FormSuccess: props { heading, body, onReset? }, aria-live="polite" — переиспользуется в модалке
+    с heading «Перезвоним в ближайшее время», body «Свяжемся в течение рабочего дня.» (D-03).
+  FormError: inline-блок «Не удалось отправить заявку» + телефон tel:+79932901611 (D-05).
+  ⚠ Эти компоненты СОЗДАЁТ план 03. Этот план зависит от 03-03-lead-form (depends_on), поэтому
+    они уже существуют — импортировать напрямую из @/components/forms, НЕ создавать дубликаты.
 
 Из components/layout/Header.tsx (существует — паттерн-донор):
   useEffect + Escape-close для mobile-меню (строки 54–63); sticky/z-index паттерн; inline-hex.
@@ -109,12 +119,13 @@ React 19: import { useActionState } from 'react'.
   <name>Task 1: CallbackForm — компактная форма имя+телефон (LEAD-02)</name>
   <files>components/forms/CallbackForm.tsx</files>
   <read_first>
-    - .planning/phases/03-lead-capture-engine/03-UI-SPEC.md (§CallbackForm — поля, hidden formType=звонок, submit, согласие, success state внутри модалки; §Copywriting → CallbackModal)
+    - .planning/phases/03-lead-capture-engine/03-UI-SPEC.md (§CallbackForm — поля, hidden formType=звонок, submit, согласие, success state внутри модалки; §Copywriting → CallbackModal; §Error States — точные тексты ошибок валидации)
     - .planning/phases/03-lead-capture-engine/03-PATTERNS.md (§CallbackForm — идентично LeadForm кроме 2 полей, formType=звонок, без контейнера)
     - components/catalog/Calculator.tsx (input onFocus/onBlur inline-hex паттерн)
     - components/ui/ButtonPrimary.tsx (submit, pending)
     - app/actions/submitLead.ts (план 02 — submitLead, FormState)
-    - components/forms/FormSuccess.tsx (план 03, Wave 3 — переиспользовать для success-состояния; ⚠ если план 03 ещё не выполнен, исполнитель создаёт минимальный success-блок инлайн по UI-SPEC, НЕ дублируя файл)
+    - components/forms/FormSuccess.tsx (план 03 — уже создан; импортировать для success-состояния модалки, НЕ дублировать)
+    - components/forms/FormError.tsx (план 03 — уже создан; импортировать для состояния полного сбоя, НЕ дублировать)
     - .planning/phases/03-lead-capture-engine/03-CONTEXT.md (D-01 formType звонок; D-08 свободный телефон; D-09 honeypot; D-11 согласие)
   </read_first>
   <action>
@@ -131,14 +142,17 @@ React 19: import { useActionState } from 'react'.
     Контракт инпута — тот же, что в LeadForm (UI-SPEC §CallbackForm ссылается на §LeadForm): height 48px,
     bg #FFFFFF, border 1px #B0BEC5, hover/focus #0F2A47 + outline 2px #F26522 (onFocus/onBlur, Tailwind v4
     caveat), error #DC2626. Single column (компактная модалка). Inline-ошибки при status==='validation'
-    под полями (<p role="alert"> 14px #DC2626). Submit <ButtonPrimary type="submit" disabled={pending}>
-    «Заказать звонок» (idle)/«Отправляем...» (pending), full-width (w-full). При status==='error' →
-    inline-блок с телефоном +7 993 290-16-11 (как FormError, D-05) — форма остаётся. Согласие (D-11) под
-    кнопкой: «Нажимая «Заказать звонок», вы соглашаетесь с обработкой персональных данных в соответствии
-    с <a href="/privacy">Политикой конфиденциальности</a>.» Success (D-03): когда status==='success',
-    рендерить success-контент ВНУТРИ формы (heading «Перезвоним в ближайшее время», body «Свяжемся в
-    течение рабочего дня.») и вызвать onSuccess?.() — модалку НЕ закрывать автоматически (UI-SPEC
-    §CallbackForm success state). Все тексты — UI-SPEC §Copywriting, hardcoded hex.
+    под полями (<p role="alert"> 14px #DC2626), текст state.errors[field]?.[0] — точные строки совпадают с
+    §Error States: пустое имя «Укажите имя», имя <2 «Имя должно содержать не менее 2 символов», пустой
+    телефон «Укажите телефон», невалидный телефон «Введите корректный номер телефона (РФ или Казахстан)».
+    Submit <ButtonPrimary type="submit" disabled={pending}> «Заказать звонок» (idle)/«Отправляем...»
+    (pending), full-width (w-full). При status==='error' → рендерить <FormError /> (план 03, D-05) — форма
+    остаётся. Согласие (D-11) под кнопкой: «Нажимая «Заказать звонок», вы соглашаетесь с обработкой
+    персональных данных в соответствии с <a href="/privacy">Политикой конфиденциальности</a>.» Success
+    (D-03): когда status==='success', рендерить <FormSuccess heading="Перезвоним в ближайшее время"
+    body="Свяжемся в течение рабочего дня." /> (план 03, переиспользовать — НЕ дублировать) ВНУТРИ формы и
+    вызвать onSuccess?.() — модалку НЕ закрывать автоматически (UI-SPEC §CallbackForm success state). Все
+    тексты — UI-SPEC §Copywriting, hardcoded hex.
   </action>
   <verify>
     <automated>npx tsc --noEmit</automated>
@@ -147,11 +161,13 @@ React 19: import { useActionState } from 'react'.
     - CallbackForm.tsx первая строка 'use client'; useActionState(submitLead (источник grep).
     - Содержит hidden formType value="звонок" и honeypot name="website" (источник grep).
     - НЕТ полей comment/equipment/months (callback — только имя+телефон, LEAD-02; источник: отсутствие name="comment").
+    - Импортирует FormSuccess и FormError из @/components/forms (план 03 — переиспользование, не дубликаты; источник grep import).
+    - Success-состояние использует heading «Перезвоним в ближайшее время» и body «Свяжемся в течение рабочего дня.» (D-03).
     - Согласие со ссылкой "/privacy" присутствует (D-11).
     - phone — type=tel без pattern/маски (D-08).
     - npx tsc --noEmit без ошибок.
   </acceptance_criteria>
-  <done>Компактная форма обратного звонка (имя+телефон) на useActionState с formType=звонок, honeypot, согласием и состояниями — по UI-SPEC.</done>
+  <done>Компактная форма обратного звонка (имя+телефон) на useActionState с formType=звонок, honeypot, согласием и состояниями (FormSuccess/FormError из плана 03) — по UI-SPEC.</done>
 </task>
 
 <task type="auto">
@@ -253,11 +269,18 @@ React 19: import { useActionState } from 'react'.
     5. Отправь имя+телефон → «Перезвоним в ближайшее время / Свяжемся в течение рабочего дня», модалка
        остаётся открытой; в консоли dev — [dev-sink:*] записи.
     6. Отправь пустое имя/короткий телефон → inline-ошибки красным.
-    7. Мобильный вид (375px): кнопка 52px, не перекрывает критичный контент; модалка не упирается в края
+    7. РЕАЛЬНАЯ ДОСТАВКА (end-to-end, не dev-sink): настрой ХОТЯ БЫ ОДИН реальный канал из доступных
+       по D-14 — проще всего Email (SMTP) или Google Sheets. Пропиши его креды в `.env.local`
+       (email: EMAIL_SMTP_HOST/USER/PASS/FROM/TO; либо sheets: GOOGLE_SERVICE_ACCOUNT_EMAIL/
+       GOOGLE_PRIVATE_KEY/GOOGLE_SPREADSHEET_ID + расшарь таблицу на сервис-аккаунт), перезапусти
+       `npm run dev`, отправь звонок из модалки. Подтверди, что лид РЕАЛЬНО пришёл (письмо в ящике
+       EMAIL_TO ИЛИ новая строка в Google-таблице) — а не только запись [dev-sink:*] в консоли.
+       Это доказывает, что цепочка доставки работает на живом канале, а не только в моках/dev-sink.
+    8. Мобильный вид (375px): кнопка 52px, не перекрывает критичный контент; модалка не упирается в края
        (отступ), скроллится при необходимости.
-    8. В системных настройках включи «уменьшить движение» (или DevTools rendering → prefers-reduced-motion)
+    9. В системных настройках включи «уменьшить движение» (или DevTools rendering → prefers-reduced-motion)
        → модалка открывается без анимации.
-    9. Кнопка navy (#0F2A47), НЕ оранжевая — оранжевый зарезервирован за primary CTA.
+    10. Кнопка navy (#0F2A47), НЕ оранжевая — оранжевый зарезервирован за primary CTA.
   </how-to-verify>
   <verify>
     <automated>npm run build</automated>
@@ -289,14 +312,16 @@ React 19: import { useActionState } from 'react'.
 - npx tsc --noEmit и npm run build проходят.
 - Плавающая кнопка на каждой странице (монтаж в layout); navy, не orange.
 - Модалка: showModal focus-trap, Escape/overlay close, success без авто-закрытия (D-03).
-- CallbackForm: только имя+телефон, formType=звонок, honeypot, согласие /privacy.
+- CallbackForm: только имя+телефон, formType=звонок, honeypot, согласие /privacy; FormSuccess/FormError из плана 03.
 - prefers-reduced-motion отключает анимацию.
+- Реальная доставка подтверждена на ≥1 живом канале (email или Sheets), не только dev-sink.
 </verification>
 
 <success_criteria>
 LEAD-02 закрыт: кнопка «Заказать звонок» на каждой странице (D-02) открывает модалку с формой
 имя+телефон, отправляющей лид через тот же движок (formType=звонок, D-01); модалка доступна,
-с focus-trap и закрытием по Escape/оверлею; honeypot+согласие на месте. Визуально подтверждено.
+с focus-trap и закрытием по Escape/оверлею; honeypot+согласие на месте. Визуально подтверждено,
+доставка проверена на живом канале.
 </success_criteria>
 
 <output>

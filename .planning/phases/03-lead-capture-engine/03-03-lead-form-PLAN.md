@@ -158,7 +158,7 @@ React 19: import { useActionState } from 'react' (НЕ useFormState из react-d
   <name>Task 2: LeadForm — полная форма на useActionState + submitLead (LEAD-01)</name>
   <files>components/forms/LeadForm.tsx</files>
   <read_first>
-    - .planning/phases/03-lead-capture-engine/03-UI-SPEC.md (§LeadForm — поля, контракты инпутов, honeypot, hidden formType, submit pending, inline-ошибки, согласие; §Copywriting Contract → #request Section)
+    - .planning/phases/03-lead-capture-engine/03-UI-SPEC.md (§LeadForm — поля, контракты инпутов, honeypot, hidden formType, submit pending, inline-ошибки, согласие; §Copywriting Contract → #request Section; §Error States — точные тексты ошибок)
     - .planning/phases/03-lead-capture-engine/03-PATTERNS.md (§LeadForm — 'use client' + useActionState + import submitLead; input inline-hex onFocus/onBlur; honeypot; disabled submit; §Shared Patterns focus ring, path alias)
     - components/catalog/Calculator.tsx (input onFocus/onBlur паттерн, inline-hex константы, disabled-кнопка)
     - components/ui/ButtonPrimary.tsx (переиспользовать как submit, pending=disabled)
@@ -188,6 +188,9 @@ React 19: import { useActionState } from 'react' (НЕ useFormState из react-d
       (50/50, gap 16px), комментарий full-width; mobile single column.
     - Inline-ошибки: при state.status==='validation' под полем <p role="alert"> 14px #DC2626 текст
       state.errors[field]?.[0]; aria-describedby связывает input с id ошибки (UI-SPEC §Accessibility).
+      Точные строки совпадают с §Error States: пустое имя «Укажите имя», имя <2 «Имя должно содержать
+      не менее 2 символов», пустой телефон «Укажите телефон», невалидный телефон «Введите корректный
+      номер телефона (РФ или Казахстан)», длинный комментарий «Комментарий не должен превышать 500 символов».
     - Submit: <ButtonPrimary type="submit" disabled={pending}> «Отправить заявку» (idle) / «Отправляем...»
       (pending); pending-bg #8899AA, aria-busy. Full-width на mobile.
     - При state.status==='error' → <FormError /> (inline над/у кнопки, форма остаётся, D-05).
@@ -267,12 +270,20 @@ React 19: import { useActionState } from 'react' (НЕ useFormState из react-d
        появиться «Заявка принята / Свяжемся в течение рабочего дня». В консоли dev-сервера — записи
        [dev-sink:email/telegram/sheets] (graceful skip без кредов).
     4. Отправь с пустым именем или коротким телефоном → inline-ошибки красным под полями.
-    5. Открой http://localhost:3000/?equipment=sany-500&months=3#request → над формой баннер
+    5. РЕАЛЬНАЯ ДОСТАВКА (end-to-end, не dev-sink): настрой ХОТЯ БЫ ОДИН реальный канал из доступных
+       по D-14 — проще всего Email (SMTP) или Google Sheets. Пропиши его креды в `.env.local`
+       (email: EMAIL_SMTP_HOST/USER/PASS/FROM/TO; либо sheets: GOOGLE_SERVICE_ACCOUNT_EMAIL/
+       GOOGLE_PRIVATE_KEY/GOOGLE_SPREADSHEET_ID + расшарь таблицу на сервис-аккаунт), перезапусти
+       `npm run dev`, отправь заявку с главной. Подтверди, что лид РЕАЛЬНО пришёл (письмо в ящике
+       EMAIL_TO ИЛИ новая строка в Google-таблице с полями заявки в порядке D-16) — а не только запись
+       [dev-sink:*] в консоли. Это доказывает живую доставку через submitLead → оркестратор → адаптер,
+       а не только мок-семантику веера из юнит-тестов плана 02.
+    6. Открой http://localhost:3000/?equipment=sany-500&months=3#request → над формой баннер
        «Ваш расчёт: Гусеничный кран SANY 500+ · 3 мес. · от 3 500 000 ₽/мес» со ссылкой «изменить».
-    6. Открой http://localhost:3000/?equipment=НЕСУЩЕСТВУЕТ&months=3#request → баннера НЕТ (форма без него).
-    7. Проверь мобильный вид (DevTools 375px): одна колонка, кнопка full-width, баннер переносится.
-    8. Tab-навигация: honeypot-поле НЕ получает фокус; фокус-кольцо оранжевое на полях/кнопке.
-    9. Ссылка «Политикой конфиденциальности» под кнопкой ведёт на /privacy.
+    7. Открой http://localhost:3000/?equipment=НЕСУЩЕСТВУЕТ&months=3#request → баннера НЕТ (форма без него).
+    8. Проверь мобильный вид (DevTools 375px): одна колонка, кнопка full-width, баннер переносится.
+    9. Tab-навигация: honeypot-поле НЕ получает фокус; фокус-кольцо оранжевое на полях/кнопке.
+    10. Ссылка «Политикой конфиденциальности» под кнопкой ведёт на /privacy.
   </how-to-verify>
   <verify>
     <automated>npm run build</automated>
@@ -305,12 +316,14 @@ React 19: import { useActionState } from 'react' (НЕ useFormState из react-d
 - Секция #request с LeadForm на главной; honeypot, согласие /privacy, hidden formType=заявка.
 - Баннер валиден только при корректном slug по EQUIPMENT; иначе отсутствует.
 - Состояния success (D-03) и error+телефон (D-05) реализованы; телефон свободного ввода (D-08).
+- Реальная доставка подтверждена на ≥1 живом канале (email или Sheets), не только dev-sink.
 </verification>
 
 <success_criteria>
 LEAD-01 закрыт: посетитель оставляет заявку (имя+телефон обязательны, комментарий опц.) на главной;
 контекст калькулятора показан баннером (D-06) и уходит в лид (D-07); успех/сбой/валидация — по UI-SPEC;
-honeypot+согласие на месте (D-09/D-11). Визуально подтверждено на десктопе и 375px.
+honeypot+согласие на месте (D-09/D-11). Визуально подтверждено на десктопе и 375px, доставка проверена
+на живом канале.
 </success_criteria>
 
 <output>

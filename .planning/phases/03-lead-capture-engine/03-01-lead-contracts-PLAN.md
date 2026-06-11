@@ -10,6 +10,7 @@ files_modified:
   - lib/leads/types.ts
   - lib/leads/schema.ts
   - lib/leads/format.ts
+  - __tests__/leads/normalize-phone.smoke.test.ts
   - .env.local.example
   - .gitignore
 autonomous: false
@@ -22,6 +23,7 @@ must_haves:
     - "Телефон вне диапазона 10–11 цифр отклоняется валидацией (D-08, LEAD-04)"
     - "Схема заявки требует имя+телефон, комментарий опционален (LEAD-01)"
     - "Схема звонка требует только имя+телефон (LEAD-02)"
+    - "Нормализация телефона покрыта smoke-тестом в Wave 1 (4 формата → +7XXXXXXXXXX, D-08)"
     - "Секреты каналов перечислены только в .env.local.example, .env.local в .gitignore (D-13)"
     - "Тест-раннер vitest установлен и npm test запускается (D-15)"
   artifacts:
@@ -34,6 +36,9 @@ must_haves:
     - path: "lib/leads/format.ts"
       provides: "formatLeadMessage/formatLeadText/formatLeadHtml — единое экранированное представление лида (D-07)"
       contains: "export function formatLeadMessage"
+    - path: "__tests__/leads/normalize-phone.smoke.test.ts"
+      provides: "Wave-1 smoke-тест normalizePhone — 4 формата телефона (D-08, WARNING 1)"
+      contains: "normalizePhone"
     - path: ".env.local.example"
       provides: "Плейсхолдеры env для 3 каналов + зарезервированный MAX-блок (D-13, D-18)"
       contains: "TELEGRAM_BOT_TOKEN"
@@ -55,9 +60,10 @@ must_haves:
 
 Purpose: Дать исполнителям следующих волн готовые контракты (типы, схема, форматтер, FormState),
 чтобы они не реконструировали их из кодовой базы. Interface-first: сначала контракты, потом реализация.
+Нетривиальная логика normalizePhone (D-08) покрыта smoke-тестом уже в Wave 1, чтобы регрессии ловились рано.
 Output: Установленные зависимости (zod, googleapis, nodemailer, vitest), `lib/leads/types.ts`,
-`lib/leads/schema.ts`, `lib/leads/format.ts`, `.env.local.example`, обновлённый `.gitignore`,
-`vitest.config.ts`.
+`lib/leads/schema.ts`, `lib/leads/format.ts`, `__tests__/leads/normalize-phone.smoke.test.ts`,
+`.env.local.example`, обновлённый `.gitignore`, `vitest.config.ts`.
 </objective>
 
 <execution_context>
@@ -127,7 +133,7 @@ LeadPayload (lib/leads/types.ts):
     Менеджер пакетов — npm (package-lock в проекте). MAX-пакет не ставится.
   </action>
   <verify>
-    <automated>MISSING — checkpoint gate; verified by Task 2 (npm test) and Task 4 (schema imports zod)</automated>
+    <automated>N/A — блокирующий human-gate легитимности пакетов (намеренно без авто-проверки до аппрува). Downstream автоматические проверки этой фазы: npm test (Task 2 + Task 6), npx tsc --noEmit (Task 3 + Task 4).</automated>
   </verify>
   <acceptance_criteria>
     - Пользователь явно ответил «approved» (или указал замену) перед любым npm install.
@@ -150,9 +156,9 @@ LeadPayload (lib/leads/types.ts):
     test.environment = 'node' (логика веера серверная, DOM не нужен), включить резолв alias `@`
     в корень проекта (соответствует tsconfig paths "@/*": ["./*"]) через test.alias или resolve.alias.
     Добавить в package.json scripts: "test": "vitest run" и "test:watch": "vitest".
-    Тестовые файлы кладутся в __tests__/leads/ (юнит-тесты пишутся в Wave 2, план 02). Этот план
-    только готовит раннер, чтобы npm test существовал и проходил даже без тестов (vitest run с 0
-    тестов завершается 0, либо добавить пустой smoke-тест если раннер требует хотя бы один файл).
+    Тестовые файлы кладутся в __tests__/leads/ (smoke-тест normalizePhone — Task 6; юнит-тесты веера —
+    Wave 2, план 02). Этот план готовит раннер и настраивает alias; npm test должен существовать. При 0
+    тестов на момент этой задачи vitest run завершается 0; реальный первый тест добавит Task 6.
   </action>
   <verify>
     <automated>npm test</automated>
@@ -230,7 +236,8 @@ LeadPayload (lib/leads/types.ts):
     менее 2 символов') и проверка пустоты 'Укажите имя'; phone: phoneSchema; comment: max(500,'Комментарий
     не должен превышать 500 символов').optional(); equipment optional; months: z.coerce.number().int()
     .min(1).max(60).optional(); estimatedCost optional; sourcePage: default('/')) и leadSchemaCallback
-    (formType: z.literal('звонок'); name; phone; sourcePage). Точные тексты ошибок — из UI-SPEC §Error States.
+    (formType: z.literal('звонок'); name; phone; sourcePage). Точные тексты ошибок — из UI-SPEC §Error States
+    (перечислены в <acceptance_criteria> ниже как литералы).
     Honeypot НЕ в схеме — он проверяется в Server Action ДО parse (Wave 2).
     Создать lib/leads/format.ts: единый форматтер, потребляемый всеми адаптерами (DRY). Экспортировать
     escapeHtml(s) (заменяет & < > " на сущности — защита от инъекций в Telegram HTML и email html);
@@ -245,12 +252,17 @@ LeadPayload (lib/leads/types.ts):
   <acceptance_criteria>
     - lib/leads/schema.ts экспортирует leadSchemaFull, leadSchemaCallback, normalizePhone (источник grep).
     - lib/leads/format.ts экспортирует formatLeadMessage, formatLeadText, formatLeadHtml, escapeHtml.
-    - Тексты ошибок валидации точно совпадают с UI-SPEC §Error States (например "Введите корректный номер телефона (РФ или Казахстан)").
+    - Тексты ошибок валидации совпадают ДОСЛОВНО со следующими литералами (UI-SPEC §Error States):
+        • пустое имя → "Укажите имя"
+        • имя короче 2 символов → "Имя должно содержать не менее 2 символов"
+        • пустой телефон → "Укажите телефон"
+        • невалидный телефон → "Введите корректный номер телефона (РФ или Казахстан)"
+        • слишком длинный комментарий → "Комментарий не должен превышать 500 символов"
     - formatLeadMessage пропускает name/comment через escapeHtml (источник: escapeHtml вызывается в formatLeadMessage и formatLeadHtml).
     - npx tsc --noEmit завершается без ошибок.
-    (Поведенческая проверка — юнит-тестами в плане 02, Wave 2.)
+    (Поведенческая проверка normalizePhone — smoke-тестом в Task 6; полное покрытие схем — план 02, Wave 2.)
   </acceptance_criteria>
-  <done>Схемы и форматтер экспортированы, типобезопасны; тексты ошибок по контракту; PII экранируется перед композицией сообщений.</done>
+  <done>Схемы и форматтер экспортированы, типобезопасны; тексты ошибок дословно по контракту; PII экранируется перед композицией сообщений.</done>
 </task>
 
 <task type="auto">
@@ -286,6 +298,39 @@ LeadPayload (lib/leads/types.ts):
   <done>Шаблон env с 3 активными каналами и зарезервированным MAX-швом создан; секреты не коммитятся.</done>
 </task>
 
+<task type="auto" tdd="true">
+  <name>Task 6: Wave-1 smoke-тест нормализации телефона (D-08, WARNING 1)</name>
+  <files>__tests__/leads/normalize-phone.smoke.test.ts</files>
+  <read_first>
+    - lib/leads/schema.ts (Task 4 — экспорт normalizePhone; контракт нормализации D-08)
+    - .planning/phases/03-lead-capture-engine/03-CONTEXT.md (D-08 — 8→+7, +7, 10-значный, 11-значный; РФ+КЗ)
+    - vitest.config.ts (Task 2 — раннер настроен, alias @ резолвится)
+  </read_first>
+  <behavior>
+    - normalizePhone('8 (913) 123-45-67') → '+79131234567' (ведущая 8, 11 цифр)
+    - normalizePhone('+7 913 123 45 67') → '+79131234567' (уже +7, 11 цифр)
+    - normalizePhone('79131234567') → '+79131234567' (ведущая 7, 11 цифр)
+    - normalizePhone('9131234567') → '+79131234567' (10 цифр без кода)
+  </behavior>
+  <action>
+    Создать __tests__/leads/normalize-phone.smoke.test.ts. Импорт { normalizePhone } из
+    '@/lib/leads/schema' (alias настроен в Task 2). Один describe-блок с 4 it-кейсами строго по <behavior>
+    выше — четыре формата входа D-08 (ведущая 8 11-значный, +7 11-значный, ведущая 7 11-значный, 10-значный
+    без кода), каждый ожидает '+79131234567'. Это лёгкий Wave-1 smoke-тест: нетривиальная логика D-08 ловится
+    рано, до того как Wave 2 добавит полное покрытие схем (план 02 Task 3). Не дублировать кейсы плана 02 —
+    здесь только базовые 4 формата normalizePhone.
+  </action>
+  <verify>
+    <automated>npm test</automated>
+  </verify>
+  <acceptance_criteria>
+    - __tests__/leads/normalize-phone.smoke.test.ts импортирует normalizePhone из '@/lib/leads/schema'.
+    - Содержит ровно 4 expect на normalizePhone, покрывающих 4 формата D-08 (источник: подсчёт expect/it-блоков).
+    - npm test завершается 0 со всеми проходящими тестами.
+  </acceptance_criteria>
+  <done>Нормализация телефона (D-08) покрыта Wave-1 smoke-тестом из 4 кейсов; npm test зелёный — нетривиальная логика ловится рано.</done>
+</task>
+
 </tasks>
 
 <threat_model>
@@ -302,21 +347,22 @@ LeadPayload (lib/leads/types.ts):
 |-----------|----------|-----------|-------------|-----------------|
 | T-03-01 | Information Disclosure | .env.local с реальными секретами | mitigate | Только .env.local.example с пустыми плейсхолдерами в репо; .env.local в .gitignore (Task 5) |
 | T-03-02 | Tampering | Инъекция HTML/markdown через name/comment в исходящие сообщения | mitigate | escapeHtml в formatLeadMessage/formatLeadHtml — спецсимволы экранируются до композиции (Task 4) |
-| T-03-03 | Tampering | Невалидный/злонамеренный телефонный ввод | mitigate | normalizePhone + Zod refine /^\+7\d{10}$/ — отклонение вне диапазона 10–11 цифр (Task 4, D-08) |
+| T-03-03 | Tampering | Невалидный/злонамеренный телефонный ввод | mitigate | normalizePhone + Zod refine /^\+7\d{10}$/ — отклонение вне диапазона 10–11 цифр (Task 4, D-08); smoke-тест нормализации (Task 6) |
 | T-03-SC | Tampering | npm install zod/googleapis/nodemailer/vitest | mitigate | Блокирующий human-verify чекпойнт (Task 1) — все пакеты [ASSUMED], верификация на npmjs.com |
 </threat_model>
 
 <verification>
-- npm test завершается 0 (раннер работает).
+- npm test завершается 0 (раннер работает; smoke-тест normalizePhone проходит — Task 6).
 - npx tsc --noEmit без ошибок (типы и схема компилируются).
 - .env.local.example содержит 3 активных канала; .env.local в .gitignore.
-- normalizePhone и обе схемы экспортированы; тексты ошибок совпадают с UI-SPEC.
+- normalizePhone и обе схемы экспортированы; тексты ошибок дословно совпадают с UI-SPEC §Error States.
 </verification>
 
 <success_criteria>
 Контракты движка лида готовы для Wave 2: типы (LeadPayload, FormState), Zod-схемы с нормализацией
-телефона (D-08, LEAD-04), экранированный форматтер (D-07, защита от инъекций), env-шаблон 3 каналов
-(D-13, D-18), тест-раннер (D-15). Зависимости установлены после блокирующего чекпойнта легитимности.
+телефона (D-08, LEAD-04) + smoke-покрытие нормализации, экранированный форматтер (D-07, защита от
+инъекций), env-шаблон 3 каналов (D-13, D-18), тест-раннер (D-15). Зависимости установлены после
+блокирующего чекпойнта легитимности.
 </success_criteria>
 
 <output>
