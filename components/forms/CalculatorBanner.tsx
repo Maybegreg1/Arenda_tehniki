@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Calculator } from 'lucide-react';
 import { EQUIPMENT, formatPrice } from '@/data/equipment';
 
@@ -91,7 +92,7 @@ export function CalculatorBanner() {
               Ваш расчёт: {item.name} · {months} мес. · {priceDisplay}
             </span>
           </div>
-          <a
+          <Link
             href="/catalog#calculator"
             aria-label="Изменить параметры расчёта в калькуляторе"
             style={{
@@ -101,14 +102,14 @@ export function CalculatorBanner() {
               textDecoration: 'underline',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = '#1C2B3A';
+              (e.currentTarget as HTMLElement).style.color = '#1C2B3A';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = '#5A6B7B';
+              (e.currentTarget as HTMLElement).style.color = '#5A6B7B';
             }}
           >
             изменить
-          </a>
+          </Link>
         </div>
       </div>
     </>
