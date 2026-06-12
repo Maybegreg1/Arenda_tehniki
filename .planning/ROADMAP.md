@@ -117,7 +117,7 @@ Plans:
 
 **Wave 1**
 
-- [ ] 04-01-PLAN.md — Контактные константы: CONTACT_EMAIL-плейсхолдер + обобщение телефонных констант (единый источник, D-25/D-27) (wave 1)
+- [x] 04-01-PLAN.md — Контактные константы: CONTACT_EMAIL-плейсхолдер + обобщение телефонных констант (единый источник, D-25/D-27) (wave 1)
 
 **Wave 2** *(blocked on Wave 1)*
 
@@ -165,6 +165,6 @@ Plans:
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
 | 3. Lead Capture Engine | 5/5 | Complete    | 2026-06-11 |
-| 4. Trust & Content | 0/4 | Not started | - |
+| 4. Trust & Content | 1/4 | In Progress|  |
 | 5. Design Polish | 0/TBD | Not started | - |
 | 6. SEO & Deployment | 0/TBD | Not started | - |
