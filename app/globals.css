@@ -206,6 +206,28 @@ dialog.callback-modal[open] {
   animation: modalFadeIn 150ms ease-out both;
 }
 
+/* ============================================================
+   Phase 5 (PoC) — industrial dark "steel + hi-vis" homepage
+   ============================================================ */
+
+/* Оградительная (сигнальная) лента — жёлто-чёрные диагональные полосы.
+   Используется как разделитель секций на тёмной главной. */
+.hivis-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f5a623 0px,
+    #f5a623 12px,
+    #14140c 12px,
+    #14140c 24px
+  );
+}
+
+/* Тонкая зернистость поверх тёмных поверхностей (индустриальная фактура). */
+.grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
 /* Мгновенное открытие при prefers-reduced-motion (a11y) */
 @media (prefers-reduced-motion: reduce) {
   dialog.callback-modal[open] {
