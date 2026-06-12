@@ -9,7 +9,7 @@
 - [x] **Phase 1: Foundation** - Next.js проект, дизайн-система navy + orange, адаптивный layout-shell
 - [x] **Phase 2: Catalog & Calculator** - Статический каталог техники и онлайн-калькулятор стоимости (completed 2026-06-11)
 - [x] **Phase 3: Lead Capture Engine** - Все формы заявок, Server Actions, интеграции (email / Telegram / Sheets; MAX отложен — CONTEXT D-18) (completed 2026-06-11)
-- [ ] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты
+- [x] **Phase 4: Trust & Content** - Блок доверия, условия аренды, география, контакты (completed 2026-06-12)
 - [ ] **Phase 5: Design Polish** - Сквозной визуальный апгрейд: поднять планку выше функционального baseline (hero-визуал, фото, иерархия, микровзаимодействия) перед боевым доменом
 - [ ] **Phase 6: SEO & Deployment** - Meta-теги, Docker + Caddy на VPS, домен и HTTPS
 
@@ -126,7 +126,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 — общий app/page.tsx)*
 
-- [ ] 04-04-PLAN.md — Секция География+Контакты (#contacts, INFO-02/03) + заполнение колонки «Доверие 45%» в #request (D-21/D-24) (wave 3)
+- [x] 04-04-PLAN.md — Секция География+Контакты (#contacts, INFO-02/03) + заполнение колонки «Доверие 45%» в #request (D-21/D-24) (wave 3)
 
 **UI hint**: yes
 
@@ -165,6 +165,6 @@ Plans:
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
 | 3. Lead Capture Engine | 5/5 | Complete    | 2026-06-11 |
-| 4. Trust & Content | 3/4 | In Progress|  |
+| 4. Trust & Content | 4/4 | Complete   | 2026-06-12 |
 | 5. Design Polish | 0/TBD | Not started | - |
 | 6. SEO & Deployment | 0/TBD | Not started | - |
