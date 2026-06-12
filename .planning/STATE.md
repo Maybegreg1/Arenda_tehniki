@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 03-04-callback-modal-PLAN.md — all 5 Phase 3 plans done (checkpoint approved)
-last_updated: "2026-06-11T21:48:25.144Z"
-last_activity: 2026-06-11
+stopped_at: Phase 4 context gathered (04-CONTEXT.md) — ready to plan
+last_updated: "2026-06-12T00:00:00.000Z"
+last_activity: 2026-06-12
 progress:
   total_phases: 6
   completed_phases: 3
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-06-09)
 
 Phase: 4
 Plan: Not started
-Status: Ready to execute
+Status: Context gathered — ready to plan (04-CONTEXT.md)
 Last activity: 2026-06-12
 
 Progress: [█████░░░░░] 50% (3 of 6 phases, 12/12 plans done)
@@ -82,6 +82,9 @@ Recent decisions affecting current work:
 - [Phase ?]: FormState defined in lib/leads/types.ts, not in Server Action — Single source of truth; Server Action re-exports in Wave 2
 - [03-03]: Homepage section order for Phase 3 stays as-is (LEAD-01 correct): inserting assortment/trust content ABOVE #request form deferred to Phase 4 (Trust & Content owns homepage IA)
 - [03-04]: Дизайн-полиш выделен в отдельную фазу — новая Phase 5: Design Polish (DESIGN-01), перед деплоем; SEO & Deployment renumbered Phase 5 → Phase 6. Текущий вид Phase 3 — функциональный baseline по UI-SPEC, не финальный визуал
+- [04 CONTEXT]: Весь контент Фазы 4 — секциями на главной, без новых роутов; /about убран из nav, /contacts → /#contacts (D-19/D-20)
+- [04 CONTEXT]: Преимущества TRUST-01 = 4 факта (30+ лет, техника в собственности, замена при поломке, без залога); «оператор» НЕ выносим (роадмап устарел); кейсы/логотипы вне scope (D-22)
+- [04 CONTEXT]: tel: переиспользует FALLBACK_PHONE из lib/leads/constants.ts (единый источник); email — плейсхолдер; tel: на всех страницах через Footer (D-25/D-26/D-27)
 
 ### Pending Todos
 
@@ -103,5 +106,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-06-12T00:00:00.000Z
-Stopped at: Completed 03-04-callback-modal-PLAN.md — all 5 Phase 3 plans done (checkpoint approved)
-Resume: Phase 3 gates — final build (dev stopped first), code review (gsd-code-review 03), gsd-verifier → VERIFICATION.md, then phase complete 03
+Stopped at: Phase 4 context gathered (04-CONTEXT.md). Также вне GSD: заменены 6 фото техники (реальные модели), сделан research преимуществ, обновлён vault.
+Resume: gsd-plan-phase 4 (план Фазы 4 по 04-CONTEXT.md). Открыто: валидация копирайта преимуществ заказчиком (перед Phase 5); реальные email/адреса/подтверждение телефона.
