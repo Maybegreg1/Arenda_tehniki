@@ -3,26 +3,19 @@ import { ButtonSecondary } from '@/components/ui/ButtonSecondary';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { Advantages } from '@/components/sections/Advantages';
 import { RentalConditions } from '@/components/sections/RentalConditions';
-import { CheckCircle2 } from 'lucide-react';
+import { RequestReassurance } from '@/components/sections/RequestReassurance';
+import { GeographyContacts } from '@/components/sections/GeographyContacts';
 
 /**
  * Главная страница (Home).
  *
  * Порядок секций по D-21 (Phase 4):
- *   Hero → Преимущества (TRUST-01) → Условия аренды (INFO-01) → #request (форма)
+ *   Hero → Преимущества (TRUST-01) → Условия аренды (INFO-01) → #request (форма + реассюранс) → #contacts
  *
  * Hero: Phase 1 shell с CTAs (сохранён без изменений).
- * Секция #request: форма заявки + правая колонка доверия (Phase 4, D-21).
+ * Секция #request: форма заявки + правая колонка RequestReassurance (Phase 4, D-21).
+ * Секция #contacts: GeographyContacts — география + контакты ниже формы (INFO-02/03, D-21).
  */
-
-/** Компактный список реассюранса для правой колонки формы (D-21) */
-const REASSURANCE = [
-  'Более 30 лет в строительстве',
-  'Вся техника в собственности',
-  'Замена при поломке — объект не останавливается',
-  'Без залога, чёткие условия предоплаты',
-  'Перезвоним в течение рабочего дня',
-] as const;
 
 export default function Home() {
   return (
@@ -106,51 +99,15 @@ export default function Home() {
             </div>
 
             {/* Правая колонка: компактный реассюранс (45%) — D-21 */}
-            <div
-              className="hidden lg:flex lg:w-[45%] flex-col"
-              style={{ gap: '16px', paddingTop: '8px' }}
-            >
-              <p
-                style={{
-                  fontSize: '14px',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  color: 'rgba(255, 255, 255, 0.5)',
-                  marginBottom: '8px',
-                }}
-              >
-                Почему выбирают нас
-              </p>
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {REASSURANCE.map((item) => (
-                  <li
-                    key={item}
-                    style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}
-                  >
-                    <CheckCircle2
-                      size={18}
-                      strokeWidth={2}
-                      color="#F26522"
-                      style={{ flexShrink: 0, marginTop: '2px' }}
-                      aria-hidden="true"
-                    />
-                    <span
-                      style={{
-                        fontSize: '15px',
-                        lineHeight: '1.5',
-                        color: 'rgba(255, 255, 255, 0.85)',
-                      }}
-                    >
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            <div className="hidden lg:block lg:w-[45%]">
+              <RequestReassurance />
             </div>
           </div>
         </div>
       </section>
+
+      {/* ── #contacts: Географий и контакты (INFO-02, INFO-03) — D-21: НИЖЕ формы ── */}
+      <GeographyContacts />
     </>
   );
 }

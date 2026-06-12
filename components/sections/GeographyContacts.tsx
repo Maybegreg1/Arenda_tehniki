@@ -27,11 +27,7 @@ const REGIONS = [
 ] as const;
 
 // TODO(D-24): уточнить точные почтовые адреса баз у заказчика — сейчас уровень города.
-const BASES = [
-  { city: 'Омск', address: 'уточняется' },
-  { city: 'Бестях', address: 'уточняется' },
-  { city: 'Семипалатинск', address: 'уточняется' },
-] as const;
+const BASES = ['Омск', 'Бестях', 'Семипалатинск'] as const;
 
 export function GeographyContacts() {
   return (
@@ -138,7 +134,7 @@ export function GeographyContacts() {
                 gap: '12px',
               }}
             >
-              {BASES.map(({ city, address }) => (
+              {BASES.map((city) => (
                 <li
                   key={city}
                   style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}
