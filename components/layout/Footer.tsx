@@ -7,21 +7,26 @@
  * mobile, plus a darker copyright bottom bar.
  *
  * Color reservation (UI-SPEC §Color): orange #F26522 is reserved for the CTA button
- * only — every other element uses navy / muted / white. Colors are applied via
- * hardcoded hex (Tailwind arbitrary values + inline style), never the CSS-variable
- * arbitrary class syntax, per the Tailwind v4 caveat (UI-SPEC + RESEARCH Pitfall 2).
+ * only — every other element uses navy / muted / white. Contact links (tel:/mailto:)
+ * are muted (#8899AA), NOT orange. Colors are applied via hardcoded hex (Tailwind
+ * arbitrary values + inline style), never the CSS-variable arbitrary class syntax,
+ * per the Tailwind v4 caveat (UI-SPEC + RESEARCH Pitfall 2).
  *
  * app/layout.tsx imports this as `{ Footer }` — that wiring is final (plan 01-01).
  */
 import Link from 'next/link';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
+import {
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_E164,
+  CONTACT_EMAIL,
+} from '@/lib/leads/constants';
 
-// Footer nav repeats the header navigation (UI-SPEC §Copywriting Contract).
+// Footer nav — clean (D-20): no /about (deferred), Контакты → /#contacts anchor.
 const FOOTER_NAV_LINKS = [
   { href: '/', label: 'Главная' },
   { href: '/catalog', label: 'Каталог техники' },
-  { href: '/about', label: 'О компании' },
-  { href: '/contacts', label: 'Контакты' },
+  { href: '/#contacts', label: 'Контакты' },
 ] as const;
 
 export function Footer() {
@@ -55,15 +60,28 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Column 3 — contacts + CTA. Phone/email are Phase 1 placeholders;
-              real values land in Phase 4 (threat register T-03-02: accept). */}
+          {/* Column 3 — contacts + CTA (INFO-03, D-26/D-27).
+              tel: + mailto: use compile-time constants (lib/leads/constants.ts).
+              Color: muted #8899AA (NOT orange — orange reserved for CTA only). */}
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1 text-[14px]" style={{ color: '#8899AA' }}>
-              <span>Телефон: [телефон]</span>
-              <span>Email: [email]</span>
+            <div className="flex flex-col gap-1 text-[14px]">
+              <a
+                href={`tel:${CONTACT_PHONE_E164}`}
+                className="transition-colors duration-100 hover:text-white"
+                style={{ color: '#8899AA' }}
+              >
+                {CONTACT_PHONE_DISPLAY}
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="transition-colors duration-100 hover:text-white"
+                style={{ color: '#8899AA' }}
+              >
+                {CONTACT_EMAIL}
+              </a>
             </div>
             <div>
-              <ButtonPrimary>Оставить заявку</ButtonPrimary>
+              <ButtonPrimary href="/#request">Оставить заявку</ButtonPrimary>
             </div>
           </div>
         </div>
