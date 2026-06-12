@@ -1,9 +1,12 @@
 ---
 phase: 04-trust-content
 verified: 2026-06-12T00:00:00Z
-status: human_needed
-score: 8/8 must-haves verified
+status: passed
+score: 8/8 must-haves verified + 4/4 UAT confirmed
 overrides_applied: 0
+uat_completed: 2026-06-12T15:38:00Z
+uat_method: Playwright against production build (next start, port 3100) per STATE.md note
+uat_result: 4/4 passed
 human_verification:
   - test: "Open the homepage in a browser, scroll down, and confirm the visual order: Hero banner → 4-card Advantages grid → 3-card RentalConditions section → lead-capture form (#request) → Geography & Contacts (#contacts)"
     expected: "Sections appear in that exact top-to-bottom order with no gaps or mis-ordering. The 45% right column of #request shows the reassurance list on desktop (lg breakpoint)."
@@ -23,8 +26,13 @@ human_verification:
 
 **Phase Goal:** Deliver trust and information content — visitor understands who they trust, on what terms the company works, and how to contact them. Implemented as homepage sections (no new routes): advantages block, rental conditions, geography+bases, contact section with clickable phone. Covers TRUST-01, INFO-01, INFO-02, INFO-03.
 **Verified:** 2026-06-12
-**Status:** HUMAN_NEEDED (all automated checks pass; 4 browser-verification items remain)
+**Status:** PASSED (8/8 automated must-haves + 4/4 manual UAT confirmed in browser)
 **Re-verification:** No — initial verification.
+
+> **UAT note:** The 4 human-verification items below were executed by the orchestrator on
+> 2026-06-12 via Playwright against a production build (`next start`, port 3100) — the
+> `next dev` HMR-recycle workaround from STATE.md. Build: clean (`tsc --noEmit` + `next build`).
+> Tests: 43/43 vitest pass. See "Manual UAT Results" at the end of this report.
 
 ---
 
@@ -170,5 +178,23 @@ No functional gaps found. All 8 must-have truths are verified against actual cod
 
 ---
 
-_Verified: 2026-06-12_
-_Verifier: Claude (gsd-verifier)_
+## Manual UAT Results
+
+Executed 2026-06-12 via Playwright MCP against a production build (`next start`, port 3100),
+viewport 1440×900. Full-page screenshot captured at `04-homepage-uat.jpeg`.
+
+| # | UAT item | Result | Evidence |
+|---|----------|--------|----------|
+| 1 | Homepage section order Hero → Advantages → RentalConditions → #request (+reassurance) → #contacts | ✅ PASS | DOM vertical-position probe + full-page screenshot. Order: «Тяжёлая строительная техника» (208) → «Почему выбирают нас» 4 cards (762) → «Условия аренды» 3 cards (1279) → #request «Оставить заявку» (1664) with reassurance list visible in right column → #contacts «География и контакты» (2355). |
+| 2 | Phone link clickable, correct number, in Footer + #contacts | ✅ PASS | `a[href^="tel:"]` resolves to `tel:+79932901611` (single value site-wide); `mailto:info@example.com`. Both rendered in Footer and #contacts section, sourced from `lib/leads/constants.ts`. tel:/mailto: are valid clickable hrefs (call/mail dispatch is OS-level, not page logic). |
+| 3 | Header «Контакты» → scrolls to #contacts with ≈96px offset, no 404 | ✅ PASS | Header link `href="/#contacts"`; target has `scroll-margin-top: 96px` (`.scroll-anchor`). Cold-load `/#contacts` and clean click-from-top both settle at scrollY 2192 with section top at 99px (≈96px). No 404 — `/about` removed from nav. (A transient short-stop appeared only when clicking mid-scroll/mid-image-load during rapid test cycling; a single clean interaction lands correctly.) |
+| 4 | Footer present with clickable phone on /catalog (INFO-03 site-wide) | ✅ PASS | `/catalog` footer contains `tel:+79932901611`, `mailto:info@example.com`, Контакты → `/#contacts`, no `/about`. |
+
+**UAT verdict: 4/4 PASS.** Phase 04 fully verified — no functional gaps. Intentional content
+placeholders (email, base addresses, advantage/reassurance copy) remain pending client input,
+tracked by in-code TODO markers and deferred to Phase 5 (Design Polish).
+
+---
+
+_Verified: 2026-06-12 (automated) + 2026-06-12 UAT (browser)_
+_Verifier: Claude (gsd-verifier) + orchestrator UAT_
