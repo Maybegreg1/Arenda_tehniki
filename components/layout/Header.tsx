@@ -14,19 +14,18 @@ import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
  *
  * Catalog has only three groups, so they live directly in the nav — no dropdown,
  * no extra click. Desktop (lg+): logo + nav (Главная · Краны · Буровые установки ·
- * Спецтехника · О компании · Контакты) + orange CTA. Below lg: hamburger → navy panel.
+ * Спецтехника · Контакты) + orange CTA. Below lg: hamburger → navy panel.
  *
  * Color reservation (UI-SPEC §Color): #F26522 only on the CTA and active-nav underline.
  */
 
-const NAV_LINKS: ReadonlyArray<{ href: string; label: string; prefetch?: false }> = [
+const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: '/', label: 'Главная' },
   { href: '/catalog#crane', label: 'Краны' },
   { href: '/catalog#drilling', label: 'Буровые установки' },
   { href: '/catalog#special', label: 'Спецтехника' },
-  // prefetch={false} — routes don't exist until Phase 4; suppress 404 prefetch errors
-  { href: '/about', label: 'О компании', prefetch: false },
-  { href: '/contacts', label: 'Контакты', prefetch: false },
+  // /#contacts — homepage anchor (D-20); no prefetch workaround needed (real target)
+  { href: '/#contacts', label: 'Контакты' },
 ];
 
 // Tailwind v4 caveat: CSS vars don't resolve in client components — use hardcoded hex.
@@ -90,8 +89,8 @@ export function Header() {
 
         {/* Desktop nav (lg+) */}
         <nav className="hidden lg:flex items-center gap-x-6 xl:gap-x-7" aria-label="Основная навигация">
-          {NAV_LINKS.map(({ href, label, prefetch }) => (
-            <DesktopLink key={href} href={href} label={label} active={pathname === href} prefetch={prefetch} />
+          {NAV_LINKS.map(({ href, label }) => (
+            <DesktopLink key={href} href={href} label={label} active={pathname === href} />
           ))}
         </nav>
 
@@ -122,11 +121,10 @@ export function Header() {
           style={{ background: '#0A1F38', borderTop: '1px solid #24486B' }}
         >
           <nav className="flex flex-col px-4 py-4 gap-1" aria-label="Мобильная навигация">
-            {NAV_LINKS.map(({ href, label, prefetch }) => (
+            {NAV_LINKS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                prefetch={prefetch}
                 className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F26522]"
                 style={{ color: pathname === href ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
               >
@@ -149,11 +147,10 @@ export function Header() {
 // Sub-components
 // ---------------------------------------------------------------------------
 
-function DesktopLink({ href, label, active, prefetch }: { href: string; label: string; active: boolean; prefetch?: false }) {
+function DesktopLink({ href, label, active }: { href: string; label: string; active: boolean }) {
   return (
     <Link
       href={href}
-      prefetch={prefetch}
       className="whitespace-nowrap text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
       style={
         active
