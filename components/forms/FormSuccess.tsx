@@ -1,4 +1,5 @@
 import { CircleCheck } from 'lucide-react';
+import { STEEL } from '@/lib/ui/steel';
 
 type FormSuccessProps = {
   /** Заголовок успеха — дефолт для полной формы (D-03) */
@@ -26,16 +27,16 @@ export function FormSuccess({
     <div
       aria-live="polite"
       style={{
-        backgroundColor: '#F0FDF4',
-        border: '1px solid #BBF7D0',
-        borderRadius: '6px',
+        backgroundColor: STEEL.OK_BG,
+        border: `1px solid ${STEEL.OK_BORDER}`,
+        borderRadius: '2px',
         padding: '32px',
         width: '100%',
       }}
     >
       <CircleCheck
         size={32}
-        color="#166534"
+        color={STEEL.OK_FG}
         aria-hidden="true"
         style={{ display: 'block', marginBottom: '16px' }}
       />
@@ -44,7 +45,7 @@ export function FormSuccess({
           fontSize: '24px',
           fontWeight: 700,
           lineHeight: '1.25',
-          color: '#166534',
+          color: STEEL.OK_FG,
           marginBottom: '8px',
         }}
       >
@@ -55,7 +56,7 @@ export function FormSuccess({
           fontSize: '16px',
           fontWeight: 400,
           lineHeight: '1.6',
-          color: '#1C2B3A',
+          color: STEEL.FG,
         }}
       >
         {body}
@@ -68,7 +69,7 @@ export function FormSuccess({
             marginTop: '16px',
             fontSize: '14px',
             fontWeight: 400,
-            color: '#5A6B7B',
+            color: STEEL.MUTED,
             textDecoration: 'underline',
             background: 'none',
             border: 'none',

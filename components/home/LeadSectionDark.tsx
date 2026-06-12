@@ -84,8 +84,8 @@ export function LeadSectionDark() {
               </a>
             </div>
 
-            {/* Правая колонка — белая карточка с нашей рабочей формой */}
-            <div className="p-6 sm:p-8 lg:p-10" style={{ background: '#FFFFFF' }}>
+            {/* Правая колонка — тёмная карточка с нашей рабочей формой */}
+            <div className="p-6 sm:p-8 lg:p-10" style={{ background: STEEL.CARD }}>
               <LeadForm />
             </div>
           </div>

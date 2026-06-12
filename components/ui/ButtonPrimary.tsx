@@ -2,8 +2,10 @@
 
 import type { ReactNode } from 'react';
 
-const BG_DEFAULT = '#F26522';
-const BG_HOVER = '#D4541A';
+import { STEEL } from '@/lib/ui/steel';
+
+const BG_DEFAULT = STEEL.AMBER;
+const BG_HOVER = STEEL.AMBER_HOVER;
 
 type ButtonPrimaryProps = {
   children: ReactNode;
@@ -17,10 +19,10 @@ type ButtonPrimaryProps = {
 };
 
 const SHARED_CLASSES =
-  'h-12 md:h-[52px] min-w-[160px] px-8 rounded-[6px] text-[16px] font-bold text-white cursor-pointer transition-colors duration-150';
+  'font-display uppercase tracking-wide h-12 md:h-[52px] min-w-[160px] px-8 text-[15px] font-semibold cursor-pointer transition-colors duration-150';
 
 const FOCUS_RING = {
-  outline: '2px solid #F26522',
+  outline: `2px solid ${STEEL.AMBER}`,
   outlineOffset: '2px',
 } as const;
 
@@ -42,7 +44,7 @@ export function ButtonPrimary({
 }: ButtonPrimaryProps) {
   const sharedProps = {
     className: `${SHARED_CLASSES} inline-flex items-center justify-center ${className}`,
-    style: { backgroundColor: BG_DEFAULT, ...FOCUS_RING },
+    style: { backgroundColor: BG_DEFAULT, color: STEEL.AMBER_INK, ...FOCUS_RING },
     onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
       (e.currentTarget as HTMLElement).style.backgroundColor = BG_HOVER;
     },

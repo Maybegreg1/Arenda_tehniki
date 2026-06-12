@@ -21,6 +21,7 @@ import {
   CONTACT_PHONE_E164,
   CONTACT_EMAIL,
 } from '@/lib/leads/constants';
+import { STEEL } from '@/lib/ui/steel';
 
 // Footer nav — clean (D-20): no /about (deferred), Контакты → /#contacts anchor.
 const FOOTER_NAV_LINKS = [
@@ -31,15 +32,17 @@ const FOOTER_NAV_LINKS = [
 
 export function Footer() {
   return (
-    <footer style={{ background: '#0F2A47' }}>
+    <footer style={{ background: STEEL.BG, borderTop: `1px solid ${STEEL.BORDER}` }}>
       {/* Main footer body — layout container: max 1200px, 16px / 32px side padding,
           48px desktop / 32px mobile vertical padding (UI-SPEC §Footer Structure). */}
       <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8 py-8 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {/* Column 1 — brand + tagline */}
           <div>
-            <p className="text-[20px] font-bold text-white mb-2">[Название]</p>
-            <p className="text-[14px] leading-[1.4]" style={{ color: '#8899AA' }}>
+            <p className="font-display text-[20px] font-bold uppercase tracking-[0.02em] mb-2" style={{ color: STEEL.FG }}>
+              Спецтехника<span style={{ color: STEEL.AMBER }}> ·</span>
+            </p>
+            <p className="text-[14px] leading-[1.4]" style={{ color: STEEL.MUTED }}>
               Аренда тяжёлой техники в Западной Сибири, Казахстане и Якутии
             </p>
           </div>
@@ -68,14 +71,14 @@ export function Footer() {
               <a
                 href={`tel:${CONTACT_PHONE_E164}`}
                 className="transition-colors duration-100 hover:text-white"
-                style={{ color: '#8899AA' }}
+                style={{ color: STEEL.MUTED }}
               >
                 {CONTACT_PHONE_DISPLAY}
               </a>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="transition-colors duration-100 hover:text-white"
-                style={{ color: '#8899AA' }}
+                style={{ color: STEEL.MUTED }}
               >
                 {CONTACT_EMAIL}
               </a>
@@ -91,15 +94,15 @@ export function Footer() {
           (#0A1F38 = --color-footer-bar token), 40px tall, with a faint top hairline
           (UI-SPEC §Footer Structure / Copywriting Contract). */}
       <div
-        className="h-10 flex items-center"
+        className="flex items-center py-3 pb-[64px] md:py-0 md:h-10 md:pb-0"
         style={{
-          background: '#0A1F38',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
+          background: '#101216',
+          borderTop: `1px solid ${STEEL.BORDER}`,
         }}
       >
         <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8">
-          <p className="text-[14px]" style={{ color: '#8899AA' }}>
-            © 2026 [Название]. Все права защищены.
+          <p className="text-[14px]" style={{ color: STEEL.MUTED }}>
+            © 2026 Спецтехника. Все права защищены.
           </p>
         </div>
       </div>

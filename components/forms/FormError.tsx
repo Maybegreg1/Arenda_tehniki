@@ -1,5 +1,6 @@
 import { AlertCircle } from 'lucide-react';
 import { FALLBACK_PHONE_DISPLAY, FALLBACK_PHONE_E164 } from '@/lib/leads/constants';
+import { STEEL } from '@/lib/ui/steel';
 
 /**
  * Inline-состояние полного сбоя каналов (D-05).
@@ -12,9 +13,9 @@ export function FormError() {
     <div
       role="alert"
       style={{
-        backgroundColor: '#FEF2F2',
-        border: '1px solid #FECACA',
-        borderRadius: '6px',
+        backgroundColor: STEEL.ERR_BG,
+        border: `1px solid ${STEEL.ERR_BORDER}`,
+        borderRadius: '2px',
         padding: '16px',
         marginTop: '16px',
         display: 'flex',
@@ -24,7 +25,7 @@ export function FormError() {
     >
       <AlertCircle
         size={20}
-        color="#DC2626"
+        color={STEEL.ERR_FG}
         aria-hidden="true"
         style={{ flexShrink: 0, marginTop: '2px' }}
       />
@@ -33,7 +34,7 @@ export function FormError() {
           style={{
             fontSize: '14px',
             fontWeight: 700,
-            color: '#DC2626',
+            color: STEEL.ERR_FG,
             marginBottom: '4px',
           }}
         >
@@ -43,14 +44,14 @@ export function FormError() {
           style={{
             fontSize: '14px',
             fontWeight: 400,
-            color: '#1C2B3A',
+            color: STEEL.FG,
           }}
         >
           Позвоните нам напрямую:{' '}
           <a
             href={`tel:${FALLBACK_PHONE_E164}`}
             style={{
-              color: '#0F2A47',
+              color: STEEL.AMBER,
               fontWeight: 700,
               textDecoration: 'none',
             }}

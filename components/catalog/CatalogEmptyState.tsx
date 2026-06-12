@@ -17,18 +17,18 @@ export function CatalogEmptyState() {
       {/* Иконка 48×48 */}
       <HardHat
         size={48}
-        color="#5A6B7B"
+        color="#A4A8B0"
         aria-hidden="true"
         className="mb-4"
       />
 
-      {/* Заголовок: 24px/700/#1C2B3A */}
-      <h3 className="text-[24px] font-bold leading-[1.25] text-[#1C2B3A] mb-3">
+      {/* Заголовок */}
+      <h3 className="font-display text-[24px] font-bold uppercase leading-[1.25] text-[#F2F3F5] mb-3">
         Техника скоро появится
       </h3>
 
-      {/* Текст: 16px/400/#5A6B7B */}
-      <p className="text-[16px] leading-[1.6] text-[#5A6B7B] max-w-[480px] mb-6">
+      {/* Текст */}
+      <p className="text-[16px] leading-[1.6] text-[#A4A8B0] max-w-[480px] mb-6">
         Раздел обновляется. Позвоните нам — поможем подобрать нужное оборудование.
       </p>
 

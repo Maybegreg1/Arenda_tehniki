@@ -130,15 +130,15 @@ input[type='range']:focus-visible::-moz-range-thumb {
 /* Orange slider thumb for the dark calculator panel (overrides the navy default).
    accent-color paints the filled track orange across browsers. */
 .slider-orange {
-  accent-color: #F26522;
+  accent-color: #F5A623;
 }
 .slider-orange::-webkit-slider-thumb {
-  background: #F26522;
-  border-color: #0A1F38;
+  background: #F5A623;
+  border-color: #14140C;
 }
 .slider-orange::-moz-range-thumb {
-  background: #F26522;
-  border-color: #0A1F38;
+  background: #F5A623;
+  border-color: #14140C;
 }
 
 /* Blueprint grid texture — thin technical lines over navy surfaces.

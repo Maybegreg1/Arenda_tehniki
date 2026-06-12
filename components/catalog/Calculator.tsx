@@ -19,16 +19,17 @@
 import { useState } from 'react';
 import { EQUIPMENT, formatPrice, buildRequestHref } from '@/data/equipment';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
+import { STEEL } from '@/lib/ui/steel';
 
 // Именованные const для границ срока — нет магических чисел в JSX (coding-style).
 const MIN_MONTHS = 1;
 const MAX_MONTHS = 12;
 
-// Hardcoded hex — Tailwind v4 caveat. Палитра тёмной панели.
-const INPUT_BG = '#11304E';
-const INPUT_BORDER = '#24486B';
-const BORDER_FOCUS = '#F26522';
-const BORDER_HOVER = '#3A5E84';
+// Hardcoded hex — Tailwind v4 caveat. Палитра тёмной панели «steel + hi-vis».
+const INPUT_BG = STEEL.INPUT_BG;
+const INPUT_BORDER = STEEL.BORDER;
+const BORDER_FOCUS = STEEL.AMBER;
+const BORDER_HOVER = STEEL.FAINT;
 
 function monthWord(n: number): string {
   if (n === 1) return 'месяц';
@@ -63,8 +64,8 @@ export function Calculator() {
   return (
     <section
       id="calculator"
-      className="scroll-anchor relative overflow-hidden rounded-[16px]"
-      style={{ background: '#0A1F38', border: '1px solid #24486B' }}
+      className="scroll-anchor relative overflow-hidden"
+      style={{ background: STEEL.SECONDARY, border: `1px solid ${STEEL.BORDER}` }}
       aria-label="Калькулятор стоимости аренды"
     >
       {/* Технический фон */}
@@ -73,8 +74,8 @@ export function Calculator() {
       <div className="relative p-6 md:p-10">
         {/* Шапка */}
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F26522]">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#F26522' }} aria-hidden="true" />
+          <span className="font-display inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: STEEL.AMBER }}>
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: STEEL.AMBER }} aria-hidden="true" />
             Онлайн-калькулятор
           </span>
           <h2 className="font-display text-[clamp(26px,4vw,38px)] font-bold leading-[1.05] text-white mt-3 text-balance">
@@ -159,8 +160,8 @@ export function Calculator() {
 
           {/* ---------- Табло результата ---------- */}
           <div
-            className="flex flex-col rounded-[12px] p-6"
-            style={{ background: '#11304E', border: '1px solid #24486B' }}
+            className="flex flex-col p-6"
+            style={{ background: STEEL.BG, border: `1px solid ${STEEL.BORDER}` }}
             aria-live="polite"
             aria-label={
               total !== null
@@ -177,7 +178,7 @@ export function Calculator() {
             {total !== null ? (
               <>
                 <p className="font-display font-bold leading-[0.95] text-white tnum text-[clamp(38px,7vw,56px)]">
-                  {formatPrice(total)}<span className="text-[#F26522]">&nbsp;₽</span>
+                  {formatPrice(total)}<span style={{ color: STEEL.AMBER }}>&nbsp;₽</span>
                 </p>
                 <p className="text-[13px] mt-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
                   {months} {monthWord(months)} × {formatPrice(selectedItem!.monthlyRateRub!)} ₽/мес
@@ -196,7 +197,7 @@ export function Calculator() {
               </>
             )}
 
-            <span className="my-5 h-px w-full" style={{ background: '#24486B' }} aria-hidden="true" />
+            <span className="my-5 h-px w-full" style={{ background: STEEL.BORDER }} aria-hidden="true" />
 
             {ctaHref !== undefined ? (
               <ButtonPrimary href={ctaHref} className="w-full">
@@ -209,13 +210,13 @@ export function Calculator() {
                   aria-disabled="true"
                   aria-describedby="calc-cta-hint"
                   onClick={(e) => e.preventDefault()}
-                  className="w-full h-12 md:h-[52px] px-8 rounded-[6px] text-[16px] font-bold inline-flex items-center justify-center"
+                  className="font-display uppercase tracking-wide w-full h-12 md:h-[52px] px-8 text-[15px] font-semibold inline-flex items-center justify-center"
                   style={{
-                    background: '#1B3A5C',
-                    // WCAG 1.4.3: 0.72 white on #1B3A5C clears 4.5:1; stays focusable (no tabIndex=-1).
-                    color: 'rgba(255,255,255,0.72)',
+                    background: STEEL.STEEL,
+                    // WCAG 1.4.3: muted text on steel clears 4.5:1; stays focusable (no tabIndex=-1).
+                    color: STEEL.MUTED,
                     cursor: 'not-allowed',
-                    border: '1px solid #24486B',
+                    border: `1px solid ${STEEL.BORDER}`,
                   }}
                 >
                   Получить точную смету
@@ -315,7 +316,7 @@ function StepperButton({
       style={{
         width: '40px',
         height: '40px',
-        background: disabled ? '#0E2640' : INPUT_BG,
+        background: disabled ? '#101216' : INPUT_BG,
         border: `1px solid ${INPUT_BORDER}`,
         color: disabled ? 'rgba(255,255,255,0.25)' : '#FFFFFF',
         cursor: disabled ? 'not-allowed' : 'pointer',

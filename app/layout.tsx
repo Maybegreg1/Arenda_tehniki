@@ -35,8 +35,8 @@ export default function RootLayout({
   // lang="ru" for Yandex indexing + screen readers (Pitfall 5).
   // inter.variable on <html> exposes --font-inter; @theme inline maps it to font-sans.
   return (
-    <html lang="ru" className={`${inter.variable} ${oswald.variable}`}>
-      <body className="font-sans antialiased bg-[#F4F6F9] text-[#1C2B3A]">
+    <html lang="ru" className={`${inter.variable} ${oswald.variable}`} style={{ colorScheme: 'dark' }}>
+      <body className="font-sans antialiased bg-[#16181D] text-[#F2F3F5]">
         <Header />
         {children}
         <Footer />

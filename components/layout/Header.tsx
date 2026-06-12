@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
+import { STEEL } from '@/lib/ui/steel';
 
 /**
  * Header — sticky site header (UI-SPEC §Header Structure, §Nav Link States).
@@ -16,7 +17,7 @@ import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
  * no extra click. Desktop (lg+): logo + nav (Главная · Краны · Буровые установки ·
  * Спецтехника · Контакты) + orange CTA. Below lg: hamburger → navy panel.
  *
- * Color reservation (UI-SPEC §Color): #F26522 only on the CTA and active-nav underline.
+ * Color reservation (UI-SPEC §Color): #F5A623 only on the CTA and active-nav underline.
  */
 
 const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
@@ -29,9 +30,9 @@ const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
 ];
 
 // Tailwind v4 caveat: CSS vars don't resolve in client components — use hardcoded hex.
-const NAV_DEFAULT = 'rgba(255,255,255,0.78)';
-const NAV_ACTIVE = '#FFFFFF';
-const ACCENT = '#F26522';
+const NAV_DEFAULT = STEEL.MUTED;
+const NAV_ACTIVE = STEEL.FG;
+const ACCENT = STEEL.AMBER;
 
 export function Header() {
   const pathname = usePathname();
@@ -65,9 +66,9 @@ export function Header() {
     <header
       className="sticky top-0 z-50 h-[60px] lg:h-[72px] transition-shadow duration-300"
       style={{
-        background: '#0F2A47',
-        boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.35)' : 'none',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        background: STEEL.BG,
+        boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.45)' : 'none',
+        borderBottom: `1px solid ${STEEL.BORDER}`,
       }}
     >
       <div className="w-full max-w-[1200px] mx-auto px-4 lg:px-8 h-full flex items-center justify-between gap-4">
@@ -102,7 +103,7 @@ export function Header() {
         {/* Mobile/tablet hamburger — 44×44px touch target (WCAG 2.5.5). */}
         <button
           type="button"
-          className="lg:hidden flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
+          className="lg:hidden flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
           style={{ color: '#FFFFFF' }}
           aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
           aria-expanded={menuOpen}
@@ -118,14 +119,14 @@ export function Header() {
         <div
           id="mobile-menu"
           className="lg:hidden absolute top-full left-0 right-0"
-          style={{ background: '#0A1F38', borderTop: '1px solid #24486B' }}
+          style={{ background: STEEL.CARD, borderTop: `1px solid ${STEEL.BORDER}` }}
         >
           <nav className="flex flex-col px-4 py-4 gap-1" aria-label="Мобильная навигация">
             {NAV_LINKS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F26522]"
+                className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F5A623]"
                 style={{ color: pathname === href ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
               >
                 {label}
@@ -151,7 +152,7 @@ function DesktopLink({ href, label, active }: { href: string; label: string; act
   return (
     <Link
       href={href}
-      className="whitespace-nowrap text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F26522]"
+      className="whitespace-nowrap text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
       style={
         active
           ? { color: NAV_ACTIVE, borderBottom: `2px solid ${ACCENT}`, paddingBottom: '2px' }
