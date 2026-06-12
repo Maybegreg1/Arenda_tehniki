@@ -121,7 +121,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1)*
 
-- [ ] 04-02-PLAN.md — Чистка навигации (убрать /about, Контакты → /#contacts) + tel:/mailto: в Footer на всех страницах (D-20/D-26, INFO-03) (wave 2)
+- [x] 04-02-PLAN.md — Чистка навигации (убрать /about, Контакты → /#contacts) + tel:/mailto: в Footer на всех страницах (D-20/D-26, INFO-03) (wave 2)
 - [ ] 04-03-PLAN.md — Секции главной выше формы: Преимущества (4 факта, TRUST-01) + Условия аренды (INFO-01), порядок D-21 (wave 2)
 
 **Wave 3** *(blocked on Wave 2 — общий app/page.tsx)*
@@ -165,6 +165,6 @@ Plans:
 | 1. Foundation | 3/3 | ✓ Complete | 2026-06-10 |
 | 2. Catalog & Calculator | 4/4 | Complete    | 2026-06-11 |
 | 3. Lead Capture Engine | 5/5 | Complete    | 2026-06-11 |
-| 4. Trust & Content | 1/4 | In Progress|  |
+| 4. Trust & Content | 2/4 | In Progress|  |
 | 5. Design Polish | 0/TBD | Not started | - |
 | 6. SEO & Deployment | 0/TBD | Not started | - |
