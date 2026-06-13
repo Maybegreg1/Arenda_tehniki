@@ -44,7 +44,7 @@ export function HeroDark() {
       </div>
 
       <div className="mx-auto grid max-w-[1200px] gap-12 px-4 py-20 md:px-8 lg:grid-cols-12 lg:py-28">
-        <div className="lg:col-span-8">
+        <div className="rise-in lg:col-span-8">
           {/* Эйибрау */}
           <div
             className="inline-flex items-center gap-2 px-3 py-1.5"

@@ -75,8 +75,8 @@ export function CatalogTeaser() {
           {CATALOG.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col"
-              style={{ border: `1px solid ${STEEL.BORDER}`, background: STEEL.CARD }}
+              className="group flex flex-col border border-[#383C45] transition-[border-color,transform] duration-200 ease-out hover:border-[#5A6470] hover:-translate-y-1"
+              style={{ background: STEEL.CARD }}
             >
               <div
                 className="relative aspect-[4/3] overflow-hidden"
@@ -86,7 +86,7 @@ export function CatalogTeaser() {
                   src={item.image}
                   alt={item.name}
                   fill
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                 />
                 <span
                   className="absolute left-0 top-4 px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide"

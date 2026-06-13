@@ -56,7 +56,7 @@ export function TrustStats() {
           style={{ border: `1px solid ${STEEL.BORDER}`, background: STEEL.BORDER }}
         >
           {TRUST.map((item) => (
-            <div key={item.title} className="flex flex-col p-7" style={{ background: STEEL.CARD }}>
+            <div key={item.title} className="flex flex-col p-7 bg-[#1E2128] transition-colors duration-200 hover:bg-[#2A2E36]">
               <span
                 className="font-display text-5xl font-bold tracking-tight tnum"
                 style={{ color: STEEL.AMBER }}
