@@ -38,6 +38,8 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Scroll-spy: на /catalog подсвечиваем категорию, секция которой сейчас вверху.
+  const [activeHash, setActiveHash] = useState<string | null>(null);
 
   // Scroll shadow — passive listener for performance.
   useEffect(() => {
@@ -61,6 +63,46 @@ export function Header() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
+
+  // Scroll-spy on /catalog — active category = the last section whose top has
+  // crossed a trigger line just below the sticky header. rAF-throttled scroll
+  // listener; only attaches on the catalog route.
+  useEffect(() => {
+    if (pathname !== '/catalog') {
+      setActiveHash(null);
+      return;
+    }
+    const ids = ['crane', 'drilling', 'special'];
+    const TRIGGER_LINE = 100; // px from viewport top (just below the 72px header)
+    let raf = 0;
+    const compute = () => {
+      raf = 0;
+      let current: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= TRIGGER_LINE) current = id;
+      }
+      setActiveHash(current ? `#${current}` : null);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(compute);
+    };
+    compute();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
+
+  // Active-link resolution: catalog anchors light up via scroll-spy; everything
+  // else by exact pathname match.
+  const isActive = (href: string): boolean => {
+    if (pathname === '/catalog' && href.startsWith('/catalog#')) {
+      return activeHash !== null && href === `/catalog${activeHash}`;
+    }
+    return pathname === href;
+  };
 
   return (
     <header
@@ -91,7 +133,7 @@ export function Header() {
         {/* Desktop nav (lg+) */}
         <nav className="hidden lg:flex items-center gap-x-6 xl:gap-x-7" aria-label="Основная навигация">
           {NAV_LINKS.map(({ href, label }) => (
-            <DesktopLink key={href} href={href} label={label} active={pathname === href} />
+            <DesktopLink key={href} href={href} label={label} active={isActive(href)} />
           ))}
         </nav>
 
@@ -127,7 +169,7 @@ export function Header() {
                 key={href}
                 href={href}
                 className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F5A623]"
-                style={{ color: pathname === href ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
+                style={{ color: isActive(href) ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
               >
                 {label}
               </Link>
