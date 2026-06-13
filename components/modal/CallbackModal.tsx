@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { CallbackForm } from '@/components/forms/CallbackForm';
+import { STEEL } from '@/lib/ui/steel';
 
 type CallbackModalProps = {
   isOpen: boolean;
@@ -66,14 +67,14 @@ export function CallbackModal({ isOpen, onClose }: CallbackModalProps) {
       aria-labelledby="callback-modal-title"
       className="callback-modal"
       style={{
-        backgroundColor: '#FFFFFF',
-        borderRadius: '8px',
+        backgroundColor: STEEL.CARD,
+        borderRadius: '2px',
         padding: '0',
-        border: 'none',
+        border: `1px solid ${STEEL.BORDER}`,
         width: 'min(480px, calc(100vw - 32px))',
         maxHeight: '90dvh',
         overflowY: 'auto',
-        boxShadow: '0 20px 60px rgba(15, 42, 71, 0.25)',
+        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.6)',
         margin: 'auto',
       }}
     >
@@ -99,7 +100,7 @@ export function CallbackModal({ isOpen, onClose }: CallbackModalProps) {
               fontSize: '24px',
               fontWeight: 700,
               lineHeight: '1.25',
-              color: '#0F2A47',
+              color: STEEL.FG,
               margin: 0,
             }}
           >
@@ -125,20 +126,20 @@ export function CallbackModal({ isOpen, onClose }: CallbackModalProps) {
               outline: 'none',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#F4F6F9';
+              e.currentTarget.style.backgroundColor = STEEL.SECONDARY;
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.backgroundColor = 'transparent';
             }}
             onFocus={(e) => {
-              e.currentTarget.style.outline = '2px solid #F26522';
+              e.currentTarget.style.outline = `2px solid ${STEEL.AMBER}`;
               e.currentTarget.style.outlineOffset = '2px';
             }}
             onBlur={(e) => {
               e.currentTarget.style.outline = 'none';
             }}
           >
-            <X size={20} color="#5A6B7B" aria-hidden="true" />
+            <X size={20} color={STEEL.MUTED} aria-hidden="true" />
           </button>
         </div>
 

@@ -4,17 +4,18 @@ import { useActionState, useEffect, useRef, useState } from 'react';
 import { submitLead } from '@/app/actions/submitLead';
 import { FormSuccess } from '@/components/forms/FormSuccess';
 import { FormError } from '@/components/forms/FormError';
+import { STEEL } from '@/lib/ui/steel';
 
-// ── Цветовые константы (Tailwind v4 caveat — только hardcoded hex в client-компонентах) ──
-const BORDER_DEFAULT = '#B0BEC5';
-const BORDER_HOVER = '#0F2A47';
-const BORDER_FOCUS = '#0F2A47';
-const BORDER_ERROR = '#DC2626';
-const FOCUS_RING_COLOR = '#F26522';
+// ── Цветовые константы (Tailwind v4 caveat). Тёмная тема «steel + hi-vis». ──
+const BORDER_DEFAULT = STEEL.BORDER;
+const BORDER_HOVER = STEEL.FAINT;
+const BORDER_FOCUS = STEEL.AMBER;
+const BORDER_ERROR = STEEL.ERR_FG;
+const FOCUS_RING_COLOR = STEEL.AMBER;
 
-const BG_SUBMIT_DEFAULT = '#F26522';
-const BG_SUBMIT_HOVER = '#D4541A';
-const BG_SUBMIT_PENDING = '#8899AA';
+const BG_SUBMIT_DEFAULT = STEEL.AMBER;
+const BG_SUBMIT_HOVER = STEEL.AMBER_HOVER;
+const BG_SUBMIT_PENDING = STEEL.FAINT;
 
 type CallbackFormProps = {
   /** Опциональный колбэк — модалка может отреагировать на успех (НЕ закрывается автоматически, D-03) */
@@ -71,10 +72,10 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
     fontSize: '16px',
     fontWeight: 400,
     lineHeight: '1.6',
-    color: '#1C2B3A',
-    backgroundColor: '#FFFFFF',
+    color: STEEL.FG,
+    backgroundColor: STEEL.INPUT_BG,
     border: `1px solid ${fieldBorderStyle(fieldName)}`,
-    borderRadius: '6px',
+    borderRadius: '2px',
     padding: '0 16px',
     boxSizing: 'border-box',
     outline: focusedField === fieldName ? `2px solid ${FOCUS_RING_COLOR}` : 'none',
@@ -95,7 +96,7 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
           fontSize: '14px',
           fontWeight: 400,
           lineHeight: '1.4',
-          color: '#DC2626',
+          color: STEEL.ERR_FG,
         }}
       >
         {msgs[0]}
@@ -108,7 +109,7 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
     fontSize: '14px',
     fontWeight: 400,
     lineHeight: '1.4',
-    color: '#5A6B7B',
+    color: STEEL.MUTED,
     marginBottom: '4px',
   };
 
@@ -214,10 +215,12 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
           width: '100%',
           height: '48px',
           padding: '0 32px',
-          borderRadius: '6px',
-          fontSize: '16px',
-          fontWeight: 700,
-          color: '#FFFFFF',
+          borderRadius: '2px',
+          fontSize: '15px',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: '0.04em',
+          color: STEEL.AMBER_INK,
           backgroundColor: pending
             ? BG_SUBMIT_PENDING
             : submitHovered
@@ -250,7 +253,7 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
           fontSize: '14px',
           fontWeight: 400,
           lineHeight: '1.4',
-          color: '#5A6B7B',
+          color: STEEL.MUTED,
         }}
       >
         Нажимая «Заказать звонок», вы соглашаетесь с обработкой персональных данных в соответствии
@@ -258,14 +261,14 @@ export function CallbackForm({ onSuccess }: CallbackFormProps) {
         <a
           href="/privacy"
           style={{
-            color: '#5A6B7B',
+            color: STEEL.MUTED,
             textDecoration: 'underline',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = '#1C2B3A';
+            e.currentTarget.style.color = STEEL.FG;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.color = '#5A6B7B';
+            e.currentTarget.style.color = STEEL.MUTED;
           }}
         >
           Политикой конфиденциальности
