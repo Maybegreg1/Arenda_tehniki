@@ -36,6 +36,7 @@ function takeSpecs(specs: Record<string, string>, count: number): [string, strin
 export function EquipmentCard({ item }: EquipmentCardProps) {
   const specEntries = takeSpecs(item.specs, 3);
   const hasPrice = item.monthlyRateRub !== null;
+  const isStudio = item.photoStyle === 'studio';
 
   return (
     <article
@@ -50,21 +51,38 @@ export function EquipmentCard({ item }: EquipmentCardProps) {
         'focus-within:border-[#545964]',
       ].join(' ')}
     >
-      {/* Фото 4:3 с zoom-on-hover + бейдж типа */}
-      <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#23262D]">
+      {/* Фото 4:3 — единая подача: studio (рендер на белом) на светлой плитке,
+          scene (полевой кадр) кадрированно + затемнение под тёмную тему. */}
+      <div
+        className="relative w-full aspect-[4/3] overflow-hidden"
+        style={
+          isStudio
+            ? { background: 'linear-gradient(160deg, #FAFBFC 0%, #E7EBF0 100%)' }
+            : { background: '#23262D' }
+        }
+      >
         <Image
           src={item.imageSrc}
           alt={item.imageAlt}
           fill
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+          className={[
+            'transition-transform duration-500 ease-out group-hover:scale-[1.05]',
+            isStudio ? 'object-contain p-6' : 'object-cover',
+          ].join(' ')}
+          style={isStudio ? undefined : { filter: 'saturate(0.9) brightness(0.88) contrast(1.02)' }}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
-        {/* Лёгкий нижний градиент для легибельности бейджа */}
-        <span
-          className="pointer-events-none absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 38%)' }}
-          aria-hidden="true"
-        />
+        {/* scene: затемнение сверху (под бейдж) и снизу — для цельности с тёмной темой */}
+        {!isStudio && (
+          <span
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(0,0,0,0.50) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 64%, rgba(0,0,0,0.45) 100%)',
+            }}
+            aria-hidden="true"
+          />
+        )}
         <span
           className="absolute top-3 left-3 font-display text-[11px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1"
           style={{

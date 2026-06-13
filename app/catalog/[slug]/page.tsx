@@ -52,6 +52,7 @@ export default async function EquipmentDetailPage({ params }: Props) {
 
   const specEntries = Object.entries(item.specs);
   const hasPrice = item.monthlyRateRub !== null;
+  const isStudio = item.photoStyle === 'studio';
 
   return (
     <main className="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-6 md:pt-10 pb-14 md:pb-20">
@@ -79,15 +80,30 @@ export default async function EquipmentDetailPage({ params }: Props) {
       <div className="grid gap-6 md:gap-8 lg:grid-cols-[1.15fr_0.85fr] items-start">
         {/* Левая колонка — фото + описание */}
         <div>
-          <div className="relative w-full overflow-hidden" style={{ aspectRatio: '4 / 3', background: STEEL.STEEL }}>
+          <div
+            className="relative w-full overflow-hidden"
+            style={{
+              aspectRatio: '4 / 3',
+              background: isStudio ? 'linear-gradient(160deg, #FAFBFC 0%, #E7EBF0 100%)' : STEEL.STEEL,
+              border: `1px solid ${STEEL.BORDER}`,
+            }}
+          >
             <Image
               src={item.imageSrc}
               alt={item.imageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover"
+              className={isStudio ? 'object-contain p-8' : 'object-cover'}
+              style={isStudio ? undefined : { filter: 'saturate(0.9) brightness(0.9) contrast(1.02)' }}
               priority
             />
+            {!isStudio && (
+              <span
+                className="pointer-events-none absolute inset-0"
+                style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%)' }}
+                aria-hidden="true"
+              />
+            )}
           </div>
 
           {item.description && (
