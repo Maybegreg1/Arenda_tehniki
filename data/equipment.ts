@@ -26,6 +26,13 @@ export type Equipment = {
   /** Локальный путь вида /equipment/{slug}.jpg */
   imageSrc: string;
   imageAlt: string;
+  /**
+   * Подача фото в карточке/детали (Phase 5):
+   *   'studio' — рендер на белом фоне → object-contain на светлой плитке, с воздухом;
+   *   'scene'  — реальный «полевой» кадр → object-cover + затемнение под тёмную тему.
+   * Временно, пока заказчик не предоставит единый набор фото своего парка.
+   */
+  photoStyle: 'studio' | 'scene';
   description?: string;
   /** Зарезервировано (D-10/D-11) — НЕ выводить в v1 */
   videoUrl?: string;
@@ -48,6 +55,7 @@ export const EQUIPMENT = [
     monthlyRateRub: 3_500_000,
     imageSrc: '/equipment/sany-500.jpg',
     imageAlt: 'Гусеничный кран SANY 500+ аренда',
+    photoStyle: 'studio',
     description:
       'Тяжёлый гусеничный кран с максимальной грузоподъёмностью 500 т и стрелой до 126 м. ' +
       'Применяется на объектах нефтегазовой отрасли, мостостроении и промышленном строительстве.',
@@ -66,6 +74,7 @@ export const EQUIPMENT = [
     monthlyRateRub: 2_200_000,
     imageSrc: '/equipment/bauer-bg-24-plus.jpg',
     imageAlt: 'Буровая установка BAUER BG 24+ аренда',
+    photoStyle: 'scene',
     description:
       'Тяжёлая роторная буровая установка для устройства буронабивных свай диаметром до 2000 мм. ' +
       'Применяется при строительстве высотных зданий, мостов и гидротехнических сооружений.',
@@ -83,6 +92,7 @@ export const EQUIPMENT = [
     monthlyRateRub: 1_900_000,
     imageSrc: '/equipment/sany-280.jpg',
     imageAlt: 'Буровая установка SANY 280+ аренда',
+    photoStyle: 'studio',
     description:
       'Буровая установка SANY 280+ для устройства свайных фундаментов на объектах высотного ' +
       'строительства, мостостроении и гидротехнических сооружениях.',
@@ -100,6 +110,7 @@ export const EQUIPMENT = [
     monthlyRateRub: 1_600_000,
     imageSrc: '/equipment/bauer-bg-24.jpg',
     imageAlt: 'Буровая установка BAUER BG-24 аренда',
+    photoStyle: 'scene',
     description:
       'Буровая установка среднего класса для устройства свайных фундаментов. ' +
       'Оптимальный выбор для строительства жилых и коммерческих объектов.',
@@ -118,6 +129,7 @@ export const EQUIPMENT = [
     monthlyRateRub: 850_000,
     imageSrc: '/equipment/komatsu-pc-270-7.jpg',
     imageAlt: 'Экскаватор KOMATSU PC-270-7 аренда',
+    photoStyle: 'scene',
     description:
       'Гидравлический гусеничный экскаватор серии Galeo. Надёжная японская техника для земляных ' +
       'работ на строительных и промышленных объектах.',
@@ -135,6 +147,7 @@ export const EQUIPMENT = [
     monthlyRateRub: 650_000,
     imageSrc: '/equipment/bulldozer-ty-160.jpg',
     imageAlt: 'Бульдозер TY-160 аренда',
+    photoStyle: 'studio',
     description:
       'Бульдозер среднего класса TY-160 — надёжная копия Komatsu D65. Применяется для ' +
       'планировки территории, разработки грунта и подготовительных работ.',

@@ -1,14 +1,15 @@
 'use client';
 
 import { Phone } from 'lucide-react';
+import { STEEL } from '@/lib/ui/steel';
 
-// ── Цветовые константы (Tailwind v4 caveat — только hardcoded hex в client-компонентах) ──
-const BG_DEFAULT = '#0F2A47';  // navy — НЕ orange; orange зарезервирован для primary CTA (D-17)
-const BG_HOVER = '#1A3A5C';
+// ── Цветовые константы (Tailwind v4 caveat). Тёмная тема: стальной круг, янтарная иконка. ──
+const BG_DEFAULT = STEEL.SECONDARY;
+const BG_HOVER = '#343842';
 
-const SHADOW_DEFAULT = '0 4px 16px rgba(15, 42, 71, 0.35)';
-const SHADOW_HOVER = '0 6px 20px rgba(15, 42, 71, 0.45)';
-const SHADOW_ACTIVE = '0 2px 8px rgba(15, 42, 71, 0.3)';
+const SHADOW_DEFAULT = '0 4px 16px rgba(0, 0, 0, 0.5)';
+const SHADOW_HOVER = '0 6px 20px rgba(0, 0, 0, 0.6)';
+const SHADOW_ACTIVE = '0 2px 8px rgba(0, 0, 0, 0.45)';
 
 type FloatingCallButtonProps = {
   onOpen: () => void;
@@ -37,7 +38,7 @@ export function FloatingCallButton({ onOpen }: FloatingCallButtonProps) {
         height: '56px',
         borderRadius: '50%',
         backgroundColor: BG_DEFAULT,
-        border: 'none',
+        border: `1px solid ${STEEL.BORDER}`,
         cursor: 'pointer',
         display: 'flex',
         alignItems: 'center',
@@ -66,7 +67,7 @@ export function FloatingCallButton({ onOpen }: FloatingCallButtonProps) {
         e.currentTarget.style.boxShadow = SHADOW_DEFAULT;
       }}
       onFocus={(e) => {
-        e.currentTarget.style.outline = '2px solid #F26522';
+        e.currentTarget.style.outline = `2px solid ${STEEL.AMBER}`;
         e.currentTarget.style.outlineOffset = '2px';
       }}
       onBlur={(e) => {
@@ -80,13 +81,13 @@ export function FloatingCallButton({ onOpen }: FloatingCallButtonProps) {
         // Мобильный/desktop размер иконки — static class, безопасно
         className="md:hidden"
         size={20}
-        color="#FFFFFF"
+        color={STEEL.AMBER}
       />
       <Phone
         aria-hidden="true"
         className="hidden md:block"
         size={22}
-        color="#FFFFFF"
+        color={STEEL.AMBER}
       />
     </button>
   );

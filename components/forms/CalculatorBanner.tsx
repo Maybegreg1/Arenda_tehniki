@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Calculator } from 'lucide-react';
 import { EQUIPMENT, formatPrice } from '@/data/equipment';
+import { STEEL } from '@/lib/ui/steel';
 
 type BannerData = {
   item: (typeof EQUIPMENT)[number];
@@ -60,10 +61,10 @@ export function CalculatorBanner() {
       {/* Визуальный баннер */}
       <div
         style={{
-          backgroundColor: '#F4F6F9',
-          border: '1px solid #E2E8F0',
-          borderLeft: '3px solid #0F2A47',
-          borderRadius: '6px',
+          backgroundColor: STEEL.INPUT_BG,
+          border: `1px solid ${STEEL.BORDER}`,
+          borderLeft: `3px solid ${STEEL.AMBER}`,
+          borderRadius: '2px',
           padding: '8px 16px',
           marginBottom: '24px',
           width: '100%',
@@ -80,13 +81,13 @@ export function CalculatorBanner() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Calculator size={16} color="#5A6B7B" aria-hidden="true" />
+            <Calculator size={16} color={STEEL.AMBER} aria-hidden="true" />
             <span
               style={{
                 fontSize: '14px',
                 fontWeight: 400,
                 lineHeight: '1.4',
-                color: '#1C2B3A',
+                color: STEEL.FG,
               }}
             >
               Ваш расчёт: {item.name} · {months} мес. · {priceDisplay}
@@ -98,14 +99,14 @@ export function CalculatorBanner() {
             style={{
               fontSize: '14px',
               fontWeight: 400,
-              color: '#5A6B7B',
+              color: STEEL.MUTED,
               textDecoration: 'underline',
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = '#1C2B3A';
+              (e.currentTarget as HTMLElement).style.color = STEEL.FG;
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = '#5A6B7B';
+              (e.currentTarget as HTMLElement).style.color = STEEL.MUTED;
             }}
           >
             изменить

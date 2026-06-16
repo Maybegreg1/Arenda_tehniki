@@ -5,17 +5,19 @@ import { submitLead } from '@/app/actions/submitLead';
 import { CalculatorBanner } from '@/components/forms/CalculatorBanner';
 import { FormSuccess } from '@/components/forms/FormSuccess';
 import { FormError } from '@/components/forms/FormError';
+import { STEEL } from '@/lib/ui/steel';
 
 // ── Цветовые константы (Tailwind v4 caveat — только hardcoded hex в client-компонентах) ──
-const BORDER_DEFAULT = '#B0BEC5';
-const BORDER_HOVER = '#0F2A47';
-const BORDER_FOCUS = '#0F2A47';
-const BORDER_ERROR = '#DC2626';
-const FOCUS_RING_COLOR = '#F26522';
+// Тёмная тема «steel + hi-vis» (Phase 5).
+const BORDER_DEFAULT = STEEL.BORDER;
+const BORDER_HOVER = STEEL.FAINT;
+const BORDER_FOCUS = STEEL.AMBER;
+const BORDER_ERROR = STEEL.ERR_FG;
+const FOCUS_RING_COLOR = STEEL.AMBER;
 
-const BG_SUBMIT_DEFAULT = '#F26522';
-const BG_SUBMIT_HOVER = '#D4541A';
-const BG_SUBMIT_PENDING = '#8899AA';
+const BG_SUBMIT_DEFAULT = STEEL.AMBER;
+const BG_SUBMIT_HOVER = STEEL.AMBER_HOVER;
+const BG_SUBMIT_PENDING = STEEL.FAINT;
 
 /**
  * Полная форма заявки (LEAD-01, D-01).
@@ -72,10 +74,10 @@ export function LeadForm() {
     fontSize: '16px',
     fontWeight: 400,
     lineHeight: '1.6',
-    color: '#1C2B3A',
-    backgroundColor: '#FFFFFF',
+    color: STEEL.FG,
+    backgroundColor: STEEL.INPUT_BG,
     border: `1px solid ${fieldBorderStyle(fieldName)}`,
-    borderRadius: '6px',
+    borderRadius: '10px',
     padding: '0 16px',
     boxSizing: 'border-box',
     outline: focusedField === fieldName ? `2px solid ${FOCUS_RING_COLOR}` : 'none',
@@ -97,7 +99,7 @@ export function LeadForm() {
           fontSize: '14px',
           fontWeight: 400,
           lineHeight: '1.4',
-          color: '#DC2626',
+          color: STEEL.ERR_FG,
         }}
       >
         {msgs[0]}
@@ -105,14 +107,17 @@ export function LeadForm() {
     );
   };
 
-  // Стиль лейбла
+  // Стиль лейбла — mono caps (стилистика «СибКран»)
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    fontSize: '14px',
-    fontWeight: 400,
+    fontFamily: 'var(--font-plex-mono), monospace',
+    fontSize: '0.7rem',
+    fontWeight: 500,
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase',
     lineHeight: '1.4',
-    color: '#5A6B7B',
-    marginBottom: '4px',
+    color: STEEL.MUTED,
+    marginBottom: '7px',
   };
 
   // Если успех — показываем FormSuccess (заменяет форму, D-03)
@@ -258,11 +263,11 @@ export function LeadForm() {
           justifyContent: 'center',
           height: '48px',
           minWidth: '160px',
-          padding: '0 32px',
-          borderRadius: '6px',
-          fontSize: '16px',
+          padding: '0 28px',
+          borderRadius: '11px',
+          fontSize: '0.98rem',
           fontWeight: 700,
-          color: '#FFFFFF',
+          color: STEEL.AMBER_INK,
           backgroundColor: pending
             ? BG_SUBMIT_PENDING
             : submitHovered
@@ -270,9 +275,10 @@ export function LeadForm() {
               : BG_SUBMIT_DEFAULT,
           border: 'none',
           cursor: pending ? 'not-allowed' : 'pointer',
-          outline: '2px solid #F26522',
+          outline: `2px solid ${STEEL.AMBER}`,
           outlineOffset: '2px',
-          transition: 'background-color 150ms ease',
+          boxShadow: pending ? 'none' : '0 8px 24px -8px rgba(245,166,35,.5)',
+          transition: 'background-color 150ms ease, box-shadow 150ms ease',
           marginTop: '0',
           opacity: pending ? 0.6 : 1,
         }}
@@ -289,7 +295,7 @@ export function LeadForm() {
           fontSize: '14px',
           fontWeight: 400,
           lineHeight: '1.4',
-          color: '#5A6B7B',
+          color: STEEL.MUTED,
         }}
       >
         Нажимая «Отправить заявку», вы соглашаетесь с обработкой персональных данных в соответствии
@@ -297,14 +303,14 @@ export function LeadForm() {
         <a
           href="/privacy"
           style={{
-            color: '#5A6B7B',
+            color: STEEL.MUTED,
             textDecoration: 'underline',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = '#1C2B3A';
+            e.currentTarget.style.color = STEEL.FG;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.color = '#5A6B7B';
+            e.currentTarget.style.color = STEEL.MUTED;
           }}
         >
           Политикой конфиденциальности

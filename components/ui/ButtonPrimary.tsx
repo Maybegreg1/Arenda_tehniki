@@ -2,8 +2,12 @@
 
 import type { ReactNode } from 'react';
 
-const BG_DEFAULT = '#F26522';
-const BG_HOVER = '#D4541A';
+import { STEEL } from '@/lib/ui/steel';
+
+const BG_DEFAULT = STEEL.AMBER;
+const BG_HOVER = '#FFB733';
+const SHADOW_DEFAULT = '0 8px 24px -8px rgba(245,166,35,.5)';
+const SHADOW_HOVER = '0 10px 30px -8px rgba(245,166,35,.6)';
 
 type ButtonPrimaryProps = {
   children: ReactNode;
@@ -11,28 +15,27 @@ type ButtonPrimaryProps = {
   type?: 'button' | 'submit';
   /**
    * When provided, renders an <a href> instead of <button>.
-   * Preserves all visual properties and focus ring (UI-SPEC §ButtonPrimary link-button note).
+   * Preserves all visual properties and focus ring.
    */
   href?: string;
 };
 
+// Manrope grotesk, mixed-case, rounded 11px with hi-vis amber glow
+// (stylistics from the СибКран handoff). Comfortable 48px touch target.
 const SHARED_CLASSES =
-  'h-12 md:h-[52px] min-w-[160px] px-8 rounded-[6px] text-[16px] font-bold text-white cursor-pointer transition-colors duration-150';
+  'inline-flex items-center justify-center gap-2.5 h-12 px-6 text-[0.98rem] font-bold whitespace-nowrap cursor-pointer transition-[transform,background-color,box-shadow] duration-150';
 
 const FOCUS_RING = {
-  outline: '2px solid #F26522',
+  outline: `2px solid ${STEEL.AMBER}`,
   outlineOffset: '2px',
 } as const;
 
 /**
- * Primary CTA button — UI-SPEC §Component Contracts / Primary CTA Button.
- * Orange (#F26522) background, white Inter 16px/700, 52px desktop / 48px mobile,
- * min-width 160px, 0 32px padding, 6px radius. Hover darkens to #D4541A.
- *
+ * Primary CTA — amber background, ink text, rounded glow.
  * Pass `href` to render as an <a> link with the same visual style.
  *
- * Hover is handled via inline style event handlers because Tailwind v4 cannot
- * resolve a CSS-var hover color inside a client component (UI-SPEC Tailwind v4 caveat).
+ * Hover handled via inline style handlers (Tailwind v4 caveat: CSS-var hover
+ * colours don't resolve inside client components).
  */
 export function ButtonPrimary({
   children,
@@ -41,13 +44,23 @@ export function ButtonPrimary({
   href,
 }: ButtonPrimaryProps) {
   const sharedProps = {
-    className: `${SHARED_CLASSES} inline-flex items-center justify-center ${className}`,
-    style: { backgroundColor: BG_DEFAULT, ...FOCUS_RING },
+    className: `${SHARED_CLASSES} ${className}`,
+    style: {
+      backgroundColor: BG_DEFAULT,
+      color: STEEL.AMBER_INK,
+      borderRadius: '11px',
+      boxShadow: SHADOW_DEFAULT,
+      ...FOCUS_RING,
+    },
     onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-      (e.currentTarget as HTMLElement).style.backgroundColor = BG_HOVER;
+      const el = e.currentTarget as HTMLElement;
+      el.style.backgroundColor = BG_HOVER;
+      el.style.boxShadow = SHADOW_HOVER;
     },
     onMouseLeave: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-      (e.currentTarget as HTMLElement).style.backgroundColor = BG_DEFAULT;
+      const el = e.currentTarget as HTMLElement;
+      el.style.backgroundColor = BG_DEFAULT;
+      el.style.boxShadow = SHADOW_DEFAULT;
     },
   };
 

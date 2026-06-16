@@ -2,37 +2,34 @@
 
 import type { ReactNode } from 'react';
 
-const BG_DEFAULT = 'transparent';
-const BG_HOVER = 'rgba(242, 101, 34, 0.08)';
+import { STEEL } from '@/lib/ui/steel';
+
+const BG_DEFAULT = STEEL.SECONDARY;
+const BG_HOVER = '#30343D';
+const BORDER_DEFAULT = STEEL.BORDER;
+const BORDER_HOVER = '#4B505B';
 
 type ButtonSecondaryProps = {
   children: ReactNode;
   className?: string;
   type?: 'button' | 'submit';
-  /**
-   * When provided, renders an <a href> instead of <button>.
-   * Used for «Подробнее о технике» → /catalog/{slug} (UI-SPEC §ButtonSecondary).
-   */
+  /** When provided, renders an <a href> instead of <button>. */
   href?: string;
 };
 
+// Ghost variant — raised steel surface + hairline border, neutral text
+// (stylistics from the СибКран handoff). Matches the primary's geometry.
 const SHARED_CLASSES =
-  'h-12 md:h-[52px] min-w-[140px] px-8 rounded-[6px] text-[16px] font-bold cursor-pointer transition-colors duration-150 border-2 border-[#F26522]';
+  'inline-flex items-center justify-center gap-2.5 h-12 px-6 text-[0.98rem] font-bold whitespace-nowrap cursor-pointer transition-[transform,background-color,border-color] duration-150';
 
 const FOCUS_RING = {
-  outline: '2px solid #F26522',
+  outline: `2px solid ${STEEL.AMBER}`,
   outlineOffset: '2px',
 } as const;
 
 /**
- * Secondary CTA button — UI-SPEC §ButtonSecondary (Outlined).
- * Transparent background with #F26522 border and text; hover fills with rgba(242,101,34,0.08).
- * 52px desktop / 48px mobile, min-width 140px, 0 32px padding, 6px radius.
- *
- * Pass `href` to render as an <a> link (e.g. «Подробнее о технике» → /catalog/{slug}).
- *
- * Hover is handled via inline style event handlers because Tailwind v4 cannot
- * resolve a CSS-var hover color inside a client component (UI-SPEC Tailwind v4 caveat).
+ * Secondary CTA — neutral "ghost" button (raised surface + border).
+ * Pass `href` to render as an <a> link with the same visual style.
  */
 export function ButtonSecondary({
   children,
@@ -41,13 +38,23 @@ export function ButtonSecondary({
   href,
 }: ButtonSecondaryProps) {
   const sharedProps = {
-    className: `${SHARED_CLASSES} inline-flex items-center justify-center ${className}`,
-    style: { backgroundColor: BG_DEFAULT, color: '#F26522', ...FOCUS_RING },
+    className: `${SHARED_CLASSES} ${className}`,
+    style: {
+      backgroundColor: BG_DEFAULT,
+      color: STEEL.FG,
+      border: `1px solid ${BORDER_DEFAULT}`,
+      borderRadius: '11px',
+      ...FOCUS_RING,
+    },
     onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-      (e.currentTarget as HTMLElement).style.backgroundColor = BG_HOVER;
+      const el = e.currentTarget as HTMLElement;
+      el.style.backgroundColor = BG_HOVER;
+      el.style.borderColor = BORDER_HOVER;
     },
     onMouseLeave: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
-      (e.currentTarget as HTMLElement).style.backgroundColor = BG_DEFAULT;
+      const el = e.currentTarget as HTMLElement;
+      el.style.backgroundColor = BG_DEFAULT;
+      el.style.borderColor = BORDER_DEFAULT;
     },
   };
 
