@@ -21,8 +21,9 @@ import { STEEL } from '@/lib/ui/steel';
 const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: '/', label: 'Главная' },
   { href: '/catalog#crane', label: 'Краны' },
-  { href: '/catalog#drilling', label: 'Буровые установки' },
+  { href: '/catalog#drilling', label: 'Буровые' },
   { href: '/catalog#special', label: 'Спецтехника' },
+  { href: '/catalog#calculator', label: 'Калькулятор' },
   { href: '/#contacts', label: 'Контакты' },
 ];
 
@@ -68,7 +69,7 @@ export function Header() {
       setActiveHash(null);
       return;
     }
-    const ids = ['crane', 'drilling', 'special'];
+    const ids = ['crane', 'drilling', 'special', 'calculator'];
     const TRIGGER_LINE = 100;
     let raf = 0;
     const compute = () => {
