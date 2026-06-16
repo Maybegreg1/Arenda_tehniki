@@ -61,7 +61,7 @@ export default function CatalogPage() {
             Каталог техники
           </span>
           <h1
-            className="rise-in font-display text-[clamp(34px,6vw,60px)] font-bold uppercase leading-[1.02] mt-4 max-w-[18ch] text-balance"
+            className="rise-in font-display text-[clamp(34px,6vw,60px)] font-extrabold leading-[1.05] tracking-[-0.02em] mt-4 max-w-[18ch] text-balance"
             style={{ color: STEEL.FG }}
           >
             Тяжёлая строительная техника в аренду
@@ -104,7 +104,7 @@ export default function CatalogPage() {
                 </span>
                 <div className="flex items-baseline gap-3">
                   <h2
-                    className="font-display text-[clamp(22px,3.4vw,30px)] font-semibold uppercase leading-none"
+                    className="font-display text-[clamp(22px,3.4vw,30px)] font-bold tracking-[-0.02em] leading-[1.05]"
                     style={{ color: STEEL.FG }}
                   >
                     {label}

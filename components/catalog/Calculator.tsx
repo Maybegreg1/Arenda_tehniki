@@ -210,7 +210,7 @@ export function Calculator() {
                   aria-disabled="true"
                   aria-describedby="calc-cta-hint"
                   onClick={(e) => e.preventDefault()}
-                  className="font-display uppercase tracking-wide w-full h-12 md:h-[52px] px-8 text-[15px] font-semibold inline-flex items-center justify-center"
+                  className="font-display w-full h-12 md:h-[52px] px-8 text-[15px] font-semibold inline-flex items-center justify-center rounded-[11px]"
                   style={{
                     background: STEEL.STEEL,
                     // WCAG 1.4.3: muted text on steel clears 4.5:1; stays focusable (no tabIndex=-1).

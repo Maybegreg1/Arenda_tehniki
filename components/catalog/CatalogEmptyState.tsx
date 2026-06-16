@@ -23,7 +23,7 @@ export function CatalogEmptyState() {
       />
 
       {/* Заголовок */}
-      <h3 className="font-display text-[24px] font-bold uppercase leading-[1.25] text-[#F2F3F5] mb-3">
+      <h3 className="font-display text-[24px] font-extrabold tracking-[-0.02em] leading-[1.25] text-[#F2F3F5] mb-3">
         Техника скоро появится
       </h3>
 

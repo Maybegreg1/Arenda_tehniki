@@ -70,7 +70,7 @@ export default async function EquipmentDetailPage({ params }: Props) {
         <span className="font-display inline-block text-[12px] font-semibold uppercase tracking-[0.1em] px-2.5 py-1 mb-3" style={{ background: STEEL.SECONDARY, color: STEEL.FG }}>
           {TYPE_LABEL[item.type]}
         </span>
-        <h1 className="font-display text-[clamp(28px,5vw,46px)] font-bold uppercase leading-[1.04] text-balance" style={{ color: STEEL.FG }}>
+        <h1 className="font-display text-[clamp(28px,5vw,46px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-balance" style={{ color: STEEL.FG }}>
           {item.name}
         </h1>
         <p className="text-[15px] mt-2" style={{ color: STEEL.MUTED }}>{item.keySpec}</p>
@@ -145,8 +145,8 @@ export default async function EquipmentDetailPage({ params }: Props) {
                 </ButtonPrimary>
                 <Link
                   href="/catalog#calculator"
-                  className="font-display uppercase tracking-wide w-full h-12 md:h-[52px] px-6 text-[15px] font-semibold inline-flex items-center justify-center transition-colors"
-                  style={{ color: STEEL.FG, border: `1px solid ${STEEL.BORDER}` }}
+                  className="font-display w-full h-12 px-6 text-[15px] font-semibold inline-flex items-center justify-center rounded-[11px] transition-colors"
+                  style={{ color: STEEL.FG, background: STEEL.SECONDARY, border: `1px solid ${STEEL.BORDER}` }}
                 >
                   Рассчитать срок аренды
                 </Link>
