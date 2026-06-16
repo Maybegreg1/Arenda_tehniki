@@ -1,80 +1,59 @@
-import { CalendarClock, Wallet, Truck } from 'lucide-react';
 import { STEEL } from './steel-theme';
 
 /**
- * Условия аренды (INFO-01): срок от 1 месяца · предоплата без залога · доставка отдельно.
+ * «Как мы работаем» — 4 шага до техники на объекте (стилистика «СибКран»).
  */
 
-const TERMS = [
-  {
-    icon: CalendarClock,
-    title: 'Срок аренды — от 1 месяца',
-    text: 'Минимальный период аренды — один месяц. Оптимально для этапов крупных объектов и вахтовых работ.',
-  },
-  {
-    icon: Wallet,
-    title: 'Предоплата, без залога',
-    text: 'Работаем по предоплате без обеспечительного депозита. Условия фиксируются в договоре заранее.',
-  },
-  {
-    icon: Truck,
-    title: 'Доставка — отдельно',
-    text: 'Доставку техники на объект организуем отдельно силами привлечённого транспорта. Рассчитаем заранее.',
-  },
+const STEPS = [
+  { n: '01', title: 'Заявка', text: 'Оставляете заявку на сайте или звоните. Уточняем задачу, объём и сроки.' },
+  { n: '02', title: 'Расчёт', text: 'Подбираем технику и считаем стоимость аренды в течение рабочего дня.' },
+  { n: '03', title: 'Договор', text: 'Заключаем договор и согласуем понятные условия предоплаты — без залога.' },
+  { n: '04', title: 'Доставка', text: 'Доставляем технику на площадку. При поломке привозим замену.' },
 ] as const;
 
 export function TermsDark() {
   return (
     <section
-      id="terms"
-      style={{ background: STEEL.BG, borderBottom: `1px solid ${STEEL.BORDER}` }}
-      className="py-20"
+      id="usloviya"
+      className="scroll-anchor py-24"
+      style={{ background: STEEL.CARD, borderTop: `1px solid ${STEEL.BORDER}`, borderBottom: `1px solid ${STEEL.BORDER}` }}
     >
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <span
-              className="font-display text-sm font-semibold uppercase tracking-[0.18em]"
-              style={{ color: STEEL.AMBER }}
-            >
-              Условия аренды
-            </span>
-            <h2
-              className="font-display mt-4 text-3xl font-bold uppercase leading-tight tracking-tight text-balance sm:text-4xl"
-              style={{ color: STEEL.FG }}
-            >
-              Прозрачно и без скрытых платежей
-            </h2>
-            <p className="mt-5 text-base leading-relaxed" style={{ color: STEEL.MUTED }}>
-              Понятные правила с первого договора. Точные ставки и условия по вашей технике сообщим
-              после короткого разговора.
-            </p>
-          </div>
-
-          <div
-            className="grid gap-px overflow-hidden sm:grid-cols-3 lg:col-span-8"
-            style={{ border: `1px solid ${STEEL.BORDER}`, background: STEEL.BORDER }}
+      <div className="mx-auto max-w-[1400px] px-4 md:px-6">
+        <div className="mb-11 max-w-[720px]">
+          <span className="eyebrow">Как мы работаем</span>
+          <h2
+            className="mt-3.5 max-w-[18ch] text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.02em]"
+            style={{ color: STEEL.FG }}
           >
-            {TERMS.map((item) => (
-              <div key={item.title} className="flex flex-col p-7" style={{ background: STEEL.CARD }}>
-                <span
-                  className="flex h-12 w-12 items-center justify-center"
-                  style={{ background: STEEL.SECONDARY, color: STEEL.AMBER }}
-                >
-                  <item.icon className="h-6 w-6" />
-                </span>
-                <h3
-                  className="font-display mt-5 text-lg font-semibold uppercase leading-tight tracking-wide"
-                  style={{ color: STEEL.FG }}
-                >
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: STEEL.MUTED }}>
-                  {item.text}
-                </p>
+            Четыре шага до техники на объекте
+          </h2>
+        </div>
+
+        <div className="grid gap-x-0 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map((s) => (
+            <div key={s.n} className="lg:px-7">
+              <div
+                className="mb-5 grid place-items-center text-[1.5rem] font-semibold"
+                style={{
+                  width: '54px',
+                  height: '54px',
+                  borderRadius: '13px',
+                  background: STEEL.BG,
+                  border: `1px solid ${STEEL.BORDER}`,
+                  color: STEEL.AMBER,
+                  fontFamily: 'var(--font-plex-mono), monospace',
+                }}
+              >
+                {s.n}
               </div>
-            ))}
-          </div>
+              <h3 className="text-[1.12rem] font-extrabold tracking-[-0.01em]" style={{ color: STEEL.FG }}>
+                {s.title}
+              </h3>
+              <p className="mt-2.5 text-[0.93rem] text-pretty" style={{ color: STEEL.MUTED }}>
+                {s.text}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

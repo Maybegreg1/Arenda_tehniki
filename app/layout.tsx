@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Oswald } from 'next/font/google';
+import { Manrope, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -7,18 +7,23 @@ import { ModalRoot } from '@/components/modal/ModalRoot';
 
 // next/font/google self-hosts both families at build time — zero runtime request to Google.
 // cyrillic subset is required for Russian copy; display: swap prevents FOIT (Pitfall 4).
-const inter = Inter({
+
+// Manrope — modern engineered grotesque. Single family for body + headings
+// (weights up to 800) — replaces the old Oswald/Inter pair, removes the
+// condensed all-caps "heavy" look (brand voice: engineered, premium, calm).
+const manrope = Manrope({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-inter',
+  variable: '--font-manrope',
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
 });
 
-// Oswald — condensed industrial grotesque used for display headings + numeric readouts.
-// Full Cyrillic support; evokes construction/equipment signage (brand voice: engineered, heavy).
-const oswald = Oswald({
+// IBM Plex Mono — technical accent face for eyebrows, field labels and numeric
+// stats (gives the engineering-grade feel). Cyrillic subset for Russian eyebrows.
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin', 'cyrillic'],
-  variable: '--font-oswald',
-  weight: ['500', '600', '700'],
+  variable: '--font-plex-mono',
+  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
@@ -33,9 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   // lang="ru" for Yandex indexing + screen readers (Pitfall 5).
-  // inter.variable on <html> exposes --font-inter; @theme inline maps it to font-sans.
+  // font variables on <html>; @theme inline maps --font-manrope → font-sans/display
+  // and --font-plex-mono → font-mono.
   return (
-    <html lang="ru" className={`${inter.variable} ${oswald.variable}`} style={{ colorScheme: 'dark' }}>
+    <html lang="ru" className={`${manrope.variable} ${plexMono.variable}`} style={{ colorScheme: 'dark' }}>
       <body className="font-sans antialiased bg-[#16181D] text-[#F2F3F5]">
         <Header />
         {children}

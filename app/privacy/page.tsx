@@ -22,7 +22,7 @@ export function generateMetadata(): Metadata {
 
 export default function PrivacyPage() {
   return (
-    <main className="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-12 md:pt-[48px] pb-16 md:pb-[64px]">
+    <main className="w-full max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-[48px] pb-16 md:pb-[64px]">
       <div className="max-w-[800px]">
 
         {/* Back link */}

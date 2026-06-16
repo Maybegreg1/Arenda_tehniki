@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Calculator } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { STEEL } from './steel-theme';
 
 /**
- * Превью каталога — 3 категории-карточки со ссылками на реальные якоря /catalog.
- * Изображения — временные (из v0); под замену на реальные фото парка.
+ * Каталог-превью — 3 направления карточками со спец-списками (стилистика «СибКран»).
+ * Изображения временные; ссылки ведут на реальный каталог (/catalog#<тип>).
  */
 
 const CATALOG = [
@@ -13,75 +13,69 @@ const CATALOG = [
     id: 'crane',
     href: '/catalog#crane',
     name: 'Гусеничные краны',
-    spec: 'Грузоподъёмность до 250 т',
-    text: 'Краны для монтажа металлоконструкций, обустройства кустовых площадок и тяжёлого подъёма.',
+    tag: '// до 250 т',
     image: '/images/crane.png',
-    tags: ['Монтаж', 'Нефтегаз', 'Инфраструктура'],
+    cta: 'Запросить кран',
+    specs: [
+      { k: 'Грузоподъёмность', v: 'до 250 т' },
+      { k: 'Тип', v: 'гусеничный' },
+      { k: 'Монтаж · подъём', v: 'тяжёлых грузов' },
+    ],
   },
   {
     id: 'drilling',
     href: '/catalog#drilling',
     name: 'Буровые установки',
-    spec: 'Глубина бурения до 60 м',
-    text: 'Установки для свайных полей, фундаментов и инженерных изысканий в сложных грунтах.',
+    tag: '// сваи · геология',
     image: '/images/drill-rig.png',
-    tags: ['Сваи', 'Фундаменты', 'Изыскания'],
+    cta: 'Запросить буровую',
+    specs: [
+      { k: 'Назначение', v: 'сваи · разведка' },
+      { k: 'Грунты', v: 'любой сложности' },
+      { k: 'Оператор', v: 'по запросу' },
+    ],
   },
   {
     id: 'special',
     href: '/catalog#special',
     name: 'Спецтехника',
-    spec: 'Экскаваторы и бульдозеры',
-    text: 'Земляные работы, планировка и подготовка площадок под строительство и инфраструктуру.',
+    tag: '// земляные работы',
     image: '/images/special.png',
-    tags: ['Земляные работы', 'Планировка', 'Дороги'],
+    cta: 'Запросить технику',
+    specs: [
+      { k: 'Экскаваторы', v: 'гусеничные' },
+      { k: 'Бульдозеры', v: 'разных классов' },
+      { k: 'Работы', v: 'земляные · планировка' },
+    ],
   },
 ] as const;
 
 export function CatalogTeaser() {
   return (
-    <section
-      id="catalog"
-      style={{ background: STEEL.SECONDARY, borderBottom: `1px solid ${STEEL.BORDER}` }}
-      className="py-20"
-    >
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <span
-              className="font-display text-sm font-semibold uppercase tracking-[0.18em]"
-              style={{ color: STEEL.AMBER }}
-            >
-              Парк техники
-            </span>
-            <h2
-              className="font-display mt-4 text-3xl font-bold uppercase leading-tight tracking-tight text-balance sm:text-4xl"
-              style={{ color: STEEL.FG }}
-            >
-              Каталог — от кранов до спецтехники
-            </h2>
-          </div>
-          <Link
-            href="/catalog"
-            className="inline-flex items-center gap-2 self-start font-display text-sm font-semibold uppercase tracking-wide transition-colors sm:self-auto"
+    <section id="tehnika" className="scroll-anchor pb-24" style={{ background: STEEL.BG }}>
+      <div className="mx-auto max-w-[1400px] px-4 md:px-6">
+        <div className="mb-11 max-w-[720px]">
+          <span className="eyebrow">Каталог техники</span>
+          <h2
+            className="mt-3.5 max-w-[18ch] text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.02em]"
             style={{ color: STEEL.FG }}
           >
-            Весь каталог
-            <ArrowUpRight className="h-4 w-4" style={{ color: STEEL.AMBER }} />
-          </Link>
+            Что можно арендовать
+          </h2>
+          <p className="mt-4 text-[1.05rem] text-pretty" style={{ color: STEEL.MUTED }}>
+            Три ключевых направления. По каждой позиции подберём модель под задачу и площадку.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {CATALOG.map((item) => (
-            <article
+            <Link
               key={item.id}
-              className="group flex flex-col border border-[#383C45] transition-[border-color,transform] duration-200 ease-out hover:border-[#5A6470] hover:-translate-y-1"
+              href={item.href}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#383C45] transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-[#4B505B]"
               style={{ background: STEEL.CARD }}
             >
-              <div
-                className="relative aspect-[4/3] overflow-hidden"
-                style={{ background: STEEL.STEEL }}
-              >
+              <div className="relative aspect-[4/3]" style={{ borderBottom: `1px solid ${STEEL.BORDER}`, background: STEEL.STEEL }}>
                 <Image
                   src={item.image}
                   alt={item.name}
@@ -89,46 +83,50 @@ export function CatalogTeaser() {
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                 />
                 <span
-                  className="absolute left-0 top-4 px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide"
-                  style={{ background: STEEL.AMBER, color: STEEL.AMBER_INK }}
+                  className="absolute left-3.5 top-3.5 px-2.5 py-[5px] text-[0.68rem] tracking-[0.08em]"
+                  style={{
+                    color: STEEL.AMBER,
+                    background: 'rgba(22,24,29,.7)',
+                    border: `1px solid ${STEEL.BORDER}`,
+                    borderRadius: '7px',
+                    fontFamily: 'var(--font-plex-mono), monospace',
+                  }}
                 >
-                  {item.spec}
+                  {item.tag}
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
-                <h3
-                  className="font-display text-xl font-semibold uppercase tracking-wide"
-                  style={{ color: STEEL.FG }}
-                >
+              <div className="flex flex-1 flex-col p-[22px]">
+                <h3 className="text-[1.18rem] font-extrabold tracking-[-0.02em]" style={{ color: STEEL.FG }}>
                   {item.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: STEEL.MUTED }}>
-                  {item.text}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 text-xs font-medium"
-                      style={{ border: `1px solid ${STEEL.BORDER}`, color: STEEL.MUTED }}
+                <ul className="mt-3.5 flex flex-col gap-2">
+                  {item.specs.map((s) => (
+                    <li
+                      key={s.k}
+                      className="flex justify-between pb-[7px] text-[0.86rem]"
+                      style={{
+                        borderBottom: `1px dashed ${STEEL.BORDER}`,
+                        color: STEEL.MUTED,
+                        fontFamily: 'var(--font-plex-mono), monospace',
+                      }}
                     >
-                      {tag}
-                    </span>
+                      {s.k}
+                      <b className="font-sans font-semibold" style={{ color: STEEL.FG }}>
+                        {s.v}
+                      </b>
+                    </li>
                   ))}
-                </div>
-
-                <Link
-                  href={item.href}
-                  className="mt-6 inline-flex items-center justify-center gap-2 px-4 py-3 font-display text-sm font-semibold uppercase tracking-wide transition-colors"
-                  style={{ border: `1px solid ${STEEL.BORDER}`, background: STEEL.SECONDARY, color: STEEL.FG }}
+                </ul>
+                <span
+                  className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.92rem] font-bold"
+                  style={{ color: STEEL.AMBER }}
                 >
-                  <Calculator className="h-4 w-4" style={{ color: STEEL.AMBER }} />
-                  Узнать стоимость
-                </Link>
+                  {item.cta}
+                  <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

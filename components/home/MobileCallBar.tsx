@@ -4,28 +4,34 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/leads/constants
 import { STEEL } from './steel-theme';
 
 /**
- * Фиксированная нижняя панель на мобильных: «Позвонить» + «Оставить заявку».
- * Рендерится только на главной (Phase 5 PoC). md+ скрыта.
+ * Фиксированная нижняя панель на мобильных: «Позвонить» + «Оставить заявку»
+ * (стилистика «СибКран» — скруглённые кнопки на blur-подложке). md+ скрыта.
  */
 
 export function MobileCallBar() {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 md:hidden"
-      style={{ borderTop: `1px solid ${STEEL.BORDER}`, background: 'rgba(22,24,29,0.97)' }}
+      className="fixed inset-x-0 bottom-0 z-50 flex gap-2.5 px-3.5 py-3 md:hidden"
+      style={{
+        background: 'rgba(20,22,27,0.94)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop: `1px solid ${STEEL.BORDER}`,
+        paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))',
+      }}
     >
       <a
         href={`tel:${CONTACT_PHONE_E164}`}
-        className="flex items-center justify-center gap-2 py-3.5 font-display text-sm font-semibold uppercase tracking-wide"
-        style={{ borderRight: `1px solid ${STEEL.BORDER}`, color: STEEL.FG }}
+        className="flex flex-1 items-center justify-center gap-2 py-3.5 text-[0.95rem] font-bold"
+        style={{ background: STEEL.SECONDARY, color: STEEL.FG, border: `1px solid ${STEEL.BORDER}`, borderRadius: '11px' }}
       >
-        <Phone className="h-4 w-4" style={{ color: STEEL.AMBER }} />
+        <Phone className="h-[18px] w-[18px]" />
         Позвонить
       </a>
       <Link
         href="/#request"
-        className="flex items-center justify-center py-3.5 font-display text-sm font-semibold uppercase tracking-wide"
-        style={{ background: STEEL.AMBER, color: STEEL.AMBER_INK }}
+        className="flex flex-1 items-center justify-center py-3.5 text-[0.95rem] font-bold"
+        style={{ background: STEEL.AMBER, color: STEEL.AMBER_INK, borderRadius: '11px' }}
       >
         Оставить заявку
       </Link>

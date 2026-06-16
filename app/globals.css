@@ -5,9 +5,11 @@
    :root mirrors them as real CSS custom properties so var(--color-*) resolves
    inside client components and arbitrary values (Pitfall 2). */
 @theme inline {
-  --font-sans: var(--font-inter);
-  /* Display family — Oswald (condensed industrial), headings + numeric readouts. */
-  --font-display: var(--font-oswald);
+  /* Manrope — single grotesk for body + headings (engineered, calm, premium). */
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-manrope);
+  /* IBM Plex Mono — eyebrows, field labels, numeric stats (technical accent). */
+  --font-mono: var(--font-plex-mono);
 
   /* Project palette — UI-SPEC Color table (Phase 1) */
   --color-primary: #0F2A47;
@@ -51,7 +53,8 @@
   --color-stripe: #EEF1F5;
   --color-accent-hover: #D4541A;
 
-  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-manrope: 'Manrope', system-ui, sans-serif;
+  --font-plex-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 }
 
 /* Minimal base reset — global background/text are applied in layout.tsx via
@@ -230,6 +233,53 @@ dialog.callback-modal[open] {
   background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 4px 4px;
 }
+
+/* ============================================================
+   Phase 6 — "СибКран" combine: engineered grotesk system
+   (Manrope + IBM Plex Mono). Stylistics adopted from the
+   claude.ai/design handoff, наложены на наш бэкенд.
+   ============================================================ */
+
+/* Eyebrow — mono caps с янтарной чертой, маркер секций. */
+.eyebrow {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f5a623;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: #f5a623;
+  display: inline-block;
+}
+.eyebrow.center {
+  justify-content: center;
+}
+
+/* Hero blueprint — чертёжная сетка 46px с радиальной маской (верх-лево). */
+.hero-blueprint {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(120% 90% at 28% 0%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+  mask-image: radial-gradient(120% 90% at 28% 0%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+}
+
+/* FAQ-аккордеон — анимация высоты (max-height управляется в React). */
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+/* Tabular figures для счётчиков статистики уже есть (.tnum). */
 
 /* Мгновенное открытие при prefers-reduced-motion (a11y) */
 @media (prefers-reduced-motion: reduce) {

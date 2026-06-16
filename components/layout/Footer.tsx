@@ -1,109 +1,147 @@
 /**
- * Footer — full implementation (plan 01-03).
+ * Footer — Server Component (no interactivity; never add 'use client').
+ * Стилистика «СибКран»: бейдж-бренд + tagline, колонки с mono-заголовками,
+ * нижняя строка с копирайтом и ссылкой на политику (152-ФЗ).
  *
- * Server Component (no interactivity) — there is no client directive here, and one
- * must never be added. It renders static markup: a 3-column desktop body
- * (brand+tagline, nav links, contacts+CTA) that stacks to a single column on
- * mobile, plus a darker copyright bottom bar.
- *
- * Color reservation (UI-SPEC §Color): orange #F26522 is reserved for the CTA button
- * only — every other element uses navy / muted / white. Contact links (tel:/mailto:)
- * are muted (#8899AA), NOT orange. Colors are applied via hardcoded hex (Tailwind
- * arbitrary values + inline style), never the CSS-variable arbitrary class syntax,
- * per the Tailwind v4 caveat (UI-SPEC + RESEARCH Pitfall 2).
- *
- * app/layout.tsx imports this as `{ Footer }` — that wiring is final (plan 01-01).
+ * Контакты и ссылки — из единого источника (lib/leads/constants.ts).
+ * Цвета — hardcoded hex (Tailwind v4 caveat). Бренд-лого — плейсхолдер.
  */
 import Link from 'next/link';
-import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
-import {
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_E164,
-  CONTACT_EMAIL,
-} from '@/lib/leads/constants';
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/leads/constants';
 import { STEEL } from '@/lib/ui/steel';
 
-// Footer nav — clean (D-20): no /about (deferred), Контакты → /#contacts anchor.
-const FOOTER_NAV_LINKS = [
-  { href: '/', label: 'Главная' },
-  { href: '/catalog', label: 'Каталог техники' },
-  { href: '/#contacts', label: 'Контакты' },
+const COLS = [
+  {
+    title: 'Техника',
+    links: [
+      { href: '/catalog#crane', label: 'Гусеничные краны' },
+      { href: '/catalog#drilling', label: 'Буровые установки' },
+      { href: '/catalog#special', label: 'Экскаваторы · бульдозеры' },
+    ],
+  },
+  {
+    title: 'Компания',
+    links: [
+      { href: '/#pochemu', label: 'Почему мы' },
+      { href: '/#usloviya', label: 'Условия аренды' },
+      { href: '/#contacts', label: 'География' },
+      { href: '/#faq', label: 'Вопросы' },
+    ],
+  },
 ] as const;
 
 export function Footer() {
   return (
     <footer style={{ background: STEEL.BG, borderTop: `1px solid ${STEEL.BORDER}` }}>
-      {/* Main footer body — layout container: max 1200px, 16px / 32px side padding,
-          48px desktop / 32px mobile vertical padding (UI-SPEC §Footer Structure). */}
-      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8 py-8 md:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {/* Column 1 — brand + tagline */}
-          <div>
-            <p className="font-display text-[20px] font-bold uppercase tracking-[0.02em] mb-2" style={{ color: STEEL.FG }}>
-              Спецтехника<span style={{ color: STEEL.AMBER }}> ·</span>
-            </p>
-            <p className="text-[14px] leading-[1.4]" style={{ color: STEEL.MUTED }}>
-              Аренда тяжёлой техники в Западной Сибири, Казахстане и Якутии
+      <div className="mx-auto w-full max-w-[1400px] px-4 py-14 md:px-6">
+        <div className="flex flex-wrap items-start justify-between gap-10">
+          {/* Brand */}
+          <div className="max-w-[300px]">
+            <Link href="/" className="flex items-center gap-3">
+              <span
+                className="grid h-[42px] w-[42px] place-items-center text-[1.05rem] font-semibold"
+                style={{
+                  background: STEEL.SECONDARY,
+                  border: `1px solid ${STEEL.BORDER}`,
+                  borderRadius: '10px',
+                  fontFamily: 'var(--font-plex-mono), monospace',
+                  letterSpacing: '-0.04em',
+                  position: 'relative',
+                }}
+              >
+                СТ
+                <span
+                  aria-hidden="true"
+                  style={{ position: 'absolute', top: '7px', right: '7px', width: '7px', height: '7px', borderRadius: '2px', background: STEEL.AMBER }}
+                />
+              </span>
+              <span className="leading-none">
+                <span className="block text-[1.18rem] font-extrabold tracking-[-0.02em]" style={{ color: STEEL.FG }}>
+                  Спецтехника
+                </span>
+                <span
+                  className="mt-[3px] block text-[0.66rem] uppercase tracking-[0.12em]"
+                  style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+                >
+                  аренда спецтехники
+                </span>
+              </span>
+            </Link>
+            <p className="mt-4 text-[0.88rem]" style={{ color: STEEL.MUTED }}>
+              Аренда гусеничных кранов, буровых установок и спецтехники по Западной Сибири, Казахстану
+              и Якутии.
             </p>
           </div>
 
-          {/* Column 2 — navigation (repeats header nav) */}
-          <nav aria-label="Навигация в подвале">
-            <ul className="flex flex-col gap-3">
-              {FOOTER_NAV_LINKS.map(({ href, label }) => (
-                <li key={href}>
+          {/* Link columns */}
+          <div className="flex flex-wrap gap-x-14 gap-y-8">
+            {COLS.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <h4
+                  className="mb-4 text-[0.72rem] uppercase tracking-[0.1em]"
+                  style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+                >
+                  {col.title}
+                </h4>
+                {col.links.map((l) => (
                   <Link
-                    href={href}
-                    className="text-[14px] text-white/80 transition-colors duration-100 hover:text-white"
+                    key={l.href + l.label}
+                    href={l.href}
+                    className="mb-[11px] block text-[0.92rem] font-medium transition-colors duration-100 hover:text-[#F5A623]"
+                    style={{ color: STEEL.FG }}
                   >
-                    {label}
+                    {l.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+                ))}
+              </nav>
+            ))}
 
-          {/* Column 3 — contacts + CTA (INFO-03, D-26/D-27).
-              tel: + mailto: use compile-time constants (lib/leads/constants.ts).
-              Color: muted #8899AA (NOT orange — orange reserved for CTA only). */}
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1 text-[14px]">
+            {/* Contacts column */}
+            <div>
+              <h4
+                className="mb-4 text-[0.72rem] uppercase tracking-[0.1em]"
+                style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+              >
+                Контакты
+              </h4>
               <a
                 href={`tel:${CONTACT_PHONE_E164}`}
-                className="transition-colors duration-100 hover:text-white"
-                style={{ color: STEEL.MUTED }}
+                className="mb-[11px] block text-[0.92rem] font-medium transition-colors duration-100 hover:text-[#F5A623]"
+                style={{ color: STEEL.FG }}
               >
                 {CONTACT_PHONE_DISPLAY}
               </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="transition-colors duration-100 hover:text-white"
-                style={{ color: STEEL.MUTED }}
+              <span className="mb-[11px] block text-[0.92rem] font-medium" style={{ color: STEEL.MUTED }}>
+                Пн–Сб · рабочее время
+              </span>
+              <Link
+                href="/#request"
+                className="block text-[0.92rem] font-medium transition-colors duration-100 hover:text-[#F5A623]"
+                style={{ color: STEEL.AMBER }}
               >
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-            <div>
-              <ButtonPrimary href="/#request">Оставить заявку</ButtonPrimary>
+                Оставить заявку
+              </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Copyright bottom bar — full-width strip, slightly darker than the footer body
-          (#0A1F38 = --color-footer-bar token), 40px tall, with a faint top hairline
-          (UI-SPEC §Footer Structure / Copywriting Contract). */}
+      {/* Bottom bar */}
       <div
-        className="flex items-center py-3 pb-[64px] md:py-0 md:h-10 md:pb-0"
-        style={{
-          background: '#101216',
-          borderTop: `1px solid ${STEEL.BORDER}`,
-        }}
+        className="flex items-center pb-[72px] pt-6 md:pb-0 md:h-12"
+        style={{ background: '#101216', borderTop: `1px solid ${STEEL.BORDER}` }}
       >
-        <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8">
-          <p className="text-[14px]" style={{ color: STEEL.MUTED }}>
-            © 2026 Спецтехника. Все права защищены.
-          </p>
+        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 md:px-6">
+          <span className="text-[0.8rem]" style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}>
+            © 2026 Спецтехника · Аренда спецтехники
+          </span>
+          <Link
+            href="/privacy"
+            className="text-[0.8rem] underline underline-offset-2"
+            style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+          >
+            Политика обработки данных (152-ФЗ)
+          </Link>
         </div>
       </div>
     </footer>

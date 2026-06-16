@@ -77,7 +77,7 @@ export function LeadForm() {
     color: STEEL.FG,
     backgroundColor: STEEL.INPUT_BG,
     border: `1px solid ${fieldBorderStyle(fieldName)}`,
-    borderRadius: '2px',
+    borderRadius: '10px',
     padding: '0 16px',
     boxSizing: 'border-box',
     outline: focusedField === fieldName ? `2px solid ${FOCUS_RING_COLOR}` : 'none',
@@ -107,14 +107,17 @@ export function LeadForm() {
     );
   };
 
-  // Стиль лейбла
+  // Стиль лейбла — mono caps (стилистика «СибКран»)
   const labelStyle: React.CSSProperties = {
     display: 'block',
-    fontSize: '14px',
-    fontWeight: 400,
+    fontFamily: 'var(--font-plex-mono), monospace',
+    fontSize: '0.7rem',
+    fontWeight: 500,
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase',
     lineHeight: '1.4',
     color: STEEL.MUTED,
-    marginBottom: '4px',
+    marginBottom: '7px',
   };
 
   // Если успех — показываем FormSuccess (заменяет форму, D-03)
@@ -260,12 +263,10 @@ export function LeadForm() {
           justifyContent: 'center',
           height: '48px',
           minWidth: '160px',
-          padding: '0 32px',
-          borderRadius: '2px',
-          fontSize: '15px',
-          fontWeight: 600,
-          textTransform: 'uppercase',
-          letterSpacing: '0.04em',
+          padding: '0 28px',
+          borderRadius: '11px',
+          fontSize: '0.98rem',
+          fontWeight: 700,
           color: STEEL.AMBER_INK,
           backgroundColor: pending
             ? BG_SUBMIT_PENDING
@@ -276,7 +277,8 @@ export function LeadForm() {
           cursor: pending ? 'not-allowed' : 'pointer',
           outline: `2px solid ${STEEL.AMBER}`,
           outlineOffset: '2px',
-          transition: 'background-color 150ms ease',
+          boxShadow: pending ? 'none' : '0 8px 24px -8px rgba(245,166,35,.5)',
+          transition: 'background-color 150ms ease, box-shadow 150ms ease',
           marginTop: '0',
           opacity: pending ? 0.6 : 1,
         }}

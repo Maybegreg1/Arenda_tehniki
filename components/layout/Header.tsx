@@ -5,19 +5,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { ButtonPrimary } from '@/components/ui/ButtonPrimary';
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/leads/constants';
 import { STEEL } from '@/lib/ui/steel';
 
 /**
- * Header — sticky site header (UI-SPEC §Header Structure, §Nav Link States).
+ * Header — sticky, blurred (stylistics from the СибКран handoff).
  *
- * Client component: useState (scroll shadow, mobile menu) + useEffect (scroll
- * listener, route-change close, Escape close).
+ * Left: badge logo + name. Center: nav. Top-right: phone + amber CTA together.
+ * Below lg: hamburger → steel panel. Keeps scroll-spy on /catalog so the active
+ * category lights up while scrolling.
  *
- * Catalog has only three groups, so they live directly in the nav — no dropdown,
- * no extra click. Desktop (lg+): logo + nav (Главная · Краны · Буровые установки ·
- * Спецтехника · Контакты) + orange CTA. Below lg: hamburger → navy panel.
- *
- * Color reservation (UI-SPEC §Color): #F5A623 only on the CTA and active-nav underline.
+ * Color reservation: #F5A623 only on the badge dot, CTA and active-nav underline.
  */
 
 const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
@@ -25,7 +23,6 @@ const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: '/catalog#crane', label: 'Краны' },
   { href: '/catalog#drilling', label: 'Буровые установки' },
   { href: '/catalog#special', label: 'Спецтехника' },
-  // /#contacts — homepage anchor (D-20); no prefetch workaround needed (real target)
   { href: '/#contacts', label: 'Контакты' },
 ];
 
@@ -41,15 +38,15 @@ export function Header() {
   // Scroll-spy: на /catalog подсвечиваем категорию, секция которой сейчас вверху.
   const [activeHash, setActiveHash] = useState<string | null>(null);
 
-  // Scroll shadow — passive listener for performance.
+  // Scroll shadow / border — passive listener for performance.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the mobile menu on route change (App Router keeps layout mounted, Pitfall 6).
+  // Close the mobile menu on route change (App Router keeps layout mounted).
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
@@ -64,16 +61,15 @@ export function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  // Scroll-spy on /catalog — active category = the last section whose top has
-  // crossed a trigger line just below the sticky header. rAF-throttled scroll
-  // listener; only attaches on the catalog route.
+  // Scroll-spy on /catalog — active = last section whose top crossed a trigger
+  // line just below the sticky header. rAF-throttled; only on the catalog route.
   useEffect(() => {
     if (pathname !== '/catalog') {
       setActiveHash(null);
       return;
     }
     const ids = ['crane', 'drilling', 'special'];
-    const TRIGGER_LINE = 100; // px from viewport top (just below the 72px header)
+    const TRIGGER_LINE = 100;
     let raf = 0;
     const compute = () => {
       raf = 0;
@@ -95,8 +91,6 @@ export function Header() {
     };
   }, [pathname]);
 
-  // Active-link resolution: catalog anchors light up via scroll-spy; everything
-  // else by exact pathname match.
   const isActive = (href: string): boolean => {
     if (pathname === '/catalog' && href.startsWith('/catalog#')) {
       return activeHash !== null && href === `/catalog${activeHash}`;
@@ -106,79 +100,124 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 h-[60px] lg:h-[72px] transition-shadow duration-300"
+      className="sticky top-0 z-50"
       style={{
-        background: STEEL.BG,
-        boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.45)' : 'none',
-        borderBottom: `1px solid ${STEEL.BORDER}`,
+        background: scrolled ? 'rgba(20,22,27,0.9)' : 'rgba(22,24,29,0.72)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+        borderBottom: `1px solid ${scrolled ? STEEL.BORDER : 'transparent'}`,
+        transition: 'background 300ms, border-color 300ms',
       }}
     >
-      <div className="w-full max-w-[1200px] mx-auto px-4 lg:px-8 h-full flex items-center justify-between gap-4">
-        {/* Logo — text placeholder for Phase 1. */}
-        <Link
-          href="/"
-          className="flex items-baseline gap-2 text-white shrink-0"
-          aria-label="На главную — аренда строительной техники"
-        >
-          <span className="font-display text-[20px] lg:text-[22px] font-bold uppercase tracking-[0.02em] leading-none">
-            Спецтехника
-          </span>
+      <div className="mx-auto flex h-[72px] max-w-[1400px] items-center gap-7 px-4 lg:px-6">
+        {/* Brand — badge + name (logo still a placeholder pending client) */}
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Спецтехника — на главную">
           <span
-            className="hidden sm:inline-block h-2 w-2 rounded-[1px]"
-            style={{ background: ACCENT }}
-            aria-hidden="true"
-          />
+            className="grid h-[42px] w-[42px] place-items-center text-[1.05rem] font-semibold"
+            style={{
+              background: STEEL.SECONDARY,
+              border: `1px solid ${STEEL.BORDER}`,
+              borderRadius: '10px',
+              fontFamily: 'var(--font-plex-mono), monospace',
+              letterSpacing: '-0.04em',
+              position: 'relative',
+            }}
+          >
+            СТ
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: '7px',
+                right: '7px',
+                width: '7px',
+                height: '7px',
+                borderRadius: '2px',
+                background: ACCENT,
+              }}
+            />
+          </span>
+          <span className="leading-none">
+            <span className="block text-[1.18rem] font-extrabold tracking-[-0.02em]" style={{ color: STEEL.FG }}>
+              Спецтехника
+            </span>
+            <span
+              className="mt-[3px] block text-[0.66rem] uppercase tracking-[0.12em]"
+              style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+            >
+              аренда техники
+            </span>
+          </span>
         </Link>
 
         {/* Desktop nav (lg+) */}
-        <nav className="hidden lg:flex items-center gap-x-6 xl:gap-x-7" aria-label="Основная навигация">
+        <nav className="mx-auto hidden items-center gap-7 lg:flex" aria-label="Основная навигация">
           {NAV_LINKS.map(({ href, label }) => (
             <DesktopLink key={href} href={href} label={label} active={isActive(href)} />
           ))}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden lg:block shrink-0">
-          <ButtonPrimary href="/#request">Оставить заявку</ButtonPrimary>
-        </div>
+        {/* Right cluster — phone + CTA together */}
+        <div className="ml-auto flex shrink-0 items-center gap-4 lg:ml-0">
+          <a
+            href={`tel:${CONTACT_PHONE_E164}`}
+            className="hidden flex-col items-end leading-[1.15] lg:flex"
+            aria-label={`Позвонить ${CONTACT_PHONE_DISPLAY}`}
+          >
+            <span className="text-[1.02rem] font-bold tracking-[0.01em]" style={{ color: STEEL.FG }}>
+              {CONTACT_PHONE_DISPLAY}
+            </span>
+            <span
+              className="text-[0.64rem] uppercase tracking-[0.06em]"
+              style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+            >
+              звонок · whatsapp
+            </span>
+          </a>
+          <div className="hidden lg:block">
+            <ButtonPrimary href="/#request">Оставить заявку</ButtonPrimary>
+          </div>
 
-        {/* Mobile/tablet hamburger — 44×44px touch target (WCAG 2.5.5). */}
-        <button
-          type="button"
-          className="lg:hidden flex items-center justify-center w-11 h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
-          style={{ color: '#FFFFFF' }}
-          aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          {/* Mobile/tablet hamburger — 44×44px touch target (WCAG 2.5.5). */}
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center lg:hidden"
+            style={{ background: STEEL.SECONDARY, border: `1px solid ${STEEL.BORDER}`, borderRadius: '10px', color: STEEL.FG }}
+            aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile/tablet dropdown — full-width navy panel, stacked links + CTA. */}
+      {/* Mobile/tablet dropdown */}
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden absolute top-full left-0 right-0"
+          className="lg:hidden"
           style={{ background: STEEL.CARD, borderTop: `1px solid ${STEEL.BORDER}` }}
         >
-          <nav className="flex flex-col px-4 py-4 gap-1" aria-label="Мобильная навигация">
+          <nav className="flex flex-col" aria-label="Мобильная навигация">
             {NAV_LINKS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className="py-3 text-[16px] focus-visible:outline-2 focus-visible:outline-[#F5A623]"
-                style={{ color: isActive(href) ? NAV_ACTIVE : NAV_DEFAULT, outlineOffset: '2px' }}
+                className="px-4 py-4 text-[16px] font-semibold focus-visible:outline-2 focus-visible:outline-[#F5A623]"
+                style={{ color: isActive(href) ? NAV_ACTIVE : NAV_DEFAULT, borderBottom: `1px solid ${STEEL.BORDER}` }}
               >
                 {label}
               </Link>
             ))}
-            <div className="mt-4">
-              <ButtonPrimary href="/#request" className="w-full">
-                Оставить заявку
-              </ButtonPrimary>
-            </div>
+            <a
+              href={`tel:${CONTACT_PHONE_E164}`}
+              className="px-4 py-4 text-[16px] font-bold"
+              style={{ color: STEEL.FG }}
+            >
+              {CONTACT_PHONE_DISPLAY}
+            </a>
           </nav>
         </div>
       )}
@@ -194,11 +233,11 @@ function DesktopLink({ href, label, active }: { href: string; label: string; act
   return (
     <Link
       href={href}
-      className="whitespace-nowrap text-[14px] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
+      className="whitespace-nowrap py-1 text-[0.95rem] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5A623]"
       style={
         active
-          ? { color: NAV_ACTIVE, borderBottom: `2px solid ${ACCENT}`, paddingBottom: '2px' }
-          : { color: NAV_DEFAULT, borderBottom: '2px solid transparent', paddingBottom: '2px' }
+          ? { color: NAV_ACTIVE, borderBottom: `2px solid ${ACCENT}` }
+          : { color: NAV_DEFAULT, borderBottom: '2px solid transparent' }
       }
       onMouseEnter={(e) => {
         if (!active) e.currentTarget.style.color = NAV_ACTIVE;

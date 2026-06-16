@@ -55,7 +55,7 @@ export default async function EquipmentDetailPage({ params }: Props) {
   const isStudio = item.photoStyle === 'studio';
 
   return (
-    <main className="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-6 md:pt-10 pb-14 md:pb-20">
+    <main className="w-full max-w-[1400px] mx-auto px-4 md:px-8 pt-6 md:pt-10 pb-14 md:pb-20">
       {/* Breadcrumb */}
       <nav aria-label="Хлебные крошки" className="flex items-center gap-1.5 mb-6 text-[13px]">
         <Link href="/catalog" className="transition-colors hover:text-[#F5A623]" style={{ color: STEEL.MUTED }}>

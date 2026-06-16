@@ -1,126 +1,95 @@
-import { MapPin, Phone, Mail } from 'lucide-react';
-import {
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_E164,
-  CONTACT_EMAIL,
-} from '@/lib/leads/constants';
+import { Phone, Mail } from 'lucide-react';
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_EMAIL } from '@/lib/leads/constants';
+import { CoverageMap, type GeoArc } from '@/components/ui/map';
 import { STEEL } from './steel-theme';
 
 /**
- * География и контакты (INFO-02 + INFO-03).
- * id="contacts" + scroll-anchor — цель навигации /#contacts (offset 96px).
- * Телефон и email — из единого источника lib/leads/constants.ts.
+ * География + контакты (INFO-02 + INFO-03) — стилистика «СибКран»:
+ * точечная карта региона с анимированными дугами слева, список регионов справа.
+ * id="contacts" сохранён — цель навигации /#contacts.
  */
 
-const REGIONS = ['Западная Сибирь', 'Казахстан', 'Якутия'] as const;
-
-const BASES = [
-  { city: 'Омск', region: 'Западная Сибирь' },
-  { city: 'Бестях', region: 'Якутия' },
-  { city: 'Семипалатинск', region: 'Казахстан' },
+const REGIONS = [
+  { name: 'Западная Сибирь', tag: 'база · хаб' },
+  { name: 'Тюменская область', tag: 'выезд' },
+  { name: 'ЯНАО · ХМАО', tag: 'север' },
+  { name: 'Республика Якутия', tag: 'удалённо' },
+  { name: 'Казахстан', tag: 'СНГ' },
 ] as const;
+
+// Дуги: из хаба (Тюмень) в ключевые точки охвата — север, восток, юг.
+const HUB: GeoArc['start'] = { lat: 57.15, lng: 65.53, label: 'Тюмень' };
+const GEO_ARCS: GeoArc[] = [
+  { start: HUB, end: { lat: 66.53, lng: 66.6, label: 'Салехард' } },
+  { start: HUB, end: { lat: 62.03, lng: 129.73, label: 'Якутск' } },
+  { start: HUB, end: { lat: 51.17, lng: 71.43, label: 'Астана', pos: 'bottom' } },
+];
 
 export function GeographyDark() {
   return (
-    <section
-      id="contacts"
-      className="scroll-anchor py-20"
-      style={{ background: STEEL.STEEL, borderBottom: `1px solid ${STEEL.BORDER}` }}
-      aria-label="География и контакты"
-    >
-      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
-          {/* Левая колонка — текст + регионы + контакты */}
-          <div>
-            <span
-              className="font-display text-sm font-semibold uppercase tracking-[0.18em]"
-              style={{ color: STEEL.AMBER }}
-            >
-              География работы
-            </span>
-            <h2
-              className="font-display mt-4 text-3xl font-bold uppercase leading-tight tracking-tight text-balance sm:text-4xl"
-              style={{ color: STEEL.FG }}
-            >
-              Базы техники рядом с вашим объектом
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed" style={{ color: STEEL.MUTED }}>
-              Обслуживаем регионы Западной Сибири, Казахстана и Якутии. Собственные базы сокращают
-              сроки подачи техники на объект.
-            </p>
+    <section id="contacts" className="scroll-anchor py-24" style={{ background: STEEL.BG }} aria-label="География и контакты">
+      <div className="mx-auto max-w-[1400px] px-4 md:px-6">
+        <div className="mb-11 max-w-[720px]">
+          <span className="eyebrow">География</span>
+          <h2
+            className="mt-3.5 max-w-[18ch] text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.1] tracking-[-0.02em]"
+            style={{ color: STEEL.FG }}
+          >
+            Работаем по Сибири и СНГ
+          </h2>
+          <p className="mt-4 text-[1.05rem] text-pretty" style={{ color: STEEL.MUTED }}>
+            Понимаем северную и удалённую логистику — доставляем технику туда, где сложно работать
+            другим.
+          </p>
+        </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          {/* Точечная карта с анимированными дугами */}
+          <CoverageMap arcs={GEO_ARCS} />
+
+          {/* Список регионов + контакты */}
+          <div>
+            <ul className="flex flex-col gap-3.5">
               {REGIONS.map((r) => (
-                <span
-                  key={r}
-                  className="font-display px-4 py-2 text-sm font-semibold uppercase tracking-wide"
-                  style={{ border: `1px solid ${STEEL.BORDER}`, background: STEEL.CARD, color: STEEL.FG }}
+                <li
+                  key={r.name}
+                  className="flex items-center gap-3.5 px-[18px] py-3.5"
+                  style={{ background: STEEL.CARD, border: `1px solid ${STEEL.BORDER}`, borderRadius: '12px' }}
                 >
-                  {r}
-                </span>
+                  <span
+                    className="shrink-0"
+                    style={{
+                      width: '10px',
+                      height: '10px',
+                      borderRadius: '50%',
+                      background: STEEL.AMBER,
+                      boxShadow: '0 0 0 4px rgba(245,166,35,.15)',
+                    }}
+                  />
+                  <b className="text-[1rem] font-bold" style={{ color: STEEL.FG }}>
+                    {r.name}
+                  </b>
+                  <span
+                    className="ml-auto text-[0.84rem]"
+                    style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+                  >
+                    {r.tag}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             {/* Контакты (INFO-03) */}
-            <div
-              className="mt-8 flex flex-col gap-3 pt-6"
-              style={{ borderTop: `1px solid ${STEEL.BORDER}` }}
-            >
-              <a
-                href={`tel:${CONTACT_PHONE_E164}`}
-                className="inline-flex items-center gap-3 font-display text-2xl font-bold tracking-wide transition-colors"
-                style={{ color: STEEL.FG }}
-              >
+            <div className="mt-6 flex flex-col gap-3 pt-6" style={{ borderTop: `1px solid ${STEEL.BORDER}` }}>
+              <a href={`tel:${CONTACT_PHONE_E164}`} className="inline-flex items-center gap-3 text-[1.5rem] font-extrabold tracking-[0.01em]" style={{ color: STEEL.FG }}>
                 <Phone className="h-6 w-6" style={{ color: STEEL.AMBER }} />
                 {CONTACT_PHONE_DISPLAY}
               </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-3 text-base transition-colors"
-                style={{ color: STEEL.MUTED }}
-              >
+              <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-3 text-[1rem]" style={{ color: STEEL.MUTED }}>
                 <Mail className="h-5 w-5" style={{ color: STEEL.AMBER }} />
                 {CONTACT_EMAIL}
               </a>
             </div>
-          </div>
-
-          {/* Правая колонка — список баз */}
-          <div
-            className="grid gap-px overflow-hidden"
-            style={{ border: `1px solid ${STEEL.BORDER}`, background: STEEL.BORDER }}
-          >
-            {BASES.map((base, i) => (
-              <div
-                key={base.city}
-                className="flex items-center gap-5 p-6"
-                style={{ background: STEEL.CARD }}
-              >
-                <span
-                  className="font-display text-2xl font-bold tnum"
-                  style={{ color: STEEL.AMBER }}
-                >
-                  0{i + 1}
-                </span>
-                <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center"
-                  style={{ background: STEEL.SECONDARY, color: STEEL.AMBER }}
-                >
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3
-                    className="font-display text-xl font-semibold uppercase tracking-wide"
-                    style={{ color: STEEL.FG }}
-                  >
-                    {base.city}
-                  </h3>
-                  <p className="text-sm" style={{ color: STEEL.MUTED }}>
-                    {base.region}
-                  </p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

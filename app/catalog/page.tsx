@@ -52,7 +52,7 @@ export default function CatalogPage() {
           style={{ background: 'radial-gradient(circle, rgba(245,166,35,0.16) 0%, rgba(245,166,35,0) 70%)' }}
           aria-hidden="true"
         />
-        <div className="relative w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-12 md:pt-20 pb-10 md:pb-14">
+        <div className="relative w-full max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-20 pb-10 md:pb-14">
           <span
             className="rise-in inline-flex items-center gap-2 font-display text-[12px] font-semibold uppercase tracking-[0.16em]"
             style={{ color: STEEL.AMBER }}
@@ -87,7 +87,7 @@ export default function CatalogPage() {
       </section>
 
       {/* ---------- Группы + калькулятор ---------- */}
-      <main className="w-full max-w-[1200px] mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-12 md:pb-16">
+      <main className="w-full max-w-[1400px] mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-12 md:pb-16">
         {GROUPS.map(({ type, label, icon: Icon }) => {
           const items = EQUIPMENT.filter((e) => e.type === type);
 

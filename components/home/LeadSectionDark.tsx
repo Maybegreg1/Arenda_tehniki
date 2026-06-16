@@ -1,96 +1,109 @@
-import { Phone, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '@/lib/leads/constants';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { STEEL } from './steel-theme';
 
 /**
- * Секция заявки (LEAD-01, D-21) — конверсионный центр тёмной главной.
+ * Финальная секция-заявка (LEAD-01) — конверсионный центр (стилистика «СибКран»).
  *
- * id="request" + scroll-anchor — цель /#request из хедера/футера/Hero.
- * Слева — тёмная «питч»-панель (выгоды + прямой телефон).
- * Справа — белая карточка с НАШЕЙ рабочей формой <LeadForm/> (submitLead,
- * zod, honeypot, поля калькулятора, согласие 152-ФЗ) — бэкенд не тронут.
- * Сверху — сигнальная лента-разделитель.
+ * id="request" — цель CTA из хедера и Hero. Слева — оффер + чек-лист + телефон.
+ * Справа — карточка с НАШЕЙ рабочей формой <LeadForm/> (submitLead, zod, honeypot,
+ * поля калькулятора, согласие 152-ФЗ) — бэкенд не тронут.
  */
 
-const PITCH = [
+const BENEFITS = [
+  'Собственный парк · 30+ лет опыта',
+  'Без залога · замена при поломке',
   'Ответ в течение рабочего дня',
-  'Подбор под задачу и регион',
-  'Замена техники при поломке',
 ] as const;
 
 export function LeadSectionDark() {
   return (
-    <>
-      {/* Сигнальная лента-разделитель перед формой */}
-      <div className="hivis-stripe h-2.5 w-full" aria-hidden="true" />
-
-      <section
-        id="request"
-        className="scroll-anchor py-20"
-        style={{ background: STEEL.BG }}
-        aria-label="Форма заявки"
-      >
-        <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-          <div
-            className="grid overflow-hidden lg:grid-cols-2"
-            style={{ border: `1px solid ${STEEL.BORDER}` }}
+    <section
+      id="request"
+      className="scroll-anchor py-24"
+      style={{ background: STEEL.CARD, borderTop: `1px solid ${STEEL.BORDER}` }}
+      aria-label="Форма заявки"
+    >
+      <div className="mx-auto grid max-w-[1400px] items-start gap-14 px-4 md:px-6 lg:grid-cols-2">
+        {/* Левая колонка — оффер */}
+        <div>
+          <span className="eyebrow">Оставить заявку</span>
+          <h2
+            className="mt-3.5 text-[clamp(1.7rem,3.2vw,2.4rem)] font-extrabold leading-[1.1] tracking-[-0.02em] text-balance"
+            style={{ color: STEEL.FG }}
           >
-            {/* Левая «питч»-панель */}
-            <div
-              className="flex flex-col justify-between p-8 sm:p-10 lg:p-12"
-              style={{ background: STEEL.SECONDARY }}
-            >
-              <div>
+            Посчитаем аренду техники под вашу задачу
+          </h2>
+          <p className="mt-[18px] max-w-[46ch] text-[1.05rem] text-pretty" style={{ color: STEEL.MUTED }}>
+            Оставьте контакты — подберём машину, рассчитаем стоимость и ответим в течение рабочего
+            дня.
+          </p>
+
+          <ul className="mt-[30px] flex flex-col gap-3.5">
+            {BENEFITS.map((b) => (
+              <li key={b} className="flex items-center gap-3 text-[1rem]" style={{ color: STEEL.FG }}>
                 <span
-                  className="font-display text-sm font-semibold uppercase tracking-[0.18em]"
-                  style={{ color: STEEL.AMBER }}
+                  className="grid shrink-0 place-items-center"
+                  style={{
+                    width: '26px',
+                    height: '26px',
+                    borderRadius: '8px',
+                    background: STEEL.SECONDARY,
+                    border: `1px solid ${STEEL.BORDER}`,
+                    color: STEEL.AMBER,
+                  }}
                 >
-                  Заявка на технику
+                  <Check size={15} strokeWidth={2.4} />
                 </span>
-                <h2
-                  className="font-display mt-4 text-3xl font-bold uppercase leading-tight tracking-tight text-balance sm:text-4xl"
-                  style={{ color: STEEL.FG }}
-                >
-                  Опишите задачу — рассчитаем стоимость
-                </h2>
-                <p className="mt-5 max-w-md text-base leading-relaxed" style={{ color: STEEL.MUTED }}>
-                  Оставьте заявку или позвоните. Подберём технику под объект, сроки и грунт, назовём
-                  ставку и условия подачи.
-                </p>
+                {b}
+              </li>
+            ))}
+          </ul>
 
-                <ul className="mt-8 space-y-3">
-                  {PITCH.map((t) => (
-                    <li key={t} className="flex items-center gap-3 text-sm" style={{ color: STEEL.FG }}>
-                      <span
-                        className="flex h-5 w-5 shrink-0 items-center justify-center"
-                        style={{ background: STEEL.AMBER, color: STEEL.AMBER_INK }}
-                      >
-                        <Check className="h-3.5 w-3.5" />
-                      </span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <a
-                href={`tel:${CONTACT_PHONE_E164}`}
-                className="mt-10 inline-flex items-center gap-3 pt-6 font-display text-2xl font-bold tracking-wide transition-colors"
-                style={{ borderTop: `1px solid ${STEEL.BORDER}`, color: STEEL.FG }}
-              >
-                <Phone className="h-6 w-6" style={{ color: STEEL.AMBER }} />
-                {CONTACT_PHONE_DISPLAY}
-              </a>
-            </div>
-
-            {/* Правая колонка — тёмная карточка с нашей рабочей формой */}
-            <div className="p-6 sm:p-8 lg:p-10" style={{ background: STEEL.CARD }}>
-              <LeadForm />
-            </div>
-          </div>
+          <a href={`tel:${CONTACT_PHONE_E164}`} className="mt-[30px] flex flex-col leading-[1.2]">
+            <span className="text-[1.5rem] font-extrabold tracking-[0.01em]" style={{ color: STEEL.FG }}>
+              {CONTACT_PHONE_DISPLAY}
+            </span>
+            <span
+              className="mt-0.5 text-[0.7rem] tracking-[0.04em]"
+              style={{ color: STEEL.MUTED, fontFamily: 'var(--font-plex-mono), monospace' }}
+            >
+              звонок · whatsapp
+            </span>
+          </a>
         </div>
-      </section>
-    </>
+
+        {/* Правая колонка — карточка с нашей рабочей формой */}
+        <div
+          className="relative p-7 sm:p-8 lg:p-[30px]"
+          style={{
+            background: 'linear-gradient(180deg,#22252d,#1c1f26)',
+            border: `1px solid ${STEEL.BORDER}`,
+            borderRadius: '18px',
+            boxShadow: '0 1px 0 rgba(255,255,255,.03) inset, 0 20px 50px -25px rgba(0,0,0,.7)',
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: '30px',
+              right: '30px',
+              height: '1px',
+              background: 'linear-gradient(90deg,transparent,rgba(245,166,35,.5),transparent)',
+            }}
+          />
+          <h3 className="text-[1.3rem] font-extrabold tracking-[-0.02em]" style={{ color: STEEL.FG }}>
+            Заявка на технику
+          </h3>
+          <p className="mt-1.5 mb-6 text-[0.9rem]" style={{ color: STEEL.MUTED }}>
+            Заполните форму — свяжемся с вами в течение рабочего дня.
+          </p>
+          <LeadForm />
+        </div>
+      </div>
+    </section>
   );
 }
